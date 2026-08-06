@@ -140,6 +140,9 @@
 
   /* Gentle idle motion for illustration accents (neutralized by reduced-motion). */
   @keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes drift { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-10px,0); } }
+  @keyframes hero-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes hero-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
   .float-soft { animation: float-soft 4s ease-in-out infinite; }
   @keyframes sway-soft { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
   .sway-soft { transform-box: fill-box; transform-origin: bottom center; animation: sway-soft 5s ease-in-out infinite; }
@@ -163,6 +166,18 @@
       linear-gradient(rgba(26,24,21,.045) 1px, transparent 1px),
       linear-gradient(90deg, rgba(26,24,21,.045) 1px, transparent 1px);
     background-size: 30px 30px;
+  }
+  .home-hero-shell .grad-blob { animation: drift 10s ease-in-out infinite; }
+  .home-hero-shell .grad-blob:nth-of-type(2) { animation-duration: 12s; animation-delay: .8s; }
+  .hero-content { animation: hero-fade-up .9s cubic-bezier(.2,.6,.2,1) both; }
+  .hero-pill { animation: hero-fade-up .8s cubic-bezier(.2,.6,.2,1) both .08s; }
+  .hero-cta { animation: hero-fade-up .8s cubic-bezier(.2,.6,.2,1) both .16s; }
+  .hero-cta-secondary { animation: hero-fade-up .8s cubic-bezier(.2,.6,.2,1) both .24s; }
+  .hero-graphic { animation: hero-float 5.8s ease-in-out infinite; }
+  .home-cards .rail-card { transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .home-cards .rail-card:hover, .home-cards .rail-card:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px -18px rgba(26,24,21,.45);
   }
   .illo-hover svg { transition: transform .45s var(--ease); }
   .illo-hover:hover svg { transform: scale(1.04); }

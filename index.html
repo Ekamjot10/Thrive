@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thrive Health Initiative — Chronic disease awareness in the GTA</title>
+<meta name="description" content="Thrive Health Initiative is a student-led organization in the Greater Toronto Area raising awareness and support for the management and prevention of chronic diseases.">
+<link rel="canonical" href="https://thrivecdm.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thrive Health Initiative">
+<meta property="og:title" content="Thrive Health Initiative — Chronic disease awareness in the GTA">
+<meta property="og:description" content="Thrive Health Initiative is a student-led organization in the Greater Toronto Area raising awareness and support for the management and prevention of chronic diseases.">
+<meta property="og:url" content="https://thrivecdm.com/">
+<meta name="twitter:card" content="summary">
+<!-- Add a 1200x630 share image, then an og:image / twitter:image tag pointing at it. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#F5F1E8', ink: '#1A1815', muted: '#5A544A',
+          /* Warm theme from the logo: gold -> orange -> coral -> purple. */
+          sand:  '#E4DCC9',   /* tan    · ink text   12.97:1 */
+          clay:  '#C0714F',   /* terracotta · ink     4.82:1 */
+          ochre:  '#D9A441',  /* gold    · ink text    7.88:1 */
+          tang:   '#E08A2E',  /* orange  · ink text    6.62:1 */
+          coral:  '#C6436B',  /* coral   · white text  4.76:1 */
+          orchid: '#9E4E95',  /* magenta · white text  5.28:1 */
+          grape:  '#63488F',  /* purple  · white text  7.36:1 */
+          plum:   '#5F5087',  /* purple  · white text  7.04:1 */
+          night:  '#33264F',  /* deep grape section bg · cream 12.17:1 (never black) */
+        },
+        fontFamily: {
+          heading: ['Outfit', 'system-ui', 'sans-serif'],
+          body:    ['Rubik', 'system-ui', 'sans-serif'],
+        },
+        borderRadius: { card: '1.75rem' },
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="styles.css">
+
+<script>
+  /* Enable scroll-reveal only when it can run well. Set before first paint so
+     there is no flash of hidden content. Content stays visible without it. */
+  if ('IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+  }
+</script>
+<script src="index.js" defer></script>
+</head>
+
+<body class="font-body text-ink antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-cream focus:px-5 focus:py-3 focus:rounded-full focus:font-semibold">Skip to main content</a>
+
+<header class="lg:hidden sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink/10">
+  <div class="flex items-center justify-between px-5 h-16">
+    <a href="index.html" class="inline-flex items-center min-h-[44px] font-heading font-extrabold text-2xl tracking-tight">thrive<span class="text-clay">.</span></a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-ink text-cream font-semibold text-sm">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      Menu
+    </button>
+  </div>
+  <nav id="mobileMenu" hidden aria-label="Primary" class="px-5 pb-6 space-y-2">
+    <a href="disease-info.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-ochre text-ink"><span class="font-heading font-bold mr-3">01</span>Disease Info</a>
+    <a href="our-mission.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-tang text-ink"><span class="font-heading font-bold mr-3">02</span>Our Mission</a>
+    <a href="our-impact.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-clay text-ink"><span class="font-heading font-bold mr-3">03</span>Our Impact</a>
+    <a href="research.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-coral text-white"><span class="font-heading font-bold mr-3">04</span>Research</a>
+    <a href="our-team.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-orchid text-white"><span class="font-heading font-bold mr-3">05</span>Our Team</a>
+    <a href="find-support.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-grape text-white"><span class="font-heading font-bold mr-3">06</span>Find Support</a>
+    <a href="contact.html" class="flex items-center justify-center min-h-[56px] rounded-2xl bg-plum text-white font-semibold">Contact us</a>
+  </nav>
+</header>
+
+<div class="lg:flex lg:gap-6 lg:p-6 lg:min-h-dvh">
+  <aside class="hidden lg:flex lg:flex-col lg:w-[190px] lg:shrink-0 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto gap-2.5">
+    <a href="index.html" class="block pb-1" aria-current="page">
+      <span class="font-heading font-extrabold text-3xl tracking-tight leading-none">thrive<span class="text-clay">.</span></span>
+      <span class="block mt-1 text-[10px] font-semibold tracking-[.16em] text-muted uppercase">Health Initiative</span>
+    </a>
+
+    <nav aria-label="Primary" class="flex flex-col gap-2.5">
+      <a href="disease-info.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-ochre text-ink">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">01</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Disease Info</span>
+      </a>
+      <a href="our-mission.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-tang text-ink">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">02</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Our Mission</span>
+      </a>
+      <a href="our-impact.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-clay text-ink">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">03</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Our Impact</span>
+      </a>
+      <a href="research.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-coral text-white">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">04</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Research</span>
+      </a>
+      <a href="our-team.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-orchid text-white">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">05</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Our Team</span>
+      </a>
+      <a href="find-support.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-grape text-white">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">06</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Find Support</span>
+      </a>
+    </nav>
+
+    <a href="contact.html" class="cta-shine rail-card flex items-center justify-center min-h-[52px] rounded-card bg-plum text-white font-semibold text-sm">Contact us</a>
+
+    <div class="flex gap-2 pt-1">
+      <a href="https://www.instagram.com/thrivecdm/" rel="noopener" aria-label="Thrive on Instagram (@thrivecdm)" class="grid place-items-center w-[44px] h-[44px] rounded-2xl bg-ink text-cream">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="mailto:thrivechdm@gmail.com" aria-label="Email Thrive at thrivechdm@gmail.com" class="grid place-items-center w-[44px] h-[44px] rounded-2xl bg-ink text-cream">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+      </a>
+    </div>
+  </aside>
+  <main id="main" class="flex-1 min-w-0 px-5 py-8 lg:p-0 space-y-6">
+
+    <section class="relative overflow-hidden rounded-card bg-white p-6 sm:p-10 lg:p-12 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div class="grad-blob float-soft" style="width:230px;height:230px;background:linear-gradient(135deg,#F2B705,#DD5A86);top:-70px;left:-50px"></div>
+      <div class="grad-blob sway-soft" style="width:200px;height:200px;background:linear-gradient(135deg,#7B5EA7,#E8722C);bottom:-80px;left:34%"></div>
+      <div class="relative z-10">
+        <p class="inline-block px-5 py-2 rounded-full border-2 border-ink/15 text-sm font-medium bg-white/70 backdrop-blur-sm">Student-led &middot; Greater Toronto Area</p>
+        <h1 data-text class="mt-8 font-heading font-extrabold tracking-tight leading-[0.95] text-[clamp(2.25rem,4.6vw,4.25rem)] [text-wrap:balance] max-w-[15ch]">
+          Chronic disease is common. Understanding it shouldn't be rare.
+        </h1>
+        <span aria-hidden="true" class="grad-bar block h-1.5 w-24 rounded-full mt-6"></span>
+        <p class="mt-5 text-lg leading-relaxed text-muted max-w-[60ch]">
+          Thrive Health Initiative is a student-led organization based in the Greater Toronto Area,
+          dedicated to raising awareness and providing support for the management and prevention of
+          chronic diseases.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="disease-info.html" class="cta-shine inline-flex items-center gap-2 min-h-[52px] px-7 rounded-full bg-plum text-white font-semibold">
+            Start here
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="contact.html" class="inline-flex items-center min-h-[52px] px-7 rounded-full border-2 border-ink font-semibold">Get in touch</a>
+        </div>
+      </div>
+      <div class="relative z-10 illo-hover">
+        <svg viewBox="0 0 360 440" class="w-full h-auto" role="img" aria-label="Flat illustration of a person tending potted plants in a warm room.">
+          <defs>
+            <linearGradient id="thriveSun" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F2B705"/><stop offset=".55" stop-color="#E8722C"/><stop offset="1" stop-color="#DD5A86"/>
+            </linearGradient>
+            <linearGradient id="thriveDot" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#DD5A86"/><stop offset="1" stop-color="#7B5EA7"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="440" rx="24" fill="#F3E7D6"/>
+          <circle class="float-soft" cx="286" cy="74" r="36" fill="url(#thriveSun)"/>
+          <rect x="236" y="150" width="98" height="7" rx="3" fill="#C0714F"/>
+          <rect x="256" y="120" width="22" height="30" rx="3" fill="#B85C39"/>
+          <g class="sway-soft"><path d="M267 120c0-24 13-33 24-33-1 18-11 33-24 33z" fill="#3F6B64"/></g>
+          <line x1="28" y1="406" x2="332" y2="406" stroke="#1A1815" stroke-width="2" opacity=".22"/>
+          <rect x="42" y="360" width="48" height="46" rx="6" fill="#B85C39"/>
+          <g class="sway-soft">
+            <path d="M66 360c0-52 26-72 50-72-2 40-24 72-50 72z" fill="#3F6B64"/>
+            <path d="M66 360c0-44-24-62-46-60 3 36 22 60 46 60z" fill="#8FB39B"/>
+          </g>
+          <rect x="150" y="298" width="18" height="92" rx="9" fill="#D9A441"/>
+          <rect x="174" y="298" width="18" height="92" rx="9" fill="#D9A441"/>
+          <ellipse cx="159" cy="393" rx="12" ry="7" fill="#1A1815"/>
+          <ellipse cx="183" cy="393" rx="12" ry="7" fill="#1A1815"/>
+          <path d="M144 232q27 -16 54 0l-5 74 -44 0z" fill="#DD5A86"/>
+          <path d="M150 250q-18 18 -10 46" stroke="#E8B79A" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <path d="M190 246q34 -6 52 -86" stroke="#E8B79A" stroke-width="13" fill="none" stroke-linecap="round"/>
+          <circle cx="170" cy="210" r="21" fill="#E8B79A"/>
+          <path d="M149 210a21 21 0 0 1 42 0q3 -24 -21 -24t-21 24z" fill="#1A1815"/>
+          <path d="M149 210q-6 26 5 37l9 -6q-9 -15 -5 -31z" fill="#1A1815"/>
+          <circle class="float-soft" cx="118" cy="150" r="8" fill="url(#thriveDot)"/>
+          <circle class="float-soft" cx="308" cy="250" r="5.5" fill="#E8722C"/>
+          <circle class="float-soft" cx="96" cy="252" r="4.5" fill="#DD5A86"/>
+        </svg>
+      </div>
+    </section>
+
+    <section aria-labelledby="explore" class="rounded-card bg-white p-6 sm:p-10 lg:p-12">
+      <h2 id="explore" data-text class="font-heading font-extrabold tracking-tight text-[clamp(1.5rem,3vw,2.25rem)]">Explore Thrive</h2>
+      <span aria-hidden="true" class="grad-bar block h-1.5 w-20 rounded-full mt-3"></span>
+      <div data-stagger class="mt-8 grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <a href="disease-info.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-ochre text-ink">
+          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">01</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Disease Info</span><span class="block mt-1 text-sm text-ink/80">What chronic diseases are, and the three we focus on.</span></span>
+        </a>
+        <a href="our-mission.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-tang text-ink">
+          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">02</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Our Mission</span><span class="block mt-1 text-sm text-ink/80">How we bridge the gap in knowledge and resources.</span></span>
+        </a>
+        <a href="our-impact.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-clay text-ink">
+          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">03</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Our Impact</span><span class="block mt-1 text-sm text-ink/80">Thrive in action at schools across the GTA.</span></span>
+        </a>
+        <a href="research.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-coral text-white">
+          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">04</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Research</span><span class="block mt-1 text-sm text-white/85">Our studies and community initiatives.</span></span>
+        </a>
+        <a href="our-team.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-orchid text-white">
+          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">05</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Our Team</span><span class="block mt-1 text-sm text-white/85">The students and professionals behind Thrive.</span></span>
+        </a>
+        <a href="find-support.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-grape text-white">
+          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">06</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Find Support</span><span class="block mt-1 text-sm text-white/85">Clinics, peer groups, and screening near you.</span></span>
+        </a>
+        <a href="contact.html" class="rail-card group flex flex-col justify-between min-h-[150px] p-6 rounded-card bg-plum text-white">
+          <span class="flex items-start justify-between"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span><span class="block font-heading font-bold text-xl">Contact us</span><span class="block mt-1 text-sm text-white/85">Questions, partnerships, or bring a workshop to your school.</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="voices" class="relative overflow-hidden rounded-card bg-white p-6 sm:p-10 lg:p-12">
+      <!-- Calm gradient dots/blobs in the background (like the hero) -->
+      <div aria-hidden="true" class="grad-blob float-soft" style="width:220px;height:220px;background:linear-gradient(135deg,#F2B705,#DD5A86);top:-70px;right:-40px"></div>
+      <div aria-hidden="true" class="grad-blob sway-soft" style="width:190px;height:190px;background:linear-gradient(135deg,#7B5EA7,#E8722C);bottom:-70px;left:-30px"></div>
+      <span aria-hidden="true" class="float-soft absolute w-3.5 h-3.5 rounded-full" style="background:#F2B705;top:16%;left:6%"></span>
+      <span aria-hidden="true" class="float-soft absolute w-2.5 h-2.5 rounded-full" style="background:#DD5A86;top:70%;right:8%"></span>
+      <span aria-hidden="true" class="float-soft absolute w-3 h-3 rounded-full" style="background:#7B5EA7;top:8%;right:22%"></span>
+      <span aria-hidden="true" class="float-soft absolute w-2 h-2 rounded-full" style="background:#E8722C;bottom:12%;left:40%"></span>
+
+      <div class="relative z-10">
+        <h2 id="voices" data-text class="font-heading font-extrabold tracking-tight text-[clamp(1.75rem,4vw,3rem)]">Community Voices</h2>
+        <span aria-hidden="true" class="grad-bar block h-1.5 w-20 rounded-full mt-3"></span>
+        <p class="mt-4 text-muted max-w-[60ch]">What clinicians, academics, and public officials have said about Thrive.</p>
+        <div data-stagger class="mt-10 grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <figure class="rounded-card bg-cream text-ink p-6 flex flex-col"><span aria-hidden="true" class="block h-1.5 w-12 rounded-full mb-4" style="background:#E39A0C"></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#E39A0C"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2V7z"/></svg><blockquote class="mt-4 text-[15px] leading-relaxed grow">I honestly believe it is a great idea to foster a community that addresses chronic diseases.</blockquote><figcaption class="mt-5 pt-4 border-t border-ink/10 flex items-center gap-3"><span class="relative grid place-items-center w-14 h-14 rounded-full shrink-0 overflow-hidden border-2 border-dashed" style="background:#E39A0C22;border-color:#E39A0C"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E39A0C" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M4.5 19.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="min-w-0"><span class="block font-semibold text-sm">Deepak Anand</span><span class="block text-xs leading-snug text-muted">Member of Provincial Parliament</span></span></figcaption></figure>
+          <figure class="rounded-card bg-cream text-ink p-6 flex flex-col"><span aria-hidden="true" class="block h-1.5 w-12 rounded-full mb-4" style="background:#E8722C"></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#E8722C"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2V7z"/></svg><blockquote class="mt-4 text-[15px] leading-relaxed grow">Community led initiatives like Thrive aimed at targeting younger adults will help to improve knowledge and awareness among younger generations.</blockquote><figcaption class="mt-5 pt-4 border-t border-ink/10 flex items-center gap-3"><span class="relative grid place-items-center w-14 h-14 rounded-full shrink-0 overflow-hidden border-2 border-dashed" style="background:#E8722C22;border-color:#E8722C"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E8722C" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M4.5 19.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="min-w-0"><span class="block font-semibold text-sm">Pria Nippak</span><span class="block text-xs leading-snug text-muted">Associate Professor, Interim Director of Health Services Management, Toronto Metropolitan University</span></span></figcaption></figure>
+          <figure class="rounded-card bg-cream text-ink p-6 flex flex-col"><span aria-hidden="true" class="block h-1.5 w-12 rounded-full mb-4" style="background:#DD5A86"></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#DD5A86"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2V7z"/></svg><blockquote class="mt-4 text-[15px] leading-relaxed grow">Helping communities become aware of and increase skills in coping with chronic disease is an essential part of supporting the people we love and care about.</blockquote><figcaption class="mt-5 pt-4 border-t border-ink/10 flex items-center gap-3"><span class="relative grid place-items-center w-14 h-14 rounded-full shrink-0 overflow-hidden border-2 border-dashed" style="background:#DD5A8622;border-color:#DD5A86"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#DD5A86" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.4"/><path d="M4.5 19.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="min-w-0"><span class="block font-semibold text-sm">Rae Brager</span><span class="block text-xs leading-snug text-muted">Associate Professor, Pediatrics, McMaster University</span></span></figcaption></figure>
+          <figure class="rounded-card bg-cream text-ink p-6 flex flex-col"><span aria-hidden="true" class="block h-1.5 w-12 rounded-full mb-4" style="background:#7B5EA7"></span><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#7B5EA7"><path d="M7 7h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3H7V7zm8 0h4v4c0 3-2 5-5 5v-2c1.7 0 3-1.3 3-3h-2V7z"/></svg><blockquote class="mt-4 text-[15px] leading-relaxed grow">What people don't see is that Thrive is so important to our community and we should pay every ounce of our attention.</blockquote><figcaption class="mt-5 pt-4 border-t border-ink/10"><span class="block font-semibold text-sm">Dr. Vishal Vatts</span><span class="block text-sm text-muted">Family Physician</span></figcaption></figure>
+        </div>
+        <p class="ph mt-6 px-4 py-3 text-sm leading-relaxed max-w-[74ch]">
+          <strong>Add headshots.</strong> Each dashed circle is a photo slot. Drop in a real,
+          permissioned headshot of Deepak Anand, Pria Nippak, and Rae Brager (swap the placeholder
+          <code>&lt;svg&gt;</code> for an <code>&lt;img&gt;</code> and remove the dashed border).
+          Only use photos you have permission to publish. Dr. Vatts is intentionally left without a photo.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="orgs" class="relative isolate overflow-hidden rounded-card bg-white p-6 sm:p-10 lg:p-12">
+      <div aria-hidden="true" class="absolute inset-0 -z-10">
+        <div class="grad-blob float-soft" style="width:230px;height:230px;background:linear-gradient(135deg,#F2B705,#DD5A86);opacity:.5;top:-70px;left:-40px"></div>
+        <div class="grad-blob sway-soft" style="width:210px;height:210px;background:linear-gradient(135deg,#7B5EA7,#E8722C);opacity:.5;bottom:-80px;right:-40px"></div>
+        <span class="float-soft absolute w-3.5 h-3.5 rounded-full" style="background:#F2B705;top:14%;right:7%"></span>
+        <span class="float-soft absolute w-2.5 h-2.5 rounded-full" style="background:#DD5A86;top:60%;left:4%"></span>
+        <span class="float-soft absolute w-2.5 h-2.5 rounded-full" style="background:#7B5EA7;bottom:18%;right:16%"></span>
+      </div>
+
+      <div class="relative z-10">
+        <h2 id="orgs" data-text class="font-heading font-extrabold tracking-tight text-[clamp(1.5rem,3vw,2.25rem)]">Supporting Organizations</h2>
+        <span aria-hidden="true" class="grad-bar block h-1.5 w-20 rounded-full mt-3"></span>
+        <p class="mt-4 text-muted max-w-[60ch]">Hospitals, health networks, school boards, and cities across the GTA that have supported Thrive.</p>
+
+        <!-- Flat community-buildings illustration -->
+        <div data-reveal class="mt-8 rounded-card overflow-hidden illo-hover">
+          <svg viewBox="0 0 460 160" class="w-full h-auto" role="img" aria-label="Flat illustration of hospitals, a school, and city buildings.">
+            <defs><linearGradient id="orgSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B705"/><stop offset=".6" stop-color="#E8722C"/><stop offset="1" stop-color="#DD5A86"/></linearGradient></defs>
+            <rect width="460" height="160" rx="20" fill="#F3E7D6"/>
+            <circle class="float-soft" cx="404" cy="42" r="24" fill="url(#orgSun)"/>
+            <line x1="24" y1="140" x2="436" y2="140" stroke="#1A1815" stroke-width="2" opacity=".2"/>
+            <rect x="54" y="62" width="64" height="78" rx="4" fill="#C6436B"/>
+            <rect x="81" y="80" width="10" height="30" fill="#F5F1E8"/><rect x="71" y="90" width="30" height="10" fill="#F5F1E8"/>
+            <rect x="128" y="40" width="54" height="100" rx="4" fill="#63488F"/>
+            <g fill="#F3E7D6"><rect x="138" y="52" width="10" height="12"/><rect x="156" y="52" width="10" height="12"/><rect x="138" y="72" width="10" height="12"/><rect x="156" y="72" width="10" height="12"/><rect x="138" y="92" width="10" height="12"/><rect x="156" y="92" width="10" height="12"/><rect x="138" y="112" width="10" height="12"/><rect x="156" y="112" width="10" height="12"/></g>
+            <rect x="194" y="80" width="72" height="60" rx="3" fill="#D9A441"/>
+            <path d="M194 80l36 -20 36 20z" fill="#B85C39"/>
+            <rect x="223" y="110" width="14" height="30" fill="#7A4A2A"/>
+            <rect x="278" y="56" width="48" height="84" rx="4" fill="#E08A2E"/>
+            <g fill="#F5F1E8"><rect x="288" y="68" width="10" height="12"/><rect x="306" y="68" width="10" height="12"/><rect x="288" y="88" width="10" height="12"/><rect x="306" y="88" width="10" height="12"/><rect x="288" y="108" width="10" height="12"/><rect x="306" y="108" width="10" height="12"/></g>
+            <rect x="336" y="72" width="44" height="68" rx="4" fill="#5F5087"/>
+            <g fill="#F3E7D6"><rect x="346" y="84" width="9" height="11"/><rect x="362" y="84" width="9" height="11"/><rect x="346" y="102" width="9" height="11"/><rect x="362" y="102" width="9" height="11"/></g>
+            <rect x="404" y="118" width="8" height="22" fill="#7A4A2A"/>
+            <circle class="sway-soft" cx="408" cy="110" r="16" fill="#3F6B64"/>
+            <circle class="float-soft" cx="40" cy="52" r="6" fill="#DD5A86"/>
+            <circle class="float-soft" cx="242" cy="42" r="5" fill="#F2B705"/>
+          </svg>
+        </div>
+
+        <ul data-stagger class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-ochre text-ink font-heading font-bold text-xs shrink-0">WO</span><span class="font-semibold text-sm leading-snug">William Osler Health System</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-tang text-ink font-heading font-bold text-xs shrink-0">SK</span><span class="font-semibold text-sm leading-snug">SickKids</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-coral text-white font-heading font-bold text-xs shrink-0">HS</span><span class="font-semibold text-sm leading-snug">Heart &amp; Stroke Foundation of Canada</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-orchid text-white font-heading font-bold text-xs shrink-0">DC</span><span class="font-semibold text-sm leading-snug">DOHaD Canada</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-grape text-white font-heading font-bold text-xs shrink-0">SP</span><span class="font-semibold text-sm leading-snug">Sherwood Park Primary Care Network</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-ochre text-ink font-heading font-bold text-xs shrink-0">PD</span><span class="font-semibold text-sm leading-snug">Peel District School Board</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-tang text-ink font-heading font-bold text-xs shrink-0">CM</span><span class="font-semibold text-sm leading-snug">City of Mississauga</span></li>
+          <li class="team-card flex items-center gap-3 rounded-2xl bg-cream p-4"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-coral text-white font-heading font-bold text-xs shrink-0">CB</span><span class="font-semibold text-sm leading-snug">City of Brampton</span></li>
+        </ul>
+
+        <p class="ph mt-8 px-4 py-3 text-sm leading-relaxed max-w-[74ch]">
+          <strong>Check before publishing.</strong> Naming an organization as a supporter implies its
+          endorsement. Confirm each of these eight has agreed to be listed, and swap the monogram badges
+          for official logos only where you have permission to use them.
+        </p>
+      </div>
+    </section>
+
+    <footer class="rounded-card bg-night text-cream p-6 sm:p-10 lg:p-12">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <p class="font-heading font-extrabold text-3xl tracking-tight">thrive<span class="text-ochre">.</span></p>
+          <p class="mt-3 text-sm text-cream/80 max-w-[48ch]">
+            Thrive Health Initiative — a student-led organization raising awareness and providing support
+            for the management and prevention of chronic diseases in the Greater Toronto Area.
+          </p>
+          <p class="mt-3 text-sm"><a href="mailto:thrivechdm@gmail.com" class="inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-2">thrivechdm@gmail.com</a></p>
+        </div>
+        <div class="md:text-right text-sm text-cream/80 space-y-3">
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
+            <a href="index.html" class="underline underline-offset-4">Home</a>
+            <a href="disease-info.html" class="underline underline-offset-4">Disease Info</a>
+            <a href="our-mission.html" class="underline underline-offset-4">Our Mission</a>
+            <a href="our-impact.html" class="underline underline-offset-4">Our Impact</a>
+            <a href="find-support.html" class="underline underline-offset-4">Find Support</a>
+            <a href="our-team.html" class="underline underline-offset-4">Our Team</a>
+            <a href="research.html" class="underline underline-offset-4">Research</a>
+            <a href="contact.html" class="underline underline-offset-4">Contact</a>
+          </nav>
+          <p>Ekamjot M. &middot; Aditya R. &middot; Manroop M. &middot; Manrajdeep G. &middot; Shehraz R.</p>
+          <p class="text-cream/70">Thrive is not a healthcare provider. Nothing on this site is medical advice.</p>
+          <p class="pt-2">&copy; <span id="year">2026</span> Thrive Health Initiative</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

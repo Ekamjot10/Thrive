@@ -1,114 +1,268 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Team | Thrive Health Initiative</title>
-  <meta name="description" content="Meet the student-led team behind Thrive Health Initiative.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#F5F1E8', ink: '#1A1815', muted: '#5A544A',
-            sand: '#E4DCC9', clay: '#C0714F', ochre: '#D9A441', tang: '#E08A2E', coral: '#C6436B', orchid: '#9E4E95', grape: '#63488F', plum: '#5F5087', night: '#33264F'
-          },
-          fontFamily: {
-            heading: ['Outfit', 'system-ui', 'sans-serif'],
-            body: ['Rubik', 'system-ui', 'sans-serif']
-          },
-          borderRadius: { card: '1.75rem' }
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Team — Thrive Health Initiative</title>
+<meta name="description" content="Meet the students and health professionals behind Thrive Health Initiative.">
+<link rel="canonical" href="https://thrivecdm.com/our-team.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thrive Health Initiative">
+<meta property="og:title" content="Our Team — Thrive Health Initiative">
+<meta property="og:description" content="Meet the students and health professionals behind Thrive Health Initiative.">
+<meta property="og:url" content="https://thrivecdm.com/our-team.html">
+<meta name="twitter:card" content="summary">
+<!-- Add a 1200x630 share image, then an og:image / twitter:image tag pointing at it. -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#F5F1E8', ink: '#1A1815', muted: '#5A544A',
+          /* Warm theme from the logo: gold -> orange -> coral -> purple. */
+          sand:  '#E4DCC9',   /* tan    · ink text   12.97:1 */
+          clay:  '#C0714F',   /* terracotta · ink     4.82:1 */
+          ochre:  '#D9A441',  /* gold    · ink text    7.88:1 */
+          tang:   '#E08A2E',  /* orange  · ink text    6.62:1 */
+          coral:  '#C6436B',  /* coral   · white text  4.76:1 */
+          orchid: '#9E4E95',  /* magenta · white text  5.28:1 */
+          grape:  '#63488F',  /* purple  · white text  7.36:1 */
+          plum:   '#5F5087',  /* purple  · white text  7.04:1 */
+          night:  '#33264F',  /* deep grape section bg · cream 12.17:1 (never black) */
+        },
+        fontFamily: {
+          heading: ['Outfit', 'system-ui', 'sans-serif'],
+          body:    ['Rubik', 'system-ui', 'sans-serif'],
+        },
+        borderRadius: { card: '1.75rem' },
       }
     }
-  </script>
-  <link rel="stylesheet" href="styles.css">
-  <script src="index.js" defer></script>
+  }
+</script>
+
+<link rel="stylesheet" href="styles.css">
+
+<script>
+  /* Enable scroll-reveal only when it can run well. Set before first paint so
+     there is no flash of hidden content. Content stays visible without it. */
+  if ('IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+  }
+</script>
+<script src="app.js" defer></script>
 </head>
-<body class="font-body text-ink antialiased bg-cream">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-cream focus:px-5 focus:py-3 focus:rounded-full focus:font-semibold">Skip to main content</a>
-  <header class="lg:hidden sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink/10">
-    <div class="flex items-center justify-between px-5 h-16">
-      <a href="index.html" class="inline-flex items-center min-h-[44px] font-heading font-extrabold text-2xl tracking-tight">thrive<span class="text-clay">.</span></a>
-      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-ink text-cream font-semibold text-sm">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        Menu
-      </button>
-    </div>
-    <nav id="mobileMenu" hidden aria-label="Primary" class="px-5 pb-6 space-y-2">
-      <a href="disease-info.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-ochre text-ink"><span class="font-heading font-bold mr-3">01</span>Disease Info</a>
-      <a href="our-mission.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-tang text-ink"><span class="font-heading font-bold mr-3">02</span>Our Mission</a>
-      <a href="our-impact.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-clay text-ink"><span class="font-heading font-bold mr-3">03</span>Our Impact</a>
-      <a href="research.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-coral text-white"><span class="font-heading font-bold mr-3">04</span>Research</a>
-      <a href="our-team.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-orchid text-white"><span class="font-heading font-bold mr-3">05</span>Our Team</a>
-      <a href="find-support.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-grape text-white"><span class="font-heading font-bold mr-3">06</span>Find Support</a>
-      <a href="contact.html" class="flex items-center justify-center min-h-[56px] rounded-2xl bg-plum text-white font-semibold">Contact us</a>
-    </nav>
-  </header>
 
-  <div class="lg:flex lg:gap-6 lg:p-6 lg:min-h-dvh">
-    <aside class="hidden lg:flex lg:flex-col lg:w-[190px] lg:shrink-0 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto gap-2.5">
-      <a href="index.html" class="block pb-1">
-        <span class="font-heading font-extrabold text-3xl tracking-tight leading-none">thrive<span class="text-clay">.</span></span>
-        <span class="block mt-1 text-[10px] font-semibold tracking-[.16em] text-muted uppercase">Health Initiative</span>
-      </a>
-      <nav aria-label="Primary" class="flex flex-col gap-2.5">
-        <a href="disease-info.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-ochre text-ink">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">01</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Disease Info</span>
-        </a>
-        <a href="our-mission.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-tang text-ink">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">02</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Our Mission</span>
-        </a>
-        <a href="our-impact.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-clay text-ink">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">03</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Our Impact</span>
-        </a>
-        <a href="research.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-coral text-white">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">04</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Research</span>
-        </a>
-        <a href="our-team.html" aria-current="page" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-orchid text-white">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">05</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Our Team</span>
-        </a>
-        <a href="find-support.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-grape text-white">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">06</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Find Support</span>
-        </a>
-      </nav>
-      <a href="contact.html" class="cta-shine rail-card flex items-center justify-center min-h-[52px] rounded-card bg-plum text-white font-semibold text-sm">Contact us</a>
-    </aside>
+<body class="font-body text-ink antialiased">
 
-    <main id="main" class="flex-1 min-w-0 px-5 py-8 lg:p-0 space-y-6">
-      <section class="rounded-card bg-white p-6 sm:p-10 lg:p-12">
-        <p class="inline-block px-5 py-2 rounded-full border-2 border-ink/15 text-sm font-medium bg-cream">Our team</p>
-        <h1 class="mt-6 font-heading font-extrabold tracking-tight leading-[0.95] text-[clamp(2rem,3.6vw,3rem)]">A student-led group building healthier conversations around chronic disease.</h1>
-        <p class="mt-4 text-lg leading-relaxed text-muted max-w-[70ch]">Thrive brings together students, volunteers, and community partners who care about making prevention and support resources easier to find.</p>
-      </section>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-cream focus:px-5 focus:py-3 focus:rounded-full focus:font-semibold">Skip to main content</a>
 
-      <section class="rounded-card bg-white p-6 sm:p-10 lg:p-12">
-        <div class="grid md:grid-cols-3 gap-4">
-          <article class="rounded-card border border-ink/10 p-6">
-            <h2 class="font-heading font-bold text-lg">Ekamjot M.</h2>
-            <p class="mt-2 text-sm text-muted">Student lead and community outreach coordinator.</p>
-          </article>
-          <article class="rounded-card border border-ink/10 p-6">
-            <h2 class="font-heading font-bold text-lg">Aditya R.</h2>
-            <p class="mt-2 text-sm text-muted">Content and education lead.</p>
-          </article>
-          <article class="rounded-card border border-ink/10 p-6">
-            <h2 class="font-heading font-bold text-lg">Manroop M.</h2>
-            <p class="mt-2 text-sm text-muted">Partnerships and event support.</p>
-          </article>
-        </div>
-      </section>
-    </main>
+<header class="lg:hidden sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink/10">
+  <div class="flex items-center justify-between px-5 h-16">
+    <a href="index.html" class="inline-flex items-center min-h-[44px] font-heading font-extrabold text-2xl tracking-tight">thrive<span class="text-clay">.</span></a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"
+            class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-ink text-cream font-semibold text-sm">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      Menu
+    </button>
   </div>
+  <nav id="mobileMenu" hidden aria-label="Primary" class="px-5 pb-6 space-y-2">
+    <a href="disease-info.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-ochre text-ink"><span class="font-heading font-bold mr-3">01</span>Disease Info</a>
+    <a href="our-mission.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-tang text-ink"><span class="font-heading font-bold mr-3">02</span>Our Mission</a>
+    <a href="our-impact.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-clay text-ink"><span class="font-heading font-bold mr-3">03</span>Our Impact</a>
+    <a href="research.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-coral text-white"><span class="font-heading font-bold mr-3">04</span>Research</a>
+    <a href="our-team.html" aria-current="page" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-orchid text-white ring-2 ring-ink ring-inset"><span class="font-heading font-bold mr-3">05</span>Our Team</a>
+    <a href="find-support.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-grape text-white"><span class="font-heading font-bold mr-3">06</span>Find Support</a>
+    <a href="contact.html" class="flex items-center justify-center min-h-[56px] rounded-2xl bg-plum text-white font-semibold">Contact us</a>
+  </nav>
+</header>
+
+<div class="lg:flex lg:gap-6 lg:p-6 lg:min-h-dvh">
+  <aside class="hidden lg:flex lg:flex-col lg:w-[190px] lg:shrink-0 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto gap-2.5">
+    <a href="index.html" class="block pb-1">
+      <span class="font-heading font-extrabold text-3xl tracking-tight leading-none">thrive<span class="text-clay">.</span></span>
+      <span class="block mt-1 text-[10px] font-semibold tracking-[.16em] text-muted uppercase">Health Initiative</span>
+    </a>
+
+    <nav aria-label="Primary" class="flex flex-col gap-2.5">
+      <a href="disease-info.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-ochre text-ink">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">01</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Disease Info</span>
+      </a>
+      <a href="our-mission.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-tang text-ink">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">02</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Our Mission</span>
+      </a>
+      <a href="our-impact.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-clay text-ink">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">03</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Our Impact</span>
+      </a>
+      <a href="research.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-coral text-white">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">04</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Research</span>
+      </a>
+      <a href="our-team.html" aria-current="page" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-orchid text-white">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">05</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Our Team</span>
+      </a>
+      <a href="find-support.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-grape text-white">
+        <span class="flex items-start justify-between">
+          <span class="font-heading font-bold text-lg">06</span>
+          <svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+        <span class="font-semibold text-sm leading-snug">Find Support</span>
+      </a>
+    </nav>
+
+    <a href="contact.html" class="cta-shine rail-card flex items-center justify-center min-h-[52px] rounded-card bg-plum text-white font-semibold text-sm">Contact us</a>
+
+    <div class="flex gap-2 pt-1">
+      <a href="https://www.instagram.com/thrivecdm/" rel="noopener" aria-label="Thrive on Instagram (@thrivecdm)" class="grid place-items-center w-[44px] h-[44px] rounded-2xl bg-ink text-cream">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="mailto:thrivechdm@gmail.com" aria-label="Email Thrive at thrivechdm@gmail.com" class="grid place-items-center w-[44px] h-[44px] rounded-2xl bg-ink text-cream">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+      </a>
+    </div>
+  </aside>
+  <main id="main" class="flex-1 min-w-0 px-5 py-8 lg:p-0 space-y-6">
+
+    <section class="relative isolate overflow-hidden rounded-card bg-orchid text-white p-6 sm:p-10 lg:p-12">
+      <div aria-hidden="true" class="absolute inset-0 -z-10">
+        <div class="grad-blob float-soft" style="width:260px;height:260px;background:linear-gradient(135deg,#F2B705,#DD5A86);opacity:.4;top:-70px;right:-40px"></div>
+        <div class="grad-blob sway-soft" style="width:230px;height:230px;background:linear-gradient(135deg,#7B5EA7,#C6436B);opacity:.4;bottom:-80px;left:-50px"></div>
+        <div class="grad-blob float-soft" style="width:170px;height:170px;background:radial-gradient(circle,#FFFFFF 0%,transparent 70%);opacity:.14;top:38%;right:-30px"></div>
+        <span class="float-soft absolute w-4 h-4 rounded-full" style="background:#F2B705;top:12%;right:8%"></span>
+        <span class="float-soft absolute w-2.5 h-2.5 rounded-full" style="background:#FBE3B0;top:60%;right:4%"></span>
+        <span class="float-soft absolute w-3 h-3 rounded-full" style="background:#E8722C;bottom:12%;right:14%"></span>
+        <span class="float-soft absolute w-2.5 h-2.5 rounded-full" style="background:#FFFFFF;opacity:.55;bottom:26%;left:3%"></span>
+        <svg class="sway-soft absolute" style="width:64px;height:64px;top:5%;right:22%;opacity:.55" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 57C11 40 9 21 30 4c21 17 19 36 0 53z" fill="#3F6B64"/><path d="M30 57V14" stroke="#2C5049" stroke-width="2"/></svg>
+        <svg class="sway-soft absolute" style="width:52px;height:52px;bottom:8%;right:30%;opacity:.5" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 57C11 40 9 21 30 4c21 17 19 36 0 53z" fill="#8FB39B"/></svg>
+      </div>
+      <div class="flex items-baseline gap-4">
+        <span class="font-heading font-bold text-2xl">05</span>
+        <h1 data-text class="font-heading font-extrabold tracking-tight text-[clamp(1.75rem,4vw,3rem)]">Our Team</h1>
+      </div>
+      <p class="mt-4 text-lg font-semibold">Dedication. Expertise. Passion.</p>
+      <p class="mt-2 max-w-[62ch] leading-relaxed">
+        A dynamic blend of talent, passion, and dedication, committed to driving positive change and
+        making a real impact.
+      </p>
+
+      <div data-reveal class="mt-8 rounded-card overflow-hidden illo-hover">
+        <svg viewBox="0 0 460 200" class="w-full h-auto" role="img" aria-label="Flat illustration of the Thrive team standing together and waving, among plants.">
+          <defs>
+            <linearGradient id="teamSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B705"/><stop offset=".55" stop-color="#E8722C"/><stop offset="1" stop-color="#DD5A86"/></linearGradient>
+            <linearGradient id="teamDot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DD5A86"/><stop offset="1" stop-color="#7B5EA7"/></linearGradient>
+          </defs>
+          <rect width="460" height="200" rx="22" fill="#F3E7D6"/>
+          <circle class="float-soft" cx="70" cy="50" r="26" fill="url(#teamSun)"/>
+          <line x1="26" y1="176" x2="434" y2="176" stroke="#1A1815" stroke-width="2" opacity=".22"/>
+          <rect x="40" y="150" width="34" height="26" rx="4" fill="#B85C39"/>
+          <g class="sway-soft"><path d="M57 150c0-30 16-42 30-42-1 24-13 42-30 42z" fill="#3F6B64"/><path d="M57 150c0-24-14-34-26-33 2 22 12 33 26 33z" fill="#8FB39B"/></g>
+          <rect x="392" y="150" width="34" height="26" rx="4" fill="#B85C39"/>
+          <g class="sway-soft"><path d="M409 150c0-30 15-42 29-42-1 24-12 42-29 42z" fill="#3F6B64"/></g>
+          <g>
+            <rect x="150" y="120" width="15" height="56" rx="7" fill="#46566B"/><rect x="169" y="120" width="15" height="56" rx="7" fill="#46566B"/>
+            <path d="M148 96q19 -12 38 0l-4 46 -30 0z" fill="#C6436B"/>
+            <path class="sway-soft" d="M182 104q14 -6 12 -22" stroke="#E8B79A" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M150 108q-10 10 -6 26" stroke="#E8B79A" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="167" cy="80" r="15" fill="#E8B79A"/>
+            <path d="M152 80a15 15 0 0 1 30 0q2 -16 -15 -16t-15 16z" fill="#1A1815"/>
+          </g>
+          <g>
+            <rect x="222" y="122" width="15" height="54" rx="7" fill="#D9A441"/><rect x="241" y="122" width="15" height="54" rx="7" fill="#D9A441"/>
+            <path d="M220 98q19 -12 38 0l-4 44 -30 0z" fill="#63488F"/>
+            <path d="M224 110q-8 12 -2 26" stroke="#D69B76" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M254 110q8 12 2 26" stroke="#D69B76" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="239" cy="82" r="15" fill="#D69B76"/>
+            <path d="M224 82a15 15 0 0 1 30 0q0 -16 -15 -16t-15 16z" fill="#3A2A20"/>
+          </g>
+          <g>
+            <rect x="294" y="120" width="15" height="56" rx="7" fill="#46566B"/><rect x="313" y="120" width="15" height="56" rx="7" fill="#46566B"/>
+            <path d="M292 96q19 -12 38 0l-4 46 -30 0z" fill="#E08A2E"/>
+            <path d="M296 108q-9 11 -4 26" stroke="#B57A56" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M326 108q9 11 4 26" stroke="#B57A56" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="311" cy="80" r="15" fill="#B57A56"/>
+            <path d="M296 80a15 15 0 0 1 30 0q2 -16 -15 -16t-15 16z" fill="#1A1815"/>
+          </g>
+          <circle class="float-soft" cx="120" cy="120" r="6" fill="url(#teamDot)"/>
+          <circle class="float-soft" cx="360" cy="68" r="5" fill="#E8722C"/>
+          <circle class="float-soft" cx="402" cy="112" r="4" fill="#DD5A86"/>
+        </svg>
+      </div>
+
+      <h2 class="mt-10 font-heading font-bold text-sm tracking-[.14em] uppercase">Professionals</h2>
+      <ul data-stagger class="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-ochre text-ink font-heading font-bold text-sm">YC</span><p class="mt-3 font-semibold">Yaping Chang</p><p class="text-sm text-muted">Assistant Professor, Health Research Methods, Evidence, and Impact</p><p class="mt-1 text-sm font-medium">McMaster University</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-tang text-ink font-heading font-bold text-sm">RB</span><p class="mt-3 font-semibold">Rae Brager</p><p class="text-sm text-muted">Associate Professor, Pediatrics</p><p class="mt-1 text-sm font-medium">McMaster University</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-coral text-white font-heading font-bold text-sm">PN</span><p class="mt-3 font-semibold">Pria Nippak</p><p class="text-sm text-muted">Associate Professor, Interim Director of Health Services Management</p><p class="mt-1 text-sm font-medium">Toronto Metropolitan University</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-orchid text-white font-heading font-bold text-sm">AP</span><p class="mt-3 font-semibold">Ally Prebtani</p><p class="text-sm text-muted">Professor, Department of Medicine</p><p class="mt-1 text-sm font-medium">McMaster University</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-grape text-white font-heading font-bold text-sm">KM</span><p class="mt-3 font-semibold">Kozeta Miliku</p><p class="text-sm text-muted">Assistant Professor, Department of Nutritional Sciences</p><p class="mt-1 text-sm font-medium">University of Toronto</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-ochre text-ink font-heading font-bold text-sm">TM</span><p class="mt-3 font-semibold">Theo Moraes</p><p class="text-sm text-muted">Division Head, Respiratory Medicine</p><p class="mt-1 text-sm font-medium">SickKids</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-tang text-ink font-heading font-bold text-sm">JP</span><p class="mt-3 font-semibold">Jacob Pendergrast</p><p class="text-sm text-muted">Medical Director, Blood Transfusion Service</p><p class="mt-1 text-sm font-medium">University Health Network</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-coral text-white font-heading font-bold text-sm">VV</span><p class="mt-3 font-semibold">Vishal Vatts</p><p class="text-sm text-muted">General Practitioner</p><p class="mt-1 text-sm font-medium">Sherwood Park — Strathcona County</p></li>
+      </ul>
+      <h2 class="mt-10 font-heading font-bold text-sm tracking-[.14em] uppercase">Students</h2>
+      <ul data-stagger class="mt-4 grid sm:grid-cols-2 xl:grid-cols-5 gap-3">
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-ochre text-ink font-heading font-bold text-sm">EM</span><p class="mt-3 font-semibold">Ekamjot Mander</p><p class="text-sm text-muted">York University, Kinesiology and Health Science (BSc)</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-tang text-ink font-heading font-bold text-sm">AR</span><p class="mt-3 font-semibold">Aditya Ranjan</p><p class="text-sm text-muted">McGill University, Neuroscience (BSc)</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-coral text-white font-heading font-bold text-sm">MM</span><p class="mt-3 font-semibold">Manroop Mann</p><p class="text-sm text-muted">Schulich School of Business (BBA)</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-orchid text-white font-heading font-bold text-sm">MG</span><p class="mt-3 font-semibold">Manrajdeep Gill</p><p class="text-sm text-muted">Western University, Health Science (BHSc)</p></li>
+        <li class="team-card rounded-2xl bg-cream text-ink p-5"><span aria-hidden="true" class="team-ava grid place-items-center w-11 h-11 rounded-full bg-grape text-white font-heading font-bold text-sm">SR</span><p class="mt-3 font-semibold">Shehraz Riar</p><p class="text-sm text-muted">McMaster University, Health Science (BHSc)</p></li>
+      </ul>
+    </section>
+
+    <footer class="rounded-card bg-night text-cream p-6 sm:p-10 lg:p-12">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <p class="font-heading font-extrabold text-3xl tracking-tight">thrive<span class="text-ochre">.</span></p>
+          <p class="mt-3 text-sm text-cream/80 max-w-[48ch]">
+            Thrive Health Initiative — a student-led organization raising awareness and providing support
+            for the management and prevention of chronic diseases in the Greater Toronto Area.
+          </p>
+          <p class="mt-3 text-sm"><a href="mailto:thrivechdm@gmail.com" class="inline-flex items-center min-h-[44px] underline underline-offset-4 decoration-2">thrivechdm@gmail.com</a></p>
+        </div>
+        <div class="md:text-right text-sm text-cream/80 space-y-3">
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
+            <a href="index.html" class="underline underline-offset-4">Home</a>
+            <a href="disease-info.html" class="underline underline-offset-4">Disease Info</a>
+            <a href="our-mission.html" class="underline underline-offset-4">Our Mission</a>
+            <a href="our-impact.html" class="underline underline-offset-4">Our Impact</a>
+            <a href="find-support.html" class="underline underline-offset-4">Find Support</a>
+            <a href="our-team.html" class="underline underline-offset-4">Our Team</a>
+            <a href="research.html" class="underline underline-offset-4">Research</a>
+            <a href="contact.html" class="underline underline-offset-4">Contact</a>
+          </nav>
+          <p>Ekamjot M. &middot; Aditya R. &middot; Manroop M. &middot; Manrajdeep G. &middot; Shehraz R.</p>
+          <p class="text-cream/70">Thrive is not a healthcare provider. Nothing on this site is medical advice.</p>
+          <p class="pt-2">&copy; <span id="year">2026</span> Thrive Health Initiative</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
 </body>
 </html>

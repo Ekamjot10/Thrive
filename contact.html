@@ -1,110 +1,60 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | Thrive Health Initiative</title>
-  <meta name="description" content="Get in touch with Thrive Health Initiative for partnerships, outreach, or questions.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#F5F1E8', ink: '#1A1815', muted: '#5A544A',
-            sand: '#E4DCC9', clay: '#C0714F', ochre: '#D9A441', tang: '#E08A2E', coral: '#C6436B', orchid: '#9E4E95', grape: '#63488F', plum: '#5F5087', night: '#33264F'
-          },
-          fontFamily: {
-            heading: ['Outfit', 'system-ui', 'sans-serif'],
-            body: ['Rubik', 'system-ui', 'sans-serif']
-          },
-          borderRadius: { card: '1.75rem' }
-        }
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="styles.css">
-  <script src="index.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | Thrive Health Initiative</title>
+<meta name="description" content="Ask Thrive for a school workshop, propose a partnership or ask a question.">
+<link rel="canonical" href="https://thrivecdm.com/contact.html">
+<meta name="theme-color" content="#1d1145">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thrive Health Initiative">
+<meta property="og:title" content="Contact us | Thrive Health Initiative">
+<meta property="og:description" content="Ask Thrive for a school workshop, propose a partnership or ask a question.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="index.js" defer></script><script src="activities.js" defer></script>
 </head>
-<body class="font-body text-ink antialiased bg-cream">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-cream focus:px-5 focus:py-3 focus:rounded-full focus:font-semibold">Skip to main content</a>
-  <header class="lg:hidden sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-ink/10">
-    <div class="flex items-center justify-between px-5 h-16">
-      <a href="index.html" class="inline-flex items-center min-h-[44px] font-heading font-extrabold text-2xl tracking-tight">thrive<span class="text-clay">.</span></a>
-      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-ink text-cream font-semibold text-sm">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        Menu
-      </button>
-    </div>
-    <nav id="mobileMenu" hidden aria-label="Primary" class="px-5 pb-6 space-y-2">
-      <a href="disease-info.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-ochre text-ink"><span class="font-heading font-bold mr-3">01</span>Disease Info</a>
-      <a href="our-mission.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-tang text-ink"><span class="font-heading font-bold mr-3">02</span>Our Mission</a>
-      <a href="our-impact.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-clay text-ink"><span class="font-heading font-bold mr-3">03</span>Our Impact</a>
-      <a href="research.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-coral text-white"><span class="font-heading font-bold mr-3">04</span>Research</a>
-      <a href="our-team.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-orchid text-white"><span class="font-heading font-bold mr-3">05</span>Our Team</a>
-      <a href="find-support.html" class="flex items-center min-h-[56px] px-5 rounded-2xl bg-grape text-white"><span class="font-heading font-bold mr-3">06</span>Find Support</a>
-      <a href="contact.html" class="flex items-center justify-center min-h-[56px] rounded-2xl bg-plum text-white font-semibold">Contact us</a>
-    </nav>
-  </header>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<header class="top">
+<div class="top-in">
+<a class="logo" href="index.html" aria-label="Thrive, home">thrive<i></i></a>
+<button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" class="nav" aria-label="Main"><a href="disease-info.html">Explore the body</a><a href="missions.html">Try it</a><a href="our-mission.html">Why Thrive</a><a href="our-impact.html">Impact</a><a href="research.html">Research</a><a href="our-team.html">Our team</a><a href="find-support.html">Find support</a><a class="nav-cta" href="contact.html" aria-current=page>Contact us</a></nav>
+</div>
+<div class="bar" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="slide light" style="--bg:#ff5d73">
 
-  <div class="lg:flex lg:gap-6 lg:p-6 lg:min-h-dvh">
-    <aside class="hidden lg:flex lg:flex-col lg:w-[190px] lg:shrink-0 lg:sticky lg:top-6 lg:self-start lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto gap-2.5">
-      <a href="index.html" class="block pb-1">
-        <span class="font-heading font-extrabold text-3xl tracking-tight leading-none">thrive<span class="text-clay">.</span></span>
-        <span class="block mt-1 text-[10px] font-semibold tracking-[.16em] text-muted uppercase">Health Initiative</span>
-      </a>
-      <nav aria-label="Primary" class="flex flex-col gap-2.5">
-        <a href="disease-info.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-ochre text-ink">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">01</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Disease Info</span>
-        </a>
-        <a href="our-mission.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-tang text-ink">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">02</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Our Mission</span>
-        </a>
-        <a href="our-impact.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-clay text-ink">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">03</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Our Impact</span>
-        </a>
-        <a href="research.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-coral text-white">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">04</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Research</span>
-        </a>
-        <a href="our-team.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-orchid text-white">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">05</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Our Team</span>
-        </a>
-        <a href="find-support.html" class="rail-card flex flex-col justify-between h-[118px] p-4 rounded-card bg-grape text-white">
-          <span class="flex items-start justify-between"><span class="font-heading font-bold text-lg">06</span><svg class="rail-arrow" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          <span class="font-semibold text-sm leading-snug">Find Support</span>
-        </a>
-      </nav>
-      <a href="contact.html" aria-current="page" class="cta-shine rail-card flex items-center justify-center min-h-[52px] rounded-card bg-plum text-white font-semibold text-sm">Contact us</a>
-    </aside>
+<div class="wrap">
+<div class="split"><div class="rise"><h1>Say hello</h1><p class="lede">Students, teachers, healthcare workers and community groups across the GTA are all welcome.</p><p class="lede"><a href="mailto:thrivechdm@gmail.com">thrivechdm@gmail.com</a><br><a href="https://www.instagram.com/thrivecdm/">Instagram @thrivecdm</a></p><svg viewBox="0 0 480 300" aria-hidden="true" ><g transform="translate(30 10) scale(1)"><g class="a-float"><path d="M30 20H170a22 22 0 0 1 22 22V112a22 22 0 0 1-22 22H92L50 172V134H30A22 22 0 0 1 8 112V42A22 22 0 0 1 30 20Z" fill="#ffc93f"/><g class="a-blink"><ellipse cx="73.0" cy="68" rx="14" ry="16.52" fill="#fff"/><circle class="pupil" cx="73.0" cy="69" r="7.700000000000001" fill="#1d1145"/></g><g class="a-blink"><ellipse cx="127.0" cy="68" rx="14" ry="16.52" fill="#fff"/><circle class="pupil" cx="127.0" cy="69" r="7.700000000000001" fill="#1d1145"/></g><path d="M84.6 92.6h30.800000000000004q0 23.1 -15.400000000000002 23.1t-15.400000000000002 -23.1z" fill="#1d1145"/><path d="M92.3 110.0q7.700000000000001 -9.24 15.400000000000002 0q-7.700000000000001 9.24 -15.400000000000002 0z" fill="#ff5d73"/></g></g><g transform="translate(250 40) scale(0.95)"><g class="a-float"><path d="M30 20H170a22 22 0 0 1 22 22V112a22 22 0 0 1-22 22H92L50 172V134H30A22 22 0 0 1 8 112V42A22 22 0 0 1 30 20Z" fill="#62cdff"/><g class="a-blink"><ellipse cx="73.0" cy="68" rx="14" ry="16.52" fill="#fff"/><circle class="pupil" cx="73.0" cy="69" r="7.700000000000001" fill="#1d1145"/></g><g class="a-blink"><ellipse cx="127.0" cy="68" rx="14" ry="16.52" fill="#fff"/><circle class="pupil" cx="127.0" cy="69" r="7.700000000000001" fill="#1d1145"/></g><path d="M84.6 92.6h30.800000000000004q0 23.1 -15.400000000000002 23.1t-15.400000000000002 -23.1z" fill="#1d1145"/><path d="M92.3 110.0q7.700000000000001 -9.24 15.400000000000002 0q-7.700000000000001 9.24 -15.400000000000002 0z" fill="#ff5d73"/></g></g><g transform="translate(60 150) scale(0.85)"><g class=""><path d="M24 42Q22 10 50 10Q78 10 76 42L80 84H20Z" fill="#1a1026"/><path d="M42 122V164M58 122V164" stroke="#2f87c4" stroke-width="14"/><path d="M34 168H48M53 168H67" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M32 86Q8 78 6 52M68 86Q86 104 82 124" stroke="#dda273" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M30 88Q30 72 50 72Q70 72 70 88L72 130H28Z" fill="#3fd6b4"/><path d="M56 72Q70 73 70 88L72 130H60Z" fill="#1d1145" fill-opacity=".14"/><rect x="44" y="60" width="12" height="16" rx="6" fill="#dda273"/><circle cx="50" cy="42" r="23" fill="#dda273"/><path d="M28 38Q36 22 50 22Q66 22 72 38Q76 12 50 12Q24 12 28 38Z" fill="#1a1026"/><circle cx="42" cy="44" r="2.8" fill="#1d1145"/><circle cx="58" cy="44" r="2.8" fill="#1d1145"/><path d="M43 52q7 7 14 0" stroke="#1d1145" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g><g transform="translate(180 150) scale(0.85)"><g class=""><circle cx="28" cy="34" r="12" fill="#1a1026"/><circle cx="30" cy="20" r="12" fill="#1a1026"/><circle cx="42" cy="12" r="12" fill="#1a1026"/><circle cx="58" cy="12" r="12" fill="#1a1026"/><circle cx="70" cy="20" r="12" fill="#1a1026"/><circle cx="72" cy="34" r="12" fill="#1a1026"/><path d="M42 122V164M58 122V164" stroke="#a05bd0" stroke-width="14"/><path d="M34 168H48M53 168H67" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M32 86Q8 74 10 46M68 86Q92 74 90 46" stroke="#f0bd94" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M30 88Q30 72 50 72Q70 72 70 88L72 130H28Z" fill="#b77be6"/><path d="M56 72Q70 73 70 88L72 130H60Z" fill="#1d1145" fill-opacity=".14"/><rect x="44" y="60" width="12" height="16" rx="6" fill="#f0bd94"/><circle cx="50" cy="42" r="23" fill="#f0bd94"/><circle cx="42" cy="44" r="2.8" fill="#1d1145"/><circle cx="58" cy="44" r="2.8" fill="#1d1145"/><path d="M43 52q7 7 14 0" stroke="#1d1145" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g><g transform="translate(320 150) scale(0.85)"><g class=""><path d="M24 42Q22 10 50 10Q78 10 76 42L80 84H20Z" fill="#3b2114"/><path d="M42 122V164M58 122V164" stroke="#a05bd0" stroke-width="14"/><path d="M34 168H48M53 168H67" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M32 86Q8 78 6 52M68 86Q86 104 82 124" stroke="#a8683f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M30 88Q30 72 50 72Q70 72 70 88L72 130H28Z" fill="#62cdff"/><path d="M56 72Q70 73 70 88L72 130H60Z" fill="#1d1145" fill-opacity=".14"/><rect x="44" y="60" width="12" height="16" rx="6" fill="#a8683f"/><circle cx="50" cy="42" r="23" fill="#a8683f"/><path d="M28 38Q36 22 50 22Q66 22 72 38Q76 12 50 12Q24 12 28 38Z" fill="#3b2114"/><circle cx="42" cy="44" r="2.8" fill="#1d1145"/><circle cx="58" cy="44" r="2.8" fill="#1d1145"/><path d="M43 52q7 7 14 0" stroke="#1d1145" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g></svg></div><div class="panel rise form" data-act="contact"><fieldset class="checks" style="border:0"><legend>What’s it about?</legend><label><input type="radio" name="why" id="w1" value="Workshop for our school" checked>A workshop for our school</label><label><input type="radio" name="why" id="w2" value="Partnership">A partnership</label><label><input type="radio" name="why" id="w3" value="Volunteering with Thrive">Volunteering</label><label><input type="radio" name="why" id="w4" value="Question">A question</label></fieldset><label>Your name<input class="field" id="c1" autocomplete="name"></label><label>Your message<textarea class="field" id="c2"></textarea></label><div class="picks light"><a class="btn mail-go" href="mailto:thrivechdm@gmail.com">Open in my email app</a><button class="btn ghost copy" type="button">Copy message</button></div><p class="out" aria-live="polite">This opens a draft in your own email app. Nothing is sent until you send it.</p></div></div>
+</div>
+<svg class="edge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q200 0 420 50T860 40T1200 50V120H0Z" fill="#1d1145"/></svg>
+</section>
 
-    <main id="main" class="flex-1 min-w-0 px-5 py-8 lg:p-0 space-y-6">
-      <section class="rounded-card bg-white p-6 sm:p-10 lg:p-12">
-        <p class="inline-block px-5 py-2 rounded-full border-2 border-ink/15 text-sm font-medium bg-cream">Contact</p>
-        <h1 class="mt-6 font-heading font-extrabold tracking-tight leading-[0.95] text-[clamp(2rem,3.6vw,3rem)]">Reach out for partnerships, questions, or workshop ideas.</h1>
-        <p class="mt-4 text-lg leading-relaxed text-muted max-w-[70ch]">We welcome outreach from students, educators, healthcare partners, and community organizations across the GTA.</p>
-      </section>
-
-      <section class="rounded-card bg-white p-6 sm:p-10 lg:p-12">
-        <div class="grid md:grid-cols-2 gap-4">
-          <article class="rounded-card border border-ink/10 p-6">
-            <h2 class="font-heading font-bold text-lg">Email</h2>
-            <p class="mt-2 text-sm text-muted"><a href="mailto:thrivechdm@gmail.com" class="text-plum underline">thrivechdm@gmail.com</a></p>
-          </article>
-          <article class="rounded-card border border-ink/10 p-6">
-            <h2 class="font-heading font-bold text-lg">Social</h2>
-            <p class="mt-2 text-sm text-muted"><a href="https://www.instagram.com/thrivecdm/" class="text-plum underline">Instagram @thrivecdm</a></p>
-          </article>
-        </div>
-      </section>
-    </main>
-  </div>
+<section class="slide" style="--bg:#1d1145">
+<div class="sky"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class=a-twinkle style=animation-delay:-1.3s cx="308" cy="404" r="1.5" fill="#fff" opacity="0.4"/><circle  cx="1097" cy="96" r="2" fill="#fff" opacity="0.9"/><circle  cx="118" cy="519" r="2" fill="#fff" opacity="0.4"/><circle  cx="176" cy="444" r="3" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-1.0s cx="1128" cy="434" r="1.5" fill="#fff" opacity="0.9"/><circle  cx="253" cy="228" r="4" fill="#fff" opacity="0.4"/><circle  cx="1181" cy="599" r="3" fill="#fff" opacity="0.4"/><circle  cx="452" cy="47" r="4" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-1.2s cx="295" cy="553" r="1.5" fill="#fff" opacity="0.9"/><circle  cx="631" cy="573" r="2" fill="#fff" opacity="0.4"/><circle  cx="1191" cy="584" r="2" fill="#fff" opacity="0.6"/><circle  cx="199" cy="560" r="1.5" fill="#fff" opacity="0.9"/><circle class=a-twinkle style=animation-delay:-0.2s cx="421" cy="508" r="4" fill="#fff" opacity="0.6"/><circle  cx="1591" cy="321" r="3" fill="#fff" opacity="0.9"/><circle  cx="928" cy="370" r="2" fill="#fff" opacity="0.4"/><circle  cx="368" cy="715" r="2" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-2.3s cx="1075" cy="506" r="2" fill="#fff" opacity="0.9"/><circle  cx="919" cy="294" r="4" fill="#fff" opacity="0.4"/><circle  cx="241" cy="524" r="3" fill="#fff" opacity="0.4"/><circle  cx="1550" cy="350" r="2" fill="#fff" opacity="0.6"/><circle class=a-twinkle style=animation-delay:-1.7s cx="1368" cy="79" r="4" fill="#fff" opacity="0.9"/><circle  cx="642" cy="348" r="2" fill="#fff" opacity="0.9"/><circle  cx="1017" cy="593" r="3" fill="#fff" opacity="0.4"/><circle  cx="191" cy="276" r="3" fill="#fff" opacity="0.9"/><circle class=a-twinkle style=animation-delay:-2.7s cx="124" cy="748" r="2" fill="#fff" opacity="0.9"/><circle  cx="1183" cy="697" r="3" fill="#fff" opacity="0.6"/><circle  cx="1467" cy="395" r="2" fill="#fff" opacity="0.4"/><circle  cx="945" cy="363" r="2" fill="#fff" opacity="0.9"/><circle class=a-twinkle style=animation-delay:-0.5s cx="120" cy="223" r="2" fill="#fff" opacity="0.4"/><circle  cx="1512" cy="253" r="3" fill="#fff" opacity="0.6"/><circle  cx="1016" cy="82" r="2" fill="#fff" opacity="0.6"/><circle  cx="822" cy="562" r="2" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-3.3s cx="1126" cy="285" r="3" fill="#fff" opacity="0.6"/><circle  cx="1398" cy="389" r="2" fill="#fff" opacity="0.4"/><circle  cx="169" cy="180" r="2" fill="#fff" opacity="0.4"/><circle  cx="1348" cy="238" r="1.5" fill="#fff" opacity="0.6"/><circle class=a-twinkle style=animation-delay:-3.3s cx="373" cy="269" r="2" fill="#fff" opacity="0.4"/><circle  cx="298" cy="429" r="4" fill="#fff" opacity="0.6"/><circle  cx="1248" cy="579" r="2" fill="#fff" opacity="0.4"/><circle  cx="1414" cy="879" r="4" fill="#fff" opacity="0.9"/><circle class=a-twinkle style=animation-delay:-2.6s cx="1515" cy="55" r="3" fill="#fff" opacity="0.9"/><circle  cx="1145" cy="401" r="3" fill="#fff" opacity="0.6"/><circle  cx="807" cy="106" r="3" fill="#fff" opacity="0.9"/><circle  cx="820" cy="63" r="2" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-3.9s cx="902" cy="166" r="1.5" fill="#fff" opacity="0.6"/><circle  cx="1230" cy="53" r="1.5" fill="#fff" opacity="0.4"/><circle  cx="1160" cy="154" r="4" fill="#fff" opacity="0.4"/><circle  cx="744" cy="628" r="1.5" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-3.5s cx="1257" cy="385" r="2" fill="#fff" opacity="0.9"/><circle  cx="516" cy="355" r="4" fill="#fff" opacity="0.6"/><circle  cx="971" cy="125" r="1.5" fill="#fff" opacity="0.6"/><circle  cx="954" cy="491" r="3" fill="#fff" opacity="0.6"/><circle class=a-twinkle style=animation-delay:-0.3s cx="209" cy="767" r="2" fill="#fff" opacity="0.9"/><circle  cx="542" cy="490" r="2" fill="#fff" opacity="0.9"/><circle  cx="47" cy="210" r="4" fill="#fff" opacity="0.6"/><circle  cx="300" cy="706" r="4" fill="#fff" opacity="0.4"/><circle class=a-twinkle style=animation-delay:-3.0s cx="610" cy="658" r="1.5" fill="#fff" opacity="0.9"/><circle  cx="534" cy="530" r="2" fill="#fff" opacity="0.4"/><circle  cx="728" cy="790" r="2" fill="#fff" opacity="0.9"/><circle  cx="1109" cy="797" r="4" fill="#fff" opacity="0.6"/><g data-depth="20"><clipPath id="c71"><circle cx="1380" cy="260" r="110"/></clipPath><circle cx="1380" cy="260" r="110" fill="#d9632b"/><g clip-path="url(#c71)"><circle cx="1353.6" cy="238.0" r="110" fill="#ff8f3f"/><path d="M1270 238.0q55.0 33.0 110 0t110 0M1270 298.5q55.0 33.0 110 0t110 0" stroke="#fff" stroke-opacity=".22" stroke-width="17.6" fill="none"/></g><ellipse cx="1380" cy="260" rx="187.0" ry="46.199999999999996" fill="none" stroke="#ffc93f" stroke-width="13.2" transform="rotate(-18 1380 260)" pathLength="100" stroke-dasharray="68 32" stroke-dashoffset="9"/></g></svg></div>
+<div class="wrap">
+<div class="head rise"><h2>Backed by healthcare professionals and researchers</h2><p>When you work with Thrive, you work with students and the professionals on our team.</p></div><div class="rise"><div class="faces" style="--ring:#1d1145"><a class="face" href="our-team.html#yaping-chang" style="--fc:#62cdff" aria-label="Yaping Chang, Assistant Professor, Health Research Methods, Evidence, and Impact"><svg viewBox="0 0 200 200" aria-hidden="true" ><rect width="200" height="200" fill="#1d1145"/><circle class=a-twinkle style=animation-delay:-2.1s cx="77" cy="93" r="2" fill="#fff" opacity="0.4"/><circle  cx="196" cy="180" r="4" fill="#fff" opacity="0.9"/><circle  cx="71" cy="28" r="1.5" fill="#fff" opacity="0.4"/><circle  cx="98" cy="191" r="3" fill="#fff" opacity="0.6"/><circle class=a-twinkle style=animation-delay:-3.4s cx="81" cy="163" r="3" fill="#fff" opacity="0.4"/><circle  cx="141" cy="15" r="2" fill="#fff" opacity="0.4"/><circle  cx="38" cy="180" r="4" fill="#fff" opacity="0.9"/><circle  cx="175" cy="53" r="2" fill="#fff" opacity="0.9"/><circle class=a-twinkle style=animation-delay:-0.5s cx="183" cy="163" r="1.5" fill="#fff" opacity="0.6"/><circle  cx="104" cy="20" r="4" fill="#fff" opacity="0.6"/><circle  cx="163" cy="153" r="2" fill="#fff" opacity="0.9"/><circle  cx="104" cy="129" r="2" fill="#fff" opacity="0.4"/><clipPath id="c69"><circle cx="100" cy="108" r="66"/></clipPath><circle cx="100" cy="108" r="66" fill="#3a9fd6"/><g clip-path="url(#c69)"><circle cx="84.16" cy="94.8" r="66" fill="#62cdff"/><path d="M34 94.8q33.0 19.8 66 0t66 0M34 131.1q33.0 19.8 66 0t66 0" stroke="#fff" stroke-opacity=".22" stroke-width="10.56" fill="none"/></g><ellipse cx="100" cy="108" rx="112.2" ry="27.72" fill="none" stroke="#fff4e2" stroke-width="7.92" transform="rotate(-18 100 108)" pathLength="100" stroke-dasharray="68 32" stroke-dashoffset="9"/><g class="a-blink"><ellipse cx="76.0" cy="92" rx="13" ry="15.34" fill="#fff"/><circle class="pupil" cx="76.0" cy="93" r="7.15" fill="#1d1145"/></g><g class="a-blink"><ellipse cx="116.0" cy="92" rx="13" ry="15.34" fill="#fff"/><circle class="pupil" cx="116.0" cy="93" r="7.15" fill="#1d1145"/></g><path d="M81.7 116.7q14.3 15.730000000000002 28.6 0" fill="none" stroke="#1d1145" stroke-width="4.68" stroke-linecap="round"/><text x="98" y="156" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="30" fill="#1d1145">YC</text></svg></a><a class="face" href="our-team.html#rae-brager" style="--fc:#ff5d73" aria-label="Rae Brager, Associate Professor, Pediatrics"><img src="assets/team/rae-brager.webp" alt="Rae Brager" width="480" height="480" loading=lazy></a><a class="face" href="our-team.html#pria-nippak" style="--fc:#ffc93f" aria-label="Pria Nippak, Associate Professor and Interim Director, Health Services Management"><img src="assets/team/pria-nippak.webp" alt="Pria Nippak" width="480" height="480" loading=lazy></a><a class="face" href="our-team.html#ally-prebtani" style="--fc:#3fd6b4" aria-label="Ally Prebtani, Professor, Department of Medicine"><img src="assets/team/ally-prebtani.webp" alt="Ally Prebtani" width="480" height="480" loading=lazy></a><a class="face" href="our-team.html#kozeta-miliku" style="--fc:#ff8f3f" aria-label="Kozeta Miliku, Assistant Professor, Department of Nutritional Sciences"><img src="assets/team/kozeta-miliku.webp" alt="Kozeta Miliku" width="480" height="480" loading=lazy></a><a class="face" href="our-team.html#theo-moraes" style="--fc:#62cdff" aria-label="Theo Moraes, Division Head, Respiratory Medicine"><img src="assets/team/theo-moraes.webp" alt="Theo Moraes" width="480" height="480" loading=lazy></a><a class="face" href="our-team.html#jacob-pendergrast" style="--fc:#ff5d73" aria-label="Jacob Pendergrast, Medical Director, Blood Transfusion Service"><img src="assets/team/jacob-pendergrast.webp" alt="Jacob Pendergrast" width="480" height="480" loading=lazy></a><a class="face" href="our-team.html#vishal-vatts" style="--fc:#ffc93f" aria-label="Vishal Vatts, General Practitioner"><svg viewBox="0 0 200 200" aria-hidden="true" ><rect width="200" height="200" fill="#1d1145"/><circle class=a-twinkle style=animation-delay:-2.1s cx="77" cy="93" r="2" fill="#fff" opacity="0.4"/><circle  cx="196" cy="180" r="4" fill="#fff" opacity="0.9"/><circle  cx="71" cy="28" r="1.5" fill="#fff" opacity="0.4"/><circle  cx="98" cy="191" r="3" fill="#fff" opacity="0.6"/><circle class=a-twinkle style=animation-delay:-3.4s cx="81" cy="163" r="3" fill="#fff" opacity="0.4"/><circle  cx="141" cy="15" r="2" fill="#fff" opacity="0.4"/><circle  cx="38" cy="180" r="4" fill="#fff" opacity="0.9"/><circle  cx="175" cy="53" r="2" fill="#fff" opacity="0.9"/><circle class=a-twinkle style=animation-delay:-0.5s cx="183" cy="163" r="1.5" fill="#fff" opacity="0.6"/><circle  cx="104" cy="20" r="4" fill="#fff" opacity="0.6"/><circle  cx="163" cy="153" r="2" fill="#fff" opacity="0.9"/><circle  cx="104" cy="129" r="2" fill="#fff" opacity="0.4"/><clipPath id="c70"><circle cx="100" cy="108" r="66"/></clipPath><circle cx="100" cy="108" r="66" fill="#e8a320"/><g clip-path="url(#c70)"><circle cx="84.16" cy="94.8" r="66" fill="#ffc93f"/><path d="M34 94.8q33.0 19.8 66 0t66 0M34 131.1q33.0 19.8 66 0t66 0" stroke="#fff" stroke-opacity=".22" stroke-width="10.56" fill="none"/></g><ellipse cx="100" cy="108" rx="112.2" ry="27.72" fill="none" stroke="#fff4e2" stroke-width="7.92" transform="rotate(-18 100 108)" pathLength="100" stroke-dasharray="68 32" stroke-dashoffset="9"/><g class="a-blink"><ellipse cx="76.0" cy="92" rx="13" ry="15.34" fill="#fff"/><circle class="pupil" cx="76.0" cy="93" r="7.15" fill="#1d1145"/></g><g class="a-blink"><ellipse cx="116.0" cy="92" rx="13" ry="15.34" fill="#fff"/><circle class="pupil" cx="116.0" cy="93" r="7.15" fill="#1d1145"/></g><path d="M81.7 116.7q14.3 15.730000000000002 28.6 0" fill="none" stroke="#1d1145" stroke-width="4.68" stroke-linecap="round"/><text x="98" y="156" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="30" fill="#1d1145">VV</text></svg></a></div></div><div class="btns rise"><a class="btn" href="our-team.html">Meet the team</a></div>
+</div>
+<svg class="edge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80Q300 -10 640 60T1200 30V120H0Z" fill="#12092f"/></svg>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<div>
+<a class="logo" href="index.html" aria-label="Thrive, home">thrive<i></i></a>
+<p>Thrive Health Initiative is a student-led organization in the Greater Toronto Area, backed by a team of healthcare professionals and researchers.</p>
+<p><a class="mail" href="mailto:thrivechdm@gmail.com">thrivechdm@gmail.com</a><br><a class="mail" href="https://www.instagram.com/thrivecdm/">Instagram @thrivecdm</a></p>
+<p>Thrive is not a healthcare provider, and nothing on this site is medical advice. In an emergency, call 911.</p>
+<p>&copy; <span id="year">2026</span> Thrive Health Initiative</p>
+</div>
+<nav aria-label="Footer"><a href="index.html">Home</a><a href="disease-info.html">Explore the body</a><a href="missions.html">Try it</a><a href="our-mission.html">Why Thrive</a><a href="our-impact.html">Impact</a><a href="research.html">Research</a><a href="our-team.html">Our team</a><a href="find-support.html">Find support</a><a href="contact.html">Contact us</a></nav>
+</div>
+</footer>
 </body>
 </html>

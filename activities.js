@@ -406,6 +406,20 @@
     set();
   });
 
+  /* ---------- What gets in your way? ---------- */
+  act('barrier', function (root) {
+    var bs = $$('.pick', root), out = $('.say', root);
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.dataset, a = el('a', '', d.l);
+        press(bs, b);
+        a.href = d.h;
+        out.textContent = '';
+        out.append(el('b', '', d.t), d.p + ' ', a);
+      });
+    });
+  });
+
   /* ---------- Copy tools ---------- */
   function copy(text, out, done) {
     function no() { out.textContent = 'Copying is blocked in this browser. Here it is to select: ' + text; }

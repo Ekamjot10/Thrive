@@ -406,6 +406,60 @@
     set();
   });
 
+  /* ---------- Where would you land? Compare with our study ---------- */
+  act('land', function (root) {
+    var items = JSON.parse(root.dataset.items), picks = $('.picks', root), input = $('input', root), num = $('output', root);
+    var slot = $('.res-slot', root), ends = $$('.ends span', root), now;
+    var bs = items.map(function (it) {
+      var b = el('button', 'pick', it.n);
+      b.type = 'button';
+      b.addEventListener('click', function () { show(it, b); });
+      picks.append(b);
+      return b;
+    });
+    function show(it, b) {
+      now = it; press(bs, b);
+      $('.q', root).textContent = it.q;
+      input.max = it.v.length;
+      input.value = num.textContent = Math.ceil(it.v.length / 2);
+      ends[0].textContent = it.lo; ends[1].textContent = it.hi;
+      slot.textContent = '';
+    }
+    input.addEventListener('input', function () { num.textContent = input.value; slot.textContent = ''; });
+    $('.btn', root).addEventListener('click', function () {
+      var me = +input.value, top = Math.max.apply(null, now.v), lower = 0, plot = el('div', 'plot'), wrap = el('div', 'cols');
+      now.v.forEach(function (v, i) {
+        var s = el('span', i + 1 === me ? 'you' : ''), bar = el('i');
+        if (i + 1 < me) lower += v;
+        bar.style.setProperty('--h', v / top);
+        s.append(el('b', '', String(v)), bar, el('em', '', String(i + 1)));
+        plot.append(s);
+      });
+      plot.setAttribute('aria-hidden', 'true');
+      var same = now.v[me - 1], higher = 36 - lower - same, link = el('a', '', now.l), p = el('p');
+      link.href = now.h;
+      p.append('You picked ' + me + '. Out of 36 people, ' + same + ' picked the same, ' + lower + ' picked lower and ' + higher + ' picked higher. ' + now.t + ' ', link);
+      wrap.append(p, plot);
+      slot.textContent = '';
+      slot.append(wrap);
+    });
+    show(items[0], bs[0]);
+  });
+
+  /* ---------- What gets in your way? ---------- */
+  act('barrier', function (root) {
+    var bs = $$('.pick', root), out = $('.say', root);
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = b.dataset, a = el('a', '', d.l);
+        press(bs, b);
+        a.href = d.h;
+        out.textContent = '';
+        out.append(el('b', '', d.t), d.p + ' ', a);
+      });
+    });
+  });
+
   /* ---------- Copy tools ---------- */
   function copy(text, out, done) {
     function no() { out.textContent = 'Copying is blocked in this browser. Here it is to select: ' + text; }

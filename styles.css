@@ -19,7 +19,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--space); }
 body { margin: 0; font: 400 1.0625rem/1.6 var(--body); color: var(--cream); background: var(--space); overflow-x: clip; }
 h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.06; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, min(5.4vw, 8.4vh), 4.75rem); }
+h1 { font-size: clamp(2.5rem, min(5.2vw, 7.4vh), 4.75rem); }
 h2 { font-size: clamp(2rem, 4vw, 3.35rem); }
 h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; }
 p { margin: 0; max-width: 62ch; text-wrap: pretty; }
@@ -60,7 +60,7 @@ button { cursor: pointer; }
 
 /* ---------- slides: every section is one illustrated scene ---------- */
 .slide { position: relative; isolation: isolate; overflow: clip; background: var(--bg); padding: clamp(72px, 9vw, 128px) max(20px, 5vw) clamp(130px, 15vw, 210px); }
-.slide.full { min-height: min(calc(100svh - 68px), 940px); display: grid; align-items: center; }
+.slide.full { padding-top: clamp(36px, 5vh, 90px); min-height: min(calc(100svh - 68px), 940px); display: grid; align-items: center; }
 .light { color: var(--ink); }
 .wrap { width: 100%; max-width: 1200px; margin: auto; position: relative; z-index: 2; }
 .edge { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(50px, 8vw, 120px); z-index: 3; pointer-events: none; }

@@ -1,0 +1,428 @@
+/* Thrive: interactive activities. Each block looks for [data-act="name"]
+   and does nothing on pages that don't have it. */
+(function () {
+  'use strict';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var INK = '#1d1145';
+  function $(s, el) { return el.querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call(el.querySelectorAll(s)); }
+  function act(name, fn) { var el = document.querySelector('[data-act="' + name + '"]'); if (el) fn(el); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function press(list, on) { list.forEach(function (b) { b.setAttribute('aria-pressed', b === on); }); }
+
+  // Mission badges, kept only in this browser
+  var KEY = 'thrive-badges', won = [];
+  try { won = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { /* storage unavailable */ }
+  function showBadges() {
+    $$('[data-badge]', document).forEach(function (b) {
+      var has = won.indexOf(b.dataset.badge) > -1;
+      b.classList.toggle('won', has);
+      $('.st', b).textContent = has ? 'Done' : 'Not done yet';
+    });
+  }
+  function win(id) {
+    if (won.indexOf(id) > -1) return;
+    won.push(id);
+    try { localStorage.setItem(KEY, JSON.stringify(won)); } catch (e) { /* storage unavailable */ }
+    showBadges();
+  }
+  showBadges();
+
+  // Canvas helper: sharp on any screen, runs only while its slide is visible
+  function stage(root, draw) {
+    var c = $('canvas', root), x = c.getContext('2d'), on = false, last = 0, W = 0, H = 0;
+    function size() {
+      var d = Math.min(devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight;
+      c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+      if (calm) draw(x, W, H, 0);
+    }
+    function loop(t) {
+      if (!on) return;
+      var dt = Math.min((t - last) / 1000, .05); last = t;
+      draw(x, W, H, dt); requestAnimationFrame(loop);
+    }
+    new ResizeObserver(size).observe(c);
+    root.closest('.slide').addEventListener('live', function (e) {
+      var was = on; on = e.detail && !calm;
+      if (on && !was) { last = performance.now(); requestAnimationFrame(loop); }
+    });
+    return { // with reduced motion, jump to the result instead of animating
+      nudge: function () { if (calm) { for (var i = 0; i < 90; i++) draw(x, W, H, .04); } }
+    };
+  }
+  function face(x, cx, cy, r, sad) {
+    x.fillStyle = '#fff';
+    [-1, 1].forEach(function (s) { x.beginPath(); x.ellipse(cx + s * r * .42, cy - r * .1, r * .27, r * .33, 0, 0, 7); x.fill(); });
+    x.fillStyle = INK;
+    [-1, 1].forEach(function (s) { x.beginPath(); x.arc(cx + s * r * .42, cy - r * .06, r * .14, 0, 7); x.fill(); });
+    x.strokeStyle = INK; x.lineWidth = Math.max(1.5, r * .09); x.lineCap = 'round';
+    x.beginPath(); if (sad) x.arc(cx, cy + r * .72, r * .26, 3.6, 5.8); else x.arc(cx, cy + r * .3, r * .28, .4, 2.75); x.stroke();
+  }
+
+  /* ---------- Picture 20 people ---------- */
+  act('crowd', function (root) {
+    var ppl = $$('.crowd svg', root), says = $$('[data-say]', root), picks = $$('.pick', root);
+    // Scatter who lights up, so it doesn't look like a sorted row
+    var order = [3, 11, 7, 16, 0, 13, 9, 18, 5, 1, 14, 6, 19, 2, 10, 15, 4, 12, 8, 17];
+    function show(i) {
+      press(picks, picks[i]);
+      var n = +picks[i].dataset.n;
+      order.forEach(function (p, k) { ppl[p].classList.toggle('on', k < n); });
+      says.forEach(function (s, k) { s.hidden = k !== i; });
+    }
+    picks.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+    show(0);
+  });
+
+  /* ---------- Body explorer ---------- */
+  act('explorer', function (root) {
+    var tabs = $$('[role=tab]', root), panels = $$('.tabpanel', root), organs = $$('.organ', root);
+    function show(id, focus) {
+      if (!panels.some(function (p) { return p.id === id; })) return;
+      panels.forEach(function (p) { p.hidden = p.id !== id; p.classList.toggle('panel-in', p.id === id); });
+      tabs.forEach(function (t) {
+        var on = t.id === 'tab-' + id;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      organs.forEach(function (o) { o.classList.toggle('sel', o.dataset.organ === id); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.id.slice(4)); });
+      t.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        show(tabs[(i + d + tabs.length) % tabs.length].id.slice(4), true);
+      });
+    });
+    organs.forEach(function (o) { o.addEventListener('click', function () { show(o.dataset.organ); }); });
+    function fromHash() {
+      var id = location.hash.slice(1);
+      if (panels.some(function (p) { return p.id === id; })) { show(id); root.scrollIntoView(); }
+    }
+    show('heart'); fromHash();
+    addEventListener('hashchange', fromHash);
+  });
+
+  /* ---------- Artery ---------- */
+  act('artery', function (root) {
+    var picks = $$('.pick', root), out = $('.out', root), n = 0, plaque = 0, t = 0, cells = [];
+    var say = ['Clear road. Blood slides through and the heart barely has to try.',
+      'A little plaque is sticking to the walls. You wouldn’t feel a thing yet.',
+      'The path is narrower. The heart pushes harder to move the same blood.',
+      'Tight squeeze. This is when people may notice chest pain or get winded easily.',
+      'Nearly blocked. If a clot plugs the gap, blood can’t reach the heart. That’s a heart attack.'];
+    for (var i = 0; i < 26; i++) cells.push({ x: Math.random(), y: Math.random() * 2 - 1, s: .8 + Math.random() * .5, r: Math.random() * 6 });
+    function bump(u) { return Math.exp(-Math.pow((u - .58) / .17, 2)); }
+    var st = stage(root, function (x, W, H, dt) {
+      t += dt; plaque += (n / 4 * .8 - plaque) * Math.min(1, dt * 1.6);
+      var mid = H / 2, R = H * .33, beat = 1 + .03 * Math.max(0, Math.sin(t * (5 + n * 1.6)));
+      x.fillStyle = '#4a1030'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#d63a5e'; x.fillRect(0, mid - R * 1.3 * beat, W, R * 2.6 * beat);
+      x.fillStyle = '#ff8b98'; x.fillRect(0, mid - R * 1.16 * beat, W, R * 2.32 * beat);
+      x.fillStyle = '#7d1733'; x.fillRect(0, mid - R * beat, W, R * 2 * beat);
+      [-1, 1].forEach(function (s) {
+        x.fillStyle = s < 0 ? '#ffc93f' : '#f0b32c'; x.beginPath(); x.moveTo(0, mid + s * R * beat);
+        for (var u = 0; u <= 1.001; u += .02) x.lineTo(u * W, mid + s * (R * beat - R * plaque * bump(u) * (1 + .07 * Math.sin(u * 50 + s))));
+        x.lineTo(W, mid + s * R * beat); x.fill();
+      });
+      if (plaque > .16) [-1, 1].forEach(function (s) { face(x, W * .58, mid + s * R * (1 - plaque * .42), R * plaque * .38, false); });
+      var flow = .2 * (1 - plaque * .72), r = Math.max(9, H * .05);
+      cells.forEach(function (c) {
+        c.x += dt * flow * c.s * (1 + plaque * 1.6 * bump(c.x));
+        if (c.x > 1.05) { c.x = -.05; c.y = Math.random() * 2 - 1; }
+        var room = R * (1 - plaque * bump(c.x)) - r * .8, y = mid + c.y * Math.max(2, room) + Math.sin(t * 2 + c.r) * 2;
+        x.fillStyle = '#ff5d73'; x.beginPath(); x.ellipse(c.x * W, y, r * 1.15, r * .88, Math.sin(c.r + t) * .4, 0, 7); x.fill();
+        x.fillStyle = '#d63a5e'; x.beginPath(); x.ellipse(c.x * W, y, r * .55, r * .38, Math.sin(c.r + t) * .4, 0, 7); x.fill();
+      });
+    });
+    function set() { n = picks.filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; }).length; out.textContent = say[n]; st.nudge(); }
+    picks.forEach(function (p) { p.addEventListener('click', function () { p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true'); set(); }); });
+    set();
+  });
+
+  /* ---------- Air quality ---------- */
+  act('air', function (root) {
+    var r = $('input', root), o = $('output', root), bits = $$('.bits circle', root), smog = $('.smog', root), hole = $('.hole', root);
+    var info = [
+      ['Low risk', 'Enjoy your usual outdoor activities.', 'Enjoy your usual outdoor activities.'],
+      ['Moderate risk', 'Consider cutting back or rescheduling hard exercise outside if you have symptoms.', 'Keep your usual plans unless you have symptoms like coughing or throat irritation.'],
+      ['High risk', 'Cut back or reschedule hard exercise outside.', 'Consider cutting back on hard exercise outside if you have symptoms like coughing or throat irritation.'],
+      ['Very high risk', 'Avoid hard exercise outside.', 'Cut back or reschedule hard exercise outside, especially if you have symptoms.']];
+    function set() {
+      var v = +r.value, k = v < 4 ? 0 : v < 7 ? 1 : v < 11 ? 2 : 3, p = (v - 1) / 10;
+      o.textContent = (v > 10 ? '10+' : v) + ', ' + info[k][0].toLowerCase();
+      r.setAttribute('aria-valuetext', o.textContent);
+      $('.risk', root).textContent = info[k][1]; $('.gen', root).textContent = info[k][2];
+      smog.setAttribute('opacity', p * .72); hole.setAttribute('r', 88 - p * 52);
+      bits.forEach(function (b, i) { b.setAttribute('opacity', i / bits.length < p ? .85 : 0); });
+    }
+    r.addEventListener('input', set); set();
+  });
+
+  /* ---------- Insulin ---------- */
+  act('insulin', function (root) {
+    var picks = $$('.pick', root), out = $('.out', root), send = $('.send', root), mode = 0, cubes = [], fed = 0, open = 0, need = 0, t = 0, feed = 0, auto = 0, level = 0;
+    var say = ['The pancreas senses sugar and releases insulin by itself. The doors open, sugar goes in and the level stays steady.',
+      'In type 1, the body makes little or no insulin, so it has to come from a pen or a pump. You’re the pump. Send insulin when sugar climbs.',
+      'In type 2, the doors get stiff. The same insulin works less well, so it takes about three sends to open them. Moving more and medication help.'];
+    function eat(k) { for (var i = 0; i < k && cubes.length < 34; i++) cubes.push({ x: -.02 - Math.random() * .12, y: .16 + Math.random() * .3, v: .05 + Math.random() * .05, p: Math.random() * 6, go: -1 }); }
+    function insulin() { need++; if (need >= (mode === 2 ? 3 : 1)) { open = 2.6; need = 0; } st.nudge(); }
+    var st = stage(root, function (x, W, H, dt) {
+      t += dt; feed += dt; open = Math.max(0, open - dt);
+      if (feed > 2.4) { feed = 0; eat(2); }
+      level = cubes.filter(function (c) { return c.go < 0; }).length;
+      if (mode === 0 && level > 7 && !open) { auto += dt; if (auto > .5) { auto = 0; insulin(); } }
+      x.fillStyle = '#7d1733'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#a62a4a'; for (var s = 0; s < 4; s++) { x.beginPath(); x.ellipse((s * .3 + t * .02) % 1.2 * W - 40, H * (.18 + s % 2 * .22), 60, 9, 0, 0, 7); x.fill(); }
+      var n = W < 520 ? 2 : 3, r = Math.min(H * .27, W / n * .4), cy = H * .8, i, cx;
+      for (i = 0; i < n; i++) {
+        cx = W * (i + .5) / n;
+        x.fillStyle = '#1ea58c'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+        x.fillStyle = '#3fd6b4'; x.beginPath(); x.arc(cx - r * .06, cy - r * .06, r * .92, 0, 7); x.fill();
+        var w = r * .34 * (open ? 1 : 0);
+        x.fillStyle = INK; x.fillRect(cx - r * .36, cy - r * 1.04, r * .72, r * .24);
+        x.fillStyle = '#ffc93f'; x.fillRect(cx - r * .36 - w, cy - r * 1.08, r * .36, r * .28); x.fillRect(cx + w, cy - r * 1.08, r * .36, r * .28);
+        face(x, cx, cy + r * .02, r * .55, fed < 3 && level > 14);
+      }
+      cubes = cubes.filter(function (c) {
+        if (c.go < 0) {
+          c.x += c.v * dt; if (c.x > 1) c.x = 0;
+          if (open && Math.random() < dt * 1.6 && c.x > 0) c.go = Math.min(n - 1, Math.floor(c.x * n));
+        } else {
+          var tx = (c.go + .5) / n; c.x += (tx - c.x) * Math.min(1, dt * 5);
+          if (Math.abs(tx - c.x) < .03) c.y += dt * .55;
+          if (c.y > .72) { fed++; return false; }
+        }
+        var a = c.x * W, b = c.y * H + Math.sin(t * 2 + c.p) * 3, q = Math.max(8, H * .032);
+        x.fillStyle = '#fff'; x.fillRect(a - q, b - q, q * 2, q * 2); x.fillStyle = '#e9b9d2'; x.fillRect(a + q * .4, b - q, q * .6, q * 2);
+        x.fillStyle = INK; x.beginPath(); x.arc(a - q * .55, b - q * .1, 1.8, 0, 7); x.arc(a + q * .05, b - q * .1, 1.8, 0, 7); x.fill();
+        return true;
+      });
+      // Blood sugar gauge: low, in range, high
+      var gw = Math.min(W * .56, 340), gx = 18, gy = 18;
+      x.fillStyle = '#fff4e2'; x.beginPath(); x.roundRect(gx - 8, gy - 8, gw + 16, 46, 12); x.fill();
+      x.fillStyle = '#62cdff'; x.fillRect(gx, gy + 20, gw * .12, 10); x.fillStyle = '#1ea58c'; x.fillRect(gx + gw * .12, gy + 20, gw * .38, 10); x.fillStyle = '#ff5d73'; x.fillRect(gx + gw * .5, gy + 20, gw * .5, 10);
+      x.fillStyle = INK; x.font = '600 14px Rubik, sans-serif'; x.textAlign = 'left';
+      x.fillText('Blood sugar: ' + (level < 3 ? 'low' : level < 12 ? 'in range' : 'too high'), gx, gy + 11);
+      var m = gx + Math.min(1, level / 24) * gw; x.beginPath(); x.arc(m, gy + 25, 9, 0, 7); x.fill();
+    });
+    function set(i) { mode = i; press(picks, picks[i]); cubes = []; fed = 0; need = 0; open = 0; eat(7); cubes.forEach(function (c) { c.x = Math.random(); }); out.textContent = say[i]; send.disabled = i === 0; st.nudge(); }
+    picks.forEach(function (p, i) { p.addEventListener('click', function () { set(i); }); });
+    send.addEventListener('click', insulin);
+    $('.eat', root).addEventListener('click', function () { eat(8); st.nudge(); });
+    set(0);
+  });
+
+  /* ---------- Quizzes: true or false, and guess the number ---------- */
+  function quiz(root, onShow, onDone) {
+    var items = JSON.parse(root.dataset.items), at = 0, score = 0, dots = $('.dots', root), q = $('.q', root), slot = $('.res-slot', root), next = $('.next', root);
+    items.forEach(function () { dots.appendChild(el('i')); });
+    function show() {
+      [].forEach.call(dots.children, function (d, i) { d.classList.toggle('now', i === at); });
+      q.textContent = items[at].q; slot.textContent = ''; next.hidden = true; onShow(items[at]);
+    }
+    next.addEventListener('click', function () {
+      if (at < items.length - 1) { at++; show(); return; }
+      if (next.dataset.over) { delete next.dataset.over; at = 0; score = 0; [].forEach.call(dots.children, function (d) { d.className = ''; }); show(); return; }
+      q.textContent = onDone(score, items.length); slot.textContent = ''; next.textContent = 'Play again'; next.dataset.over = 1;
+    });
+    show();
+    return function (good, title) {
+      var it = items[at], v = el('div', 'verdict'), p = el('p', '', it.w);
+      if (good) score++;
+      dots.children[at].classList.add(good ? 'good' : 'miss');
+      v.appendChild(el('b', '', title)); v.appendChild(p);
+      if (it.s) { var a = el('a', '', it.s[0]), s = el('p', 'src', 'Source: '); a.href = it.s[1]; s.appendChild(a); v.appendChild(s); }
+      slot.appendChild(v);
+      next.textContent = at < items.length - 1 ? 'Next one' : 'See my score'; next.hidden = false; next.focus({ preventScroll: true });
+    };
+  }
+  act('myths', function (root) {
+    var t = $('.t', root), f = $('.f', root), cur;
+    var judge = quiz(root, function (it) { cur = it; t.hidden = f.hidden = false; }, function (s, n) {
+      return s === n ? 'Perfect score, ' + s + ' out of ' + n + '. Go settle some arguments.' : 'You got ' + s + ' out of ' + n + '. Now you know the rest too.';
+    });
+    function pick(v) { t.hidden = f.hidden = true; var ok = v === cur.a; judge(ok, (ok ? 'You got it. ' : 'Not quite. ') + (cur.a ? 'It’s true.' : 'It’s false.')); }
+    t.addEventListener('click', function () { pick(1); }); f.addEventListener('click', function () { pick(0); });
+  });
+  act('guess', function (root) {
+    var r = $('input', root), o = $('output', root), lock = $('.lock', root), box = $('.controls', root), cur;
+    var judge = quiz(root, function (it) { cur = it; lock.hidden = false; box.hidden = false; r.disabled = false; r.value = 50; o.textContent = 50; }, function (s, n) {
+      box.hidden = true; return 'You were within 5 on ' + s + ' out of ' + n + (s > 2 ? '. Sharp eye.' : '. These numbers surprise a lot of people.');
+    });
+    r.addEventListener('input', function () { o.textContent = r.value; });
+    lock.addEventListener('click', function () {
+      var d = Math.abs(r.value - cur.a); lock.hidden = true; r.disabled = true;
+      judge(d <= 5, d === 0 ? 'Exactly right!' : d <= 5 ? 'So close, you were off by ' + d + '.' : 'You were off by ' + d + '.');
+    });
+  });
+
+  /* ---------- Missions ---------- */
+  act('pulse', function (root) {
+    var b = $('.pulse-btn', root), num = $('.bpm', root), out = $('.out', root), taps = [];
+    function reset() { taps = []; num.textContent = 0; out.textContent = 'Tap along with your pulse to start.'; }
+    b.addEventListener('click', function () {
+      var now = performance.now();
+      if (taps.length && now - taps[taps.length - 1] > 3000) taps = [];
+      taps.push(now); if (taps.length > 16) taps.shift();
+      b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+      if (taps.length < 5) { out.textContent = 'Keep going, still listening.'; return; }
+      var bpm = Math.round(60000 * (taps.length - 1) / (now - taps[0])); num.textContent = bpm;
+      if (taps.length < 10) { out.textContent = 'Getting a reading.'; return; }
+      win('pulse');
+      out.textContent = bpm > 220 || bpm < 30 ? 'That looks like a miscount. Start over and tap once per beat.'
+        : bpm > 100 ? 'Above the usual resting range. Moving, stress and caffeine all speed it up. Rest and try again. If it stays high or you feel unwell, talk to a nurse at 811.'
+        : bpm >= 60 ? 'Inside the usual resting range for ages 10 and up.'
+        : 'Below the usual range. That’s common in trained athletes. If you feel dizzy or unwell, talk to a nurse at 811.';
+    });
+    $('.again', root).addEventListener('click', reset);
+  });
+
+  act('day', function (root) {
+    var ages = $$('.pick', root), r = $$('input', root), o = $$('output', root), out = $('.out', root), old = true, touched = false;
+    var parts = [['Sleep', '#4a2b94'], ['School', '#62cdff'], ['Active', '#ff5d73'], ['Screens for fun', '#ff8f3f'], ['Everything else', '#d8cfe8']];
+    var day = $('.day', root), key = $('.key', root);
+    parts.forEach(function (p) {
+      var i = el('i'); i.style.background = p[1]; day.appendChild(i);
+      var s = el('span'), k = el('i'); k.style.background = p[1]; s.appendChild(k); s.appendChild(document.createTextNode(p[0])); key.appendChild(s);
+    });
+    function hrs(v) { var m = Math.round(v * 60), h = Math.floor(m / 60), q = m % 60; return (h ? h + ' h' : '') + (h && q ? ' ' : '') + (q || !h ? q + ' min' : ''); }
+    function set() {
+      var v = r.map(function (i) { return +i.value; }), lo = old ? 8 : 9, hi = old ? 10 : 11, tips = [], left = 24 - v[0] - 6.5 - v[1] - v[2];
+      v.forEach(function (n, i) { o[i].textContent = hrs(n); r[i].setAttribute('aria-valuetext', hrs(n)); });
+      [v[0], 6.5, v[1], v[2], Math.max(0, left)].forEach(function (n, i) { day.children[i].style.width = n / 24 * 100 + '%'; });
+      if (v[0] < lo) tips.push('Sleep: ' + hrs(lo - v[0]) + ' more gets you to the ' + lo + ' to ' + hi + ' hours recommended at your age.');
+      if (v[0] > hi) tips.push('Sleep: a little over the ' + lo + ' to ' + hi + ' hours recommended at your age.');
+      if (v[1] < 1) tips.push('Movement: add ' + hrs(1 - v[1]) + '. Dance, a pickup game or a fast walk all count.');
+      if (v[2] > 2) tips.push('Screens: the guideline is 2 hours or less for fun. Trading ' + hrs(v[2] - 2) + ' would get you there.');
+      out.textContent = '';
+      if (!tips.length) { out.appendChild(el('strong', '', 'This day meets all three guidelines.')); if (touched) win('day'); return; }
+      out.appendChild(el('strong', '', tips.length === 3 ? 'Start with one small change:' : 'Nearly there:'));
+      var ul = el('ul', 'list'); tips.forEach(function (t) { ul.appendChild(el('li', '', t)); }); out.appendChild(ul);
+    }
+    r.forEach(function (i) { i.addEventListener('input', function () { touched = true; set(); }); });
+    ages.forEach(function (a, i) { a.addEventListener('click', function () { old = i === 1; press(ages, a); set(); }); });
+    set();
+  });
+
+  act('plate', function (root) {
+    var slide = root.closest('.slide'), list = $('.foods', slide), out = $('.plate-out', slide), on = [];
+    var foods = [['Broccoli', 0, '#1ea58c'], ['Carrots', 0, '#ff8f3f'], ['Blueberries', 0, '#4a5bd0'], ['Tomatoes', 0, '#e8394f'], ['Spinach', 0, '#0f8a5f'], ['Apple', 0, '#d63a5e'],
+      ['Brown rice', 1, '#b98546'], ['Whole grain bread', 1, '#c98a3c'], ['Whole grain pasta', 1, '#e0b04c'], ['Lentils', 2, '#a8683f'], ['Eggs', 2, '#fff4e2'], ['Fish', 2, '#62a9d6'], ['Tofu', 2, '#efe3c8']];
+    var cap = [4, 2, 2], names = ['vegetables and fruit', 'whole grains', 'protein'];
+    var spots = [[[150, 110], [88, 170], [150, 210], [104, 262]], [[258, 96], [308, 152]], [[258, 292], [310, 240]]];
+    function draw() {
+      var s = '<svg viewBox="0 0 400 400" role="img" aria-label="A plate split into vegetables and fruit, whole grains and protein"><circle cx="200" cy="200" r="194" fill="#fff4e2"/><circle cx="200" cy="200" r="164" fill="#fff"/><path d="M194 42A158 158 0 0 0 194 358Z" fill="#c9f2e6"/><path d="M206 42A158 158 0 0 1 358 194H206Z" fill="#ffe9ad"/><path d="M206 206H358A158 158 0 0 1 206 358Z" fill="#ffd3b8"/>';
+      var used = [0, 0, 0];
+      on.forEach(function (i) {
+        var f = foods[i], p = spots[f[1]][used[f[1]]++], c = f[2];
+        s += '<g class="panel-in"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="31" fill="' + c + '" stroke="' + INK + '" stroke-opacity=".18" stroke-width="5"/><path d="M' + (p[0] - 16) + ' ' + (p[1] - 13) + 'q6-9 16-8" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="' + (p[0] - 8) + '" cy="' + p[1] + '" r="4" fill="' + INK + '"/><circle cx="' + (p[0] + 8) + '" cy="' + p[1] + '" r="4" fill="' + INK + '"/><path d="M' + (p[0] - 6) + ' ' + (p[1] + 10) + 'q6 6 12 0" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+      });
+      $('.plate', root).innerHTML = s + '</svg>';
+      return used;
+    }
+    function toggle(i) {
+      var f = foods[i], k = on.indexOf(i), full = '';
+      if (k > -1) on.splice(k, 1);
+      else if (on.filter(function (j) { return foods[j][1] === f[1]; }).length >= cap[f[1]]) full = 'The ' + names[f[1]] + ' part is full. Take something off to swap it. ';
+      else on.push(i);
+      var used = draw();
+      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', on.indexOf(j) > -1); });
+      var gaps = names.filter(function (_, j) { return used[j] < cap[j]; });
+      if (!gaps.length) win('plate');
+      out.textContent = full || (gaps.length ? 'Still room for ' + gaps.join(' and ') + '.' : 'That’s a balanced plate. Try building one from foods your family already cooks.');
+    }
+    var btns = foods.map(function (f, i) {
+      var b = el('button', 'pick', f[0]); b.type = 'button'; b.setAttribute('aria-pressed', false);
+      b.addEventListener('click', function () { toggle(i); }); list.appendChild(b); return b;
+    });
+    toggle(0); toggle(6);
+  });
+
+  act('breath', function (root) {
+    var b = $('.breath', root), word = $('strong', root), out = $('.out', root), go = $('.go', root), timer;
+    function stop(msg) { clearTimeout(timer); timer = null; b.classList.remove('in'); word.textContent = 'Ready?'; go.textContent = 'Start'; out.textContent = msg; }
+    function step(n) {
+      if (n === 10) { win('breath'); stop('Done. Notice how your shoulders feel now.'); return; }
+      var inn = n % 2 === 0; b.classList.toggle('in', inn); word.textContent = inn ? 'In' : 'Out';
+      out.textContent = 'Breath ' + (Math.floor(n / 2) + 1) + ' of 5';
+      timer = setTimeout(function () { step(n + 1); }, 4000);
+    }
+    go.addEventListener('click', function () { if (timer) stop('Stopped. Start again whenever you like.'); else { go.textContent = 'Stop'; step(0); } });
+  });
+
+  act('quit', function (root) {
+    var r = $('input', root), o = $('output', root), out = $('.out', root), art = $('.art svg', root);
+    var s = [['Just now', 'The clock starts here.'], ['20 minutes', 'Heart rate and blood pressure drop.'], ['12 hours', 'Carbon monoxide in the blood falls to normal.'], ['2 to 12 weeks', 'Circulation improves and the lungs work better.'], ['1 to 9 months', 'Less coughing and shortness of breath.'], ['1 year', 'The risk of coronary heart disease is about half that of someone who smokes.'], ['5 years', 'From here, over 5 to 15 years, stroke risk falls to that of someone who doesn’t smoke.'], ['10 years', 'The risk of lung cancer falls to about half that of someone who smokes.'], ['15 years', 'The risk of coronary heart disease is that of someone who doesn’t smoke.']];
+    function set() {
+      var v = +r.value; o.textContent = s[v][0]; r.setAttribute('aria-valuetext', s[v][0]); out.textContent = s[v][1];
+      art.style.filter = 'grayscale(' + (.85 - v * .106) + ') brightness(' + (.6 + v * .05) + ')';
+      if (v === 8) win('quit');
+    }
+    r.addEventListener('input', set); set();
+  });
+
+  /* ---------- Ripple ---------- */
+  act('ripple', function (root) {
+    var kids = $$('button', root), slide = root.closest('.slide'), out = $('.ripple-out', slide), run = 0;
+    function tell() { var n = kids.filter(function (k) { return k.classList.contains('on'); }).length; out.textContent = n ? n + ' of ' + kids.length + ' students have heard.' : 'Nobody has heard yet.'; }
+    function reset() { run++; kids.forEach(function (k) { k.classList.remove('on'); }); tell(); }
+    kids.forEach(function (k, i) {
+      k.addEventListener('click', function () {
+        reset(); var me = run, cols = getComputedStyle(root).gridTemplateColumns.split(' ').length;
+        kids.forEach(function (o, j) {
+          var d = Math.abs(i % cols - j % cols) + Math.abs(Math.floor(i / cols) - Math.floor(j / cols));
+          setTimeout(function () { if (me === run) { o.classList.add('on'); tell(); } }, calm ? 0 : d * 330);
+        });
+      });
+    });
+    $('.ripple-again', slide).addEventListener('click', reset);
+  });
+
+  /* ---------- Filters ---------- */
+  function filter(root, items) {
+    var bs = $$('.picks .pick', root);
+    bs.forEach(function (b) { b.addEventListener('click', function () { press(bs, b); items.forEach(function (n) { n.hidden = b.dataset.k !== 'all' && n.dataset.k.split(' ').indexOf(b.dataset.k) < 0; if (!n.hidden) n.classList.add('in'); }); }); });
+  }
+  act('library', function (root) { filter(root, $$('li', root)); });
+  act('team', function (root) { filter(root, $$('.person', root)); });
+  act('support', function (root) {
+    var want = { need: 'all', place: 'all' }, items = $$('.res', root);
+    function set() {
+      var n = 0;
+      items.forEach(function (i) {
+        var ok = (want.need === 'all' || i.dataset.need === want.need || i.dataset.need === 'any') && (want.place === 'all' || i.dataset.place === want.place);
+        i.hidden = !ok; if (ok) n++;
+      });
+      $('.count', root).textContent = n + (n === 1 ? ' service' : ' services'); $('.none', root).hidden = n > 0;
+    }
+    ['need', 'place'].forEach(function (k) {
+      var bs = $$('[data-' + k + '].pick', root);
+      bs.forEach(function (b) { b.addEventListener('click', function () { press(bs, b); want[k] = b.dataset[k]; set(); }); });
+    });
+    set();
+  });
+
+  /* ---------- Copy tools ---------- */
+  function copy(text, out, done) {
+    function no() { out.textContent = 'Copying is blocked in this browser. Here it is to select: ' + text; }
+    if (!navigator.clipboard) { no(); return; }
+    navigator.clipboard.writeText(text).then(function () { out.textContent = done; }, no);
+  }
+  act('plan', function (root) {
+    $('.copy', root).addEventListener('click', function () {
+      var qs = $$(':checked', root).map(function (c) { return '- ' + c.value; }), note = $('textarea', root).value.trim(), out = $('.out', root);
+      if (!qs.length && !note) { out.textContent = 'Pick a question or write a note first.'; return; }
+      copy((note ? 'What’s been going on: ' + note + '\n\n' : '') + (qs.length ? 'Questions to ask:\n' + qs.join('\n') : ''), out, 'Copied. Paste it into your notes app for the appointment.');
+    });
+  });
+  act('contact', function (root) {
+    var go = $('.mail-go', root), out = $('.out', root);
+    function msg() { return { s: $(':checked', root).value, b: 'Hi Thrive team,\n\n' + $('textarea', root).value.trim() + '\n\n' + $('#c1', root).value.trim() }; }
+    go.addEventListener('click', function () { var m = msg(); go.href = 'mailto:thrivechdm@gmail.com?subject=' + encodeURIComponent(m.s) + '&body=' + encodeURIComponent(m.b); });
+    $('.copy', root).addEventListener('click', function () { var m = msg(); copy(m.s + '\n\n' + m.b, out, 'Copied. Paste it into an email to thrivechdm@gmail.com.'); });
+  });
+})();

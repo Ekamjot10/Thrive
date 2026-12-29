@@ -107,37 +107,6 @@
     root.addEventListener('pointerdown', stop); root.addEventListener('focusin', stop);
   });
 
-  /* ---------- Body explorer ---------- */
-  act('explorer', function (root) {
-    var tabs = $$('[role=tab]', root), panels = $$('.tabpanel', root), organs = $$('.organ', root);
-    function show(id, focus) {
-      if (!panels.some(function (p) { return p.id === id; })) return;
-      panels.forEach(function (p) { p.hidden = p.id !== id; p.classList.toggle('panel-in', p.id === id); });
-      tabs.forEach(function (t) {
-        var on = t.id === 'tab-' + id;
-        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      organs.forEach(function (o) { o.classList.toggle('sel', o.dataset.organ === id); });
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t.id.slice(4)); });
-      t.addEventListener('keydown', function (e) {
-        var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!d) return;
-        e.preventDefault();
-        show(tabs[(i + d + tabs.length) % tabs.length].id.slice(4), true);
-      });
-    });
-    organs.forEach(function (o) { o.addEventListener('click', function () { show(o.dataset.organ); }); });
-    function fromHash() {
-      var id = location.hash.slice(1);
-      if (panels.some(function (p) { return p.id === id; })) { show(id); root.scrollIntoView(); }
-    }
-    show('heart'); fromHash();
-    addEventListener('hashchange', fromHash);
-  });
-
   /* ---------- Artery ---------- */
   act('artery', function (root) {
     var picks = $$('.pick', root), out = $('.out', root), n = 0, plaque = 0, t = 0, cells = [];

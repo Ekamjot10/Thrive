@@ -1,0 +1,173 @@
+/* Thrive: the body explorer on disease-info.html */
+.bodymap { position: relative; background: #1f1250; color: var(--cream); }
+.bodymap .place { max-width: 760px; margin: 0 auto; padding: 32px 20px; --c: var(--coral); }
+html:not(.js) .bodymap .btn, html:not(.js) .w-next, html:not(.js) .w-switch, html:not(.js) .w-list { display: none; }
+.w-title { padding: 40px 20px; }
+
+.js .bodymap { height: calc(100svh - var(--hh, 68px)); min-height: min(520px, 135vw); overflow: hidden; isolation: isolate; touch-action: manipulation; }
+/* inside the body the page stays put, so it feels like somewhere else */
+html.diving { overflow: hidden; }
+.diving .top { padding-right: var(--sb, 0px); }
+.diving .bodymap { position: fixed; inset: var(--hh, 68px) 0 0; height: auto; min-height: 0; z-index: 40; }
+.diving main { min-height: 100vh; }
+
+.w-view, .w-pins { position: absolute; inset: 0; overflow: hidden; }
+.w-pins { pointer-events: none; z-index: 3; }
+.w-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.w-layer > svg { width: 100%; height: 100%; max-width: none; overflow: visible; }
+.w-around { position: absolute; inset: 0; will-change: transform, opacity; }
+.w-around svg { width: 100%; height: 100%; }
+.w-micro .ok, .w-micro .ill { transition: opacity .9s; }
+.w-micro:not(.sick) .ill, .w-micro.sick .ok { opacity: 0; visibility: hidden; transition: opacity .9s, visibility 0s .9s; }
+.w-mute { position: absolute; inset: 0; background: #3c4a68; opacity: 0; transition: opacity .9s; pointer-events: none; }
+.w-mute.on { opacity: .3; }
+.w-fx { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+/* drawings hold still while the camera moves, so the flight stays smooth */
+.flying .w-view * { animation-play-state: paused !important; }
+
+/* ---------- start view ---------- */
+.w-home { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .35s; }
+.js .w-title { position: absolute; left: max(20px, 4vw); top: 50%; transform: translateY(-50%); width: min(25vw, 380px); padding: 0; }
+.w-title h1 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+.w-title p { margin-top: 18px; font-size: 1.15rem; }
+.gone { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.w-lines { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.w-lines path { fill: none; stroke: var(--cream); stroke-width: 2.5; opacity: .75; transition: opacity .2s, stroke .2s; }
+.w-lines circle { fill: var(--cream); stroke: #2a1550; stroke-width: 2.5; transition: r .3s var(--spring), fill .2s; }
+.w-lines .on path { stroke: var(--gold); opacity: 1; stroke-width: 4; }
+.w-lines .on circle { fill: var(--gold); r: 9px; }
+.w-go { pointer-events: auto; min-height: 46px; padding: 6px 20px; border: 0; border-radius: 99px; background: var(--cream); color: var(--ink); font-weight: 600; white-space: nowrap; transition: transform .35s var(--spring), background .2s; }
+.w-go:hover, .w-go.on { background: var(--gold); transform: scale(1.07); }
+.w-names .w-list li { position: absolute; left: 0; top: 0; }
+.w-tall .w-title { left: 20px; right: 20px; top: 18px; width: auto; transform: none; text-align: center; }
+.w-tall .w-title h1 { font-size: clamp(1.9rem, 7.4vw, 3rem); }
+.w-tall .w-title p { margin: 8px auto 0; font-size: 1rem; line-height: 1.4; max-width: 44ch; }
+.w-tall .w-list { position: absolute; inset: auto 0 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 0 10px; }
+.w-tall .w-go { min-height: 44px; padding: 4px 14px; font-size: .95rem; }
+.w-tall .w-lines path, .w-row .w-lines path { display: none; }
+.w-row .w-home { display: grid; grid-template-columns: minmax(0, 54%); align-content: center; gap: 18px; padding: 0 max(20px, 3vw); }
+.js .w-row.bodymap { min-height: 320px; }
+.w-row .w-title { position: static; transform: none; width: auto; }
+.w-row .w-title h1 { font-size: clamp(1.7rem, 4.4vw, 3.4rem); }
+.w-row .w-title p { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
+.w-row .w-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.w-row .w-go { min-height: 44px; padding: 4px 14px; font-size: .95rem; }
+
+.ex-organ { cursor: pointer; transition: filter .25s; }
+.w-view:not(.busy) .ex-organ:hover, .ex-organ.on { filter: brightness(1.13) drop-shadow(0 0 7px #ffe08c); }
+
+/* ---------- controls while inside ---------- */
+.w-bar { position: absolute; z-index: 6; left: 20px; top: 18px; display: flex; align-items: center; gap: 12px; }
+.w-out { box-shadow: 0 0 0 4px rgba(29, 17, 69, .82); min-height: 48px; padding: 6px 22px; border: 0; border-radius: 99px; background: var(--gold); color: var(--ink); font-weight: 600; transition: transform .35s var(--spring); }
+.w-out:hover { transform: scale(1.05); }
+.w-gauge { display: flex; padding: 4px; border-radius: 99px; background: rgba(29, 17, 69, .82); }
+.w-gauge button { min-height: 44px; padding: 4px 16px; border: 0; border-radius: 99px; background: none; font-size: .95rem; font-weight: 500; }
+.w-gauge button:hover { background: rgba(255, 255, 255, .13); }
+.w-gauge [aria-current] { background: var(--cream); color: var(--ink); font-weight: 600; }
+.w-alt { position: absolute; z-index: 6; left: 20px; bottom: 20px; padding: 10px 20px; border-radius: 99px; background: rgba(29, 17, 69, .82); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.pin { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .4s; transition-delay: calc(var(--i) * 90ms); }
+.w-pins.show .pin:not(.off) { opacity: 1; }
+.pin i { position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: var(--cream); border: 3px solid var(--ink); }
+.pin span { position: absolute; width: max-content; max-width: 190px; padding: 7px 14px; border-radius: 16px; background: var(--cream); color: var(--ink); font-size: .95rem; font-weight: 500; line-height: 1.3; }
+.pin u { position: absolute; background: var(--cream); }
+.pin button { pointer-events: auto; position: absolute; width: 64px; height: 64px; margin: -32px; border: 0; border-radius: 50%; background: none; }
+.pin button::before, .pin button::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; border: 5px solid var(--gold); }
+.pin button::after { animation: ping 1.8s ease-out infinite; }
+.pin button b { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); padding: 6px 16px; border-radius: 99px; background: var(--gold); color: var(--ink); white-space: nowrap; font-weight: 600; font-size: .95rem; }
+.w-pins:not(.show) button { visibility: hidden; }
+@keyframes ping { to { transform: scale(2.1); opacity: 0; } }
+
+/* ---------- information ---------- */
+.js .w-panel { position: absolute; z-index: 5; right: 20px; top: 18px; bottom: 20px; width: min(420px, 38vw); border-radius: 30px; background: var(--cream); color: var(--ink); overflow: auto; overscroll-behavior: contain; transition: transform .6s var(--ease), opacity .3s, visibility 0s; }
+.js .w-panel.away { transform: translateX(calc(100% + 40px)); opacity: 0; visibility: hidden; transition: transform .35s ease-in, opacity .3s, visibility 0s .35s; }
+.js .bodymap .place { display: none; padding: 26px 26px 22px; }
+.js .bodymap .place.here { display: block; }
+.js .place:not(.deep) .d2, .js .place.deep .d1, .js .place:not(.sick) .s-ill, .js .place.sick .s-ok { display: none; }
+.w-panel h2 { font-size: 2.1rem; outline: none; }
+.w-panel h3 { font-size: 1.55rem; margin-bottom: 8px; }
+.w-lead { margin-top: 12px; font-size: 1.12rem; }
+.w-panel .btn { width: 100%; margin-top: 20px; line-height: 1.25; }
+.w-panel .w-lab { background: var(--ink); color: var(--cream); }
+.w-panel .chip { margin-top: 16px; width: 100%; background: rgba(29, 17, 69, .08); border-radius: 36px; font-size: .92rem; }
+.w-panel .w-team { padding: 14px 22px; }
+.w-panel .facts { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+.w-nums { display: grid; gap: 14px; margin-top: 22px; }
+.w-nums p { padding: 14px 18px; border-radius: 20px; background: color-mix(in srgb, var(--c) 38%, var(--cream)); line-height: 1.4; }
+.w-nums b { display: block; font: 800 1.9rem/1.1 var(--head); letter-spacing: -.02em; margin-bottom: 4px; }
+.w-nums a { display: block; font-size: .85rem; margin-top: 5px; }
+.w-panel .src { font-size: .88rem; }
+.w-next { width: 100%; min-height: 48px; margin-top: 16px; border: 2px solid rgba(29, 17, 69, .3); border-radius: 99px; background: none; font-weight: 600; }
+.w-next:hover { background: rgba(29, 17, 69, .07); }
+.w-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0; padding: 4px; border-radius: 26px; background: rgba(29, 17, 69, .1); }
+.w-switch button { min-height: 48px; padding: 4px 12px; border: 0; border-radius: 22px; background: none; font-weight: 600; line-height: 1.2; }
+.w-switch [aria-pressed=true] { background: var(--ink); color: var(--cream); }
+.w-panel :focus-visible { outline-color: var(--ink); }
+
+.w-tall .w-panel { inset: 54% 0 0; width: auto; border-radius: 28px 28px 0 0; }
+.w-tall .w-panel.away { transform: translateY(100%); }
+.w-tall .place { padding: 22px 20px 20px; }
+.w-tall .w-panel .place > div { max-width: 680px; margin: auto; }
+.w-tall .w-bar { left: 10px; right: 10px; top: 10px; justify-content: space-between; gap: 6px; }
+.w-tall .w-alt { left: 10px; bottom: calc(46% + 8px); padding: 5px 14px; font-size: .88rem; }
+.w-tall .pin span { max-width: 128px; padding: 4px 10px; font-size: .82rem; }
+@media (max-width: 560px) {
+  .w-out, .w-gauge button { white-space: nowrap; }
+  .w-out { padding: 6px 15px; min-height: 44px; font-size: .92rem; }
+  .w-gauge { padding: 2px; }
+  .w-gauge button { padding: 4px 9px; font-size: .84rem; }
+}
+
+@media (max-width: 380px) { .w-out { padding: 6px 11px; } .w-gauge button { padding: 4px 6px; font-size: .78rem; } }
+@media (max-height: 520px) { .w-wide .w-panel { top: 10px; bottom: 10px; right: 10px; } .w-wide .pin span { max-width: 130px; padding: 4px 10px; font-size: .82rem; } .w-wide .w-alt { bottom: 10px; padding: 5px 14px; font-size: .88rem; } .w-wide .w-gauge button { padding: 4px 9px; font-size: .84rem; } .w-wide .w-bar { left: 10px; top: 10px; } }
+
+/* ---------- life inside the drawings ---------- */
+.ex-flow { animation: exflow linear infinite; }
+.ex-dash { animation: exdash 2.4s linear infinite; }
+.ex-dash.slow { animation-duration: 5s; }
+.ex-spark { animation: exspark 2.6s linear infinite; }
+.ex-air { animation: exair 4s ease-in infinite; }
+.ex-bub { animation: exbub 3s ease-in-out infinite alternate; }
+.ex-hop { animation: exhop 1.3s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
+.ex-wig { transform-box: fill-box; transform-origin: center; animation: exwig 2.4s ease-in-out infinite alternate; }
+.ex-sink { animation: exsink 9s linear infinite; }
+.ex-sinkw { animation: exsinkw 3s ease-in infinite; }
+.ex-drop { animation: exdrop 4s ease-in infinite; }
+.ex-seep { animation: exseep 2.4s ease-in-out infinite; }
+.ex-villus { animation: exvil 3.6s ease-in-out infinite alternate; }
+.ex-hairs { transform-origin: 500px 500px; animation: exhair 1.6s ease-in-out infinite alternate; }
+.ex-split { transform-origin: 520px 440px; animation: exsplit 3.4s ease-in-out infinite alternate; }
+.ex-grow { transform-box: fill-box; transform-origin: center; animation: exgrow 2.6s ease-in-out infinite alternate; }
+.ex-valve { animation: exvalve .9s ease-in-out infinite alternate; }
+.ex-heave { transform-origin: 800px 500px; animation: exheave 7s ease-in-out infinite alternate; }
+.ex-heave.b { animation-duration: 9s; animation-direction: alternate-reverse; }
+.ex-twinkle { animation: extw 3s ease-in-out infinite alternate; }
+.ex-trace { stroke-dasharray: 100; animation: extrace 3s linear infinite; }
+.ex-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: exbar 1.8s ease-in-out infinite alternate; }
+.ex-sway { transform-origin: 0 0; animation: exsway 4s ease-in-out infinite alternate; }
+.ex-scan { pointer-events: none; animation: exscan 7s ease-in-out infinite alternate; }
+.ex-blink { transform-box: fill-box; transform-origin: center; animation: exblink 5s infinite; }
+@keyframes exflow { from { transform: translateX(-1350px); } to { transform: translateX(2350px); } }
+@keyframes exdash { to { stroke-dashoffset: -100; } }
+@keyframes exspark { to { stroke-dashoffset: -100; } }
+@keyframes exair { from { transform: translate(var(--ax), var(--ay)) scale(1.5); opacity: 0; } 15% { opacity: 1; } to { transform: scale(.15); } }
+@keyframes exbub { from { transform: translate(0, 14px); } to { transform: translate(6px, -14px); } }
+@keyframes exhop { from { transform: translateY(-120px); } to { transform: none; } }
+@keyframes exwig { from { transform: translate(-7px, 4px) rotate(-9deg); } to { transform: translate(7px, -4px) rotate(9deg); } }
+@keyframes exsink { from { transform: translateY(-330px); opacity: 1; } 80% { opacity: 1; } to { transform: translateY(620px); opacity: 0; } }
+@keyframes exsinkw { from { transform: translateY(-160px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(120px); opacity: 0; } }
+@keyframes exdrop { from { transform: translateY(-120px); opacity: 0; } 25% { opacity: 1; } 85% { opacity: 1; } to { transform: translateY(210px); opacity: 0; } }
+@keyframes exseep { from { transform: translateX(16px); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(-22px); opacity: 0; } }
+@keyframes exvil { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
+@keyframes exhair { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes exsplit { from { transform: scale(.92, 1.02); } to { transform: scale(1.08, .98); } }
+@keyframes exgrow { from { transform: scale(.94); } to { transform: scale(1.09); } }
+@keyframes exvalve { from { opacity: 1; } to { opacity: .35; } }
+@keyframes exheave { from { transform: scale(1.03); } to { transform: scale(1.09) translateY(-8px); } }
+@keyframes extw { from { opacity: .3; } to { opacity: 1; } }
+@keyframes extrace { from { stroke-dashoffset: 100; } 70%, to { stroke-dashoffset: 0; } }
+@keyframes exbar { from { transform: scaleY(.55); } to { transform: scaleY(1); } }
+@keyframes exsway { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes exscan { from { transform: translateY(60px); } to { transform: translateY(940px); } }
+@keyframes exblink { 0%, 95%, 100% { transform: none; } 97.500% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .bodymap *, .bodymap *::after { animation: none !important; transition-duration: .01s !important; } .ex-trace { stroke-dasharray: none; } }

@@ -1,7 +1,7 @@
 /* Thrive: the Experiment Zone. Three things live here:
    1. LABS, the content of the labs that have four parts
    2. the kinds of part: put in order, sort, match, find in a picture, make choices, and simulators
-   3. moving between categories, labs and case studies (the cases are in cases.js) */
+   3. moving between categories, labs, case quizzes (in cases.js) and the walk-in clinic (in clinic.js) */
 (function () {
   'use strict';
   var T = window.Thrive, calm = T.calm, CASES = window.ThriveCases, F = window.ThriveFoods;
@@ -619,14 +619,15 @@
       var left = parts.findIndex(function (_, k) { return !got[k]; }), row = el('div', 'btns');
       end.className = 'kit-end on'; end.textContent = ''; end.append(el('b', '', left < 0 ? 'Lab complete!' : 'Part ' + (i + 1) + ' done.'), el('p', '', p.take), row);
       if (left > -1) row.append(btn('btn', 'Part ' + (left + 1) + ': ' + parts[left].t, function () { openPart(id, left); root.scrollIntoView({ block: 'start' }); $('.kit-h', root).focus({ preventScroll: true }); }));
-      else { T.win(id); var mine = CASES.filter(function (c) { return c.lab === id; }), nx = mine.filter(function (c) { return !T.has('case-' + c.id); })[0] || mine[0], a = el('a', 'btn', 'Use it on a case: ' + nx.name); a.href = '#case-' + nx.id; row.append(a); }
+      else { T.win(id); var v = T.visitFor(id), a = el('a', 'btn', 'Use it on a patient: ' + v.name); a.href = '#visit-' + v.id; row.append(a); }
       row.append(btn('btn ghost', 'Play this part again', function () { openPart(id, i); $('.kit-h', root).focus({ preventScroll: true }); }));
       end.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
     });
   }
 
-  /* ---------- Case studies ---------- */
+  /* ---------- Quick case quizzes ---------- */
   var SCORE = store('thrive-cases') || {};
+  T.art = art; // clinic.js draws with it
   function portrait(k, crop) { var f = art('face' + k), s = $('svg', f); if (s && crop) s.setAttribute('viewBox', '18 -10 64 64'); return f; }
   function source(c, p) { return typeof p === 'number' ? [c.lab, p] : p.indexOf('/') > 0 ? [p.split('/')[0], +p.split('/')[1]] : [p, 0]; }
   function sourceName(s) { return name(s[0]) + (s[1] ? ', part ' + s[1] + ': ' + LABS[s[0]][s[1] - 1].t : ''); }
@@ -659,7 +660,7 @@
         results[at] = good; dots.children[at].className = good ? 'good' : 'miss';
         $$('.ans', opts).forEach(function (b) { b.disabled = true; if (+b.dataset.i < n) b.classList.add('good'); else if (picked.indexOf(+b.dataset.i) > -1) b.classList.add('miss'); });
         tell(fb, good, q.w); var a = el('a', '', sourceName(src)); a.href = '#' + src[0] + (src[1] ? '/' + src[1] : ''); var from = el('p', 'src', 'From the lab: '); from.append(a); fb.append(from);
-        var nx = btn('btn', at < c.q.length - 1 ? 'Next' : 'Close the case', function () { at++; if (at < c.q.length) { show(); $('.q', desk).focus({ preventScroll: true }); if (desk.getBoundingClientRect().top < 70) desk.scrollIntoView({ block: 'start' }); } else finish(); }); desk.append(nx); nx.focus({ preventScroll: true });
+        var nx = btn('btn', at < c.q.length - 1 ? 'Next' : 'See how you did', function () { at++; if (at < c.q.length) { show(); $('.q', desk).focus({ preventScroll: true }); if (desk.getBoundingClientRect().top < 70) desk.scrollIntoView({ block: 'start' }); } else finish(); }); desk.append(nx); nx.focus({ preventScroll: true });
       }
       var check = n > 1 ? btn('btn', 'Check my answer', function () { check.remove(); judge(picked.every(function (i) { return i < n; })); }) : null;
       mix(q.o.map(function (_, i) { return i; })).forEach(function (i) {
@@ -673,11 +674,11 @@
     }
     function finish() {
       var ok = results.filter(Boolean).length, best = SCORE[c.id]; if (!best || ok > best[0]) SCORE[c.id] = [ok, c.q.length]; store('thrive-cases', SCORE);
-      desk.textContent = ''; var hh = el('p', 'q', ok === c.q.length ? 'Case closed with a perfect score.' : 'Case closed. You got ' + ok + ' of ' + c.q.length + '.'); hh.tabIndex = -1;
+      desk.textContent = ''; var hh = el('p', 'q', ok === c.q.length ? 'Quiz done, with a perfect score.' : 'Quiz done. You got ' + ok + ' of ' + c.q.length + '.'); hh.tabIndex = -1;
       var ul = el('ul', 'report'); c.q.forEach(function (q, i) { var s = source(c, q.p), li = el('li', results[i] ? 'good' : 'miss'), a = el('a', '', sourceName(s)); a.href = '#' + s[0] + (s[1] ? '/' + s[1] : ''); li.append(el('b', '', results[i] ? 'Got it' : 'Review'), a); ul.append(li); });
       var row = el('div', 'btns light'), sib = CASES.filter(function (o) { return room.dataset.room === wingOf(o); }), nx = sib.slice(sib.indexOf(c) + 1).concat(sib).filter(function (o) { return o !== c && !SCORE[o.id]; })[0];
-      if (nx) { var a = el('a', 'btn', 'Next case: ' + nx.name); a.href = '#case-' + nx.id; row.append(a); } else { a = el('a', 'btn', 'Back to all cases'); a.href = '#wing-' + room.dataset.room; row.append(a); }
-      row.append(btn('btn ghost', 'Try this case again', function () { openCase(c, room); }));
+      if (nx) { var a = el('a', 'btn', 'Next quiz: ' + nx.name); a.href = '#case-' + nx.id; row.append(a); } else { a = el('a', 'btn', 'Back to this category'); a.href = '#wing-' + room.dataset.room; row.append(a); }
+      row.append(btn('btn ghost', 'Try this quiz again', function () { openCase(c, room); }));
       desk.append(hh, el('p', '', c.end), el('h4', '', 'What you used'), ul, row); T.win('case-' + c.id); stamp(); hh.focus({ preventScroll: true }); desk.scrollIntoView({ block: 'nearest' });
     }
     show();
@@ -688,17 +689,18 @@
   var slides = $$('.lab'), menu = document.getElementById('labs'), first = true;
   function route() {
     var parts = location.hash.slice(1).split('/'), id = parts[0], c = id.indexOf('case-') === 0 && CASES.filter(function (o) { return 'case-' + o.id === id; })[0];
-    var now = slides.filter(function (l) { return l.id === (c ? 'wing-' + wingOf(c) : id); })[0];
+    var visit = id.indexOf('visit-') === 0, now = slides.filter(function (l) { return l.id === (c ? 'wing-' + wingOf(c) : visit ? 'clinic' : id); })[0];
     function swap() {
       slides.forEach(function (l) { l.classList.toggle('open', l === now); }); menu.hidden = !!now;
       $$('.case-room').forEach(function (r) { r.textContent = ''; });
-      if (now && now.classList.contains('wing')) { now.classList.toggle('on-case', !!c); var up = $('.labbar a', now); up.textContent = c ? 'Back to all cases here' : 'All categories'; up.hash = c ? now.id : 'labs'; if (c) openCase(c, $('.case-room', now)); }
+      if (now && now.classList.contains('wing')) { now.classList.toggle('on-case', !!c); var up = $('.labbar a', now); up.textContent = c ? 'Back to this category' : 'All categories'; up.hash = c ? now.id : 'labs'; if (c) openCase(c, $('.case-room', now)); }
       $$('.kit').forEach(function (k) { if (!now || k.dataset.lab !== id) { k.textContent = ''; delete k.dataset.at; } });
       if (LABS[id]) { var g = PARTS[id] || [], n = +parts[1] ? clamp(+parts[1], 1, 4) - 1 : Math.max(0, LABS[id].findIndex(function (_, i) { return !g[i]; })); openPart(id, n); }
+      if (now && now.id === 'clinic') T.visit(now, id, parts[1] - 1); else { $('.visit-room').textContent = ''; T.visitTiles(); }
       scrollTo({ top: 0, behavior: 'instant' });
     }
     if (document.startViewTransition && !calm && !first) { var vt = document.startViewTransition(swap); vt.ready.catch(function () {}); vt.finished.then(land, land); } else { swap(); if (!first) land(); }
-    function land() { if (first) return; var h = $(c ? '.case-room h2' : 'h1, h2', now || menu); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    function land() { if (first) return; var h = $(c ? '.case-room h2' : now && now.classList.contains('on-visit') ? '.visit-room h2' : 'h1, h2', now || menu); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
     first = false;
   }
   addEventListener('hashchange', route);

@@ -7,7 +7,8 @@ The website of Thrive Health Initiative. Plain HTML, CSS and JavaScript with no 
 - `index.js`: menu, scroll reveals and animated scenes, on every page.
 - `activities.js`: the interactive activities. Each one is a block named after its `data-act`. All the games live in `experiment-zone.html`, one section per lab.
 - `labs.js`: the Experiment Zone's categories, four-part labs and case room. Each lab in `LABS` is a list of four parts, and each part has a type: `order`, `sort`, `match`, `find`, `choose` or `sim`. Addresses look like `experiment-zone.html#wing-heart`, `#pump/2` and `#case-maya`.
-- `cases.js`: the 40 case studies. The top of the file explains how to add or edit one. Counts update by themselves on the page, but the page description in `experiment-zone.html` also mentions the number.
+- `cases.js`: the 40 quick case quizzes. The top of the file explains how to add or edit one.
+- `clinic.js` and `clinic-cases.js`: the walk-in clinic. `clinic-cases.js` holds the 12 patients, and the top of the file explains each part. `clinic.js` turns a patient into a ten-step visit. Addresses look like `experiment-zone.html#visit-george/3`. What students write is saved only in their browser. A new patient also needs a portrait, `<template data-art="visit-ID">`, in `experiment-zone.html`.
 - `foods.js`: the foods, drawings and cultures for the plate. The top of the file explains how to add a food or a culture.
 - Numbers with `data-count` count up when they scroll into view.
 - `assets/share.png`: the picture shown when someone shares a link to the site.

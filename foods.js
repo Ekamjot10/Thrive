@@ -8,116 +8,116 @@
 (function (root) {
   'use strict';
   var FOODS = `
-V leaf #1ea58c: Spinach, Kale, Collard greens, Callaloo~leafy greens, Cassava leaves, Sweet potato leaves, Amaranth greens, Moringa leaves, Swiss chard, Pumpkin leaves, Taro leaves, Wild greens, Sorrel leaves, Nettles, Molokhia~jute leaves, Bitterleaf, Perilla leaves, Fresh herbs, Lettuce, Grape leaves, Dandelion greens, Watercress, Arugula, Curry leaves
-V leaf #5bb83e: Bok choy, Gai lan~Chinese broccoli, Water spinach, Mustard greens, Saag~cooked greens, Gomen~cooked greens, Sukuma wiki~collards and onion, Gundruk~fermented greens, Fenugreek leaves, Chicory, Turnip greens
-V fern #4f9d3a: Fiddleheads, Fern shoots
-V kelp #14806a: Seaweed, Kelp, Sea grapes~a crunchy seaweed, Laverbread~Welsh seaweed, Dulse~red seaweed
-V broccoli #2fae5e: Broccoli
-V broccoli #fff1d6: Cauliflower
-V carrot #ff8f3f: Carrots
-V carrot #fbf3e4: Daikon~white radish, Parsnips
-V beet #b8305f: Beets, Radishes
-V beet #c9a0dc: Turnips, Rutabaga, Kohlrabi
-V tomato #e8394f: Tomatoes
-V tomato #ff8f3f: Persimmons
-V tomato #8cc63f: Tomatillos~small green husk fruit
-V apple #d63a5e: Apples, Pomegranate, Lychee, Quandong~a wild peach
-V apple #a8cf45: Pears, Guava, Feijoa
-V apple #ffb347: Peaches, Apricots, Nectarines, Quince
-V apple #7a4bb0: Plums, Mangosteen, Passion fruit, Star apple
-V citrus #ff9f2e: Oranges, Mandarins
-V citrus #ffd23f: Lemons, Grapefruit, Pomelo
-V citrus #9ccf3f: Limes, Calamansi~tiny citrus
-V berry #4a5bd0: Blueberries, Saskatoon berries, Huckleberries, Bilberries
-V berry #e8394f: Cranberries, Lingonberries, Raspberries, Strawberries, Cherries, Soapberries, Red currants
-V berry #ff9f45: Cloudberries, Salmonberries, Sea buckthorn, Golden berries
-V berry #5a2f86: Blackberries, Crowberries, Grapes, Açaí, Black currants, Mulberries, Jamun~Java plum
-V eggplant #6a3fa0: Eggplant
-V okra #6fb53f: Okra
-V pepper #e8394f: Peppers, Roasted peppers, Ajvar~pepper spread
-V pepper #6fb53f: Green peppers, Poblano peppers
-V corn #ffc93f: Corn
-V squash #ff8f3f: Pumpkin, Squash, Butternut squash, Calabaza~pumpkin
-V squash #a8cf6a: Chayote~a crisp squash
-V cabbage #a9d977: Cabbage, Napa cabbage, Brussels sprouts
-V cabbage #a56bc4: Red cabbage
-V cuke #3fae5a: Cucumber, Zucchini, Bottle gourd, Luffa, Winter melon, Ridge gourd
-V cuke #7cc04a: Bitter melon
-V avocado #6fb53f: Avocado
-V mango #ffb02e: Mango
-V banana #ffd84d: Bananas
-V papaya #ff8a4a: Papaya
-V pineapple #ffc23f: Pineapple
-V spiky #a7c24a: Jackfruit, Soursop, Durian
-V onion #c46a9a: Onions, Shallots
-V leek #7cc04a: Leeks, Green onions, Asparagus, Hearts of palm, Bamboo shoots, Celery
-V mushroom #c98a5b: Mushrooms, Wild mushrooms, Shiitake mushrooms
-V beans #4fae4a: Green beans, Long beans, Snow peas, Drumstick pods~moringa pods
-V olive #7a8f35: Olives
-V date #8a4b2a: Dates, Figs, Prunes, Raisins, Tamarind
-V melon #ff5d73: Watermelon
-V melon #ffb35c: Melon
-V cactus #58b368: Nopales~cactus paddles
-V lotus #f6e3c5: Lotus root
-V artichoke #7fae5a: Artichokes, Banana blossom
-V salad #6fc04a: Tabbouleh~parsley salad, Fattoush~crunchy salad, Shepherd salad~tomato and cucumber, Som tam~green papaya salad, Gado-gado~vegetables with peanut sauce, Greek salad, Ensalada~fresh salad, Kachumbari~tomato and onion salad, Kachumber~chopped salad, Curtido~cabbage slaw, Urap~vegetables with coconut, Namul~seasoned vegetables, Coleslaw, Mallung~shredded greens
-V bowl #e8543f: Kimchi, Ratatouille~vegetable stew, Borscht~beet soup, Gazpacho~cold tomato soup, Salsa, Imam bayildi~stuffed eggplant, Pinakbet~mixed vegetables, Chakalaka~spicy vegetables, Lecsó~pepper stew
-V bowl #e9dcae: Sauerkraut, Pickled vegetables, Undhiyu~winter vegetables, Avial~vegetables in coconut, Thoran~vegetables with coconut, Shukto~bitter vegetable stew, Curry vegetables
+V leaf #66856a: Spinach, Kale, Collard greens, Callaloo~leafy greens, Cassava leaves, Sweet potato leaves, Amaranth greens, Moringa leaves, Swiss chard, Pumpkin leaves, Taro leaves, Wild greens, Sorrel leaves, Nettles, Molokhia~jute leaves, Bitterleaf, Perilla leaves, Fresh herbs, Lettuce, Grape leaves, Dandelion greens, Watercress, Arugula, Curry leaves
+V leaf #6da558: Bok choy, Gai lan~Chinese broccoli, Water spinach, Mustard greens, Saag~cooked greens, Gomen~cooked greens, Sukuma wiki~collards and onion, Gundruk~fermented greens, Fenugreek leaves, Chicory, Turnip greens
+V fern #608f50: Fiddleheads, Fern shoots
+V kelp #2f7061: Seaweed, Kelp, Sea grapes~a crunchy seaweed, Laverbread~Welsh seaweed, Dulse~red seaweed
+V broccoli #4e9a67: Broccoli
+V broccoli #fcf2de: Cauliflower
+V carrot #e08a5a: Carrots
+V carrot #fcf5e9: Daikon~white radish, Parsnips
+V beet #a44f6a: Beets, Radishes
+V beet #caafd2: Turnips, Rutabaga, Kohlrabi
+V tomato #cc5f6b: Tomatoes
+V tomato #e08a5a: Persimmons
+V tomato #8eb05c: Tomatillos~small green husk fruit
+V apple #bd5339: Apples, Pomegranate, Lychee, Quandong~a wild peach
+V apple #a2b962: Pears, Guava, Feijoa
+V apple #e1b16d: Peaches, Apricots, Nectarines, Quince
+V apple #81639f: Plums, Mangosteen, Passion fruit, Star apple
+V citrus #dca059: Oranges, Mandarins
+V citrus #e0c366: Lemons, Grapefruit, Pomelo
+V citrus #9ab85d: Limes, Calamansi~tiny citrus
+V berry #6a73b9: Blueberries, Saskatoon berries, Huckleberries, Bilberries
+V berry #cc5f6b: Cranberries, Lingonberries, Raspberries, Strawberries, Cherries, Soapberries, Red currants
+V berry #e1a46b: Cloudberries, Salmonberries, Sea buckthorn, Golden berries
+V berry #604579: Blackberries, Crowberries, Grapes, Açaí, Black currants, Mulberries, Jamun~Java plum
+V eggplant #725690: Eggplant
+V okra #79a359: Okra
+V pepper #cc5f6b: Peppers, Roasted peppers, Ajvar~pepper spread
+V pepper #79a359: Green peppers, Poblano peppers
+V corn #e6b25a: Corn
+V squash #e08a5a: Pumpkin, Squash, Butternut squash, Calabaza~pumpkin
+V squash #a9c080: Chayote~a crisp squash
+V cabbage #aeca8c: Cabbage, Napa cabbage, Brussels sprouts
+V cabbage #a680b5: Red cabbage
+V cuke #5a9d68: Cucumber, Zucchini, Bottle gourd, Luffa, Winter melon, Ridge gourd
+V cuke #85ae63: Bitter melon
+V avocado #79a359: Avocado
+V mango #dcaa59: Mango
+V banana #e2c971: Bananas
+V papaya #e2986f: Papaya
+V pineapple #e0b966: Pineapple
+V spiky #a0af64: Jackfruit, Soursop, Durian
+V onion #b8809b: Onions, Shallots
+V leek #85ae63: Leeks, Green onions, Asparagus, Hearts of palm, Bamboo shoots, Celery
+V mushroom #ba9173: Mushrooms, Wild mushrooms, Shiitake mushrooms
+V beans #669f60: Green beans, Long beans, Snow peas, Drumstick pods~moringa pods
+V olive #77834a: Olives
+V date #7e5640: Dates, Figs, Prunes, Raisins, Tamarind
+V melon #dd6b4d: Watermelon
+V melon #e5b57d: Melon
+V cactus #6fa676: Nopales~cactus paddles
+V lotus #f2e4cf: Lotus root
+V artichoke #87a26d: Artichokes, Banana blossom
+V salad #7dae63: Tabbouleh~parsley salad, Fattoush~crunchy salad, Shepherd salad~tomato and cucumber, Som tam~green papaya salad, Gado-gado~vegetables with peanut sauce, Greek salad, Ensalada~fresh salad, Kachumbari~tomato and onion salad, Kachumber~chopped salad, Curtido~cabbage slaw, Urap~vegetables with coconut, Namul~seasoned vegetables, Coleslaw, Mallung~shredded greens
+V bowl #cd7162: Kimchi, Ratatouille~vegetable stew, Borscht~beet soup, Gazpacho~cold tomato soup, Salsa, Imam bayildi~stuffed eggplant, Pinakbet~mixed vegetables, Chakalaka~spicy vegetables, Lecsó~pepper stew
+V bowl #e3d9bb: Sauerkraut, Pickled vegetables, Undhiyu~winter vegetables, Avial~vegetables in coconut, Thoran~vegetables with coconut, Shukto~bitter vegetable stew, Curry vegetables
 G rice #fffaf0: Rice, Sticky rice, Basmati rice, Jasmine rice, Coconut rice, Sushi rice, Congee~rice porridge, Poha~flattened rice
-G rice #c98f56: Brown rice, Red rice, Buckwheat~also called kasha, Farro, Whole grain rice, Matta rice~Kerala red rice, Kiribath~milk rice
-G rice #4a2f2a: Wild rice, Black rice
-G rice #ff8f3f: Jollof rice, Thieboudienne rice~cooked in tomato, Waakye~rice and beans, Biryani rice, Arroz con gandules~rice with pigeon peas
-G rice #f0c565: Pilaf, Plov~rice pilaf, Saffron rice, Kabuli rice~rice with carrots and raisins, Kabsa rice~spiced rice, Paella rice, Bulgur, Couscous, Attiéké~cassava couscous, Fonio~a tiny grain, Millet, Quinoa, Freekeh~smoky green wheat, Barley, Amaranth grain, Sorghum, Yellow rice, Pelau~rice with pigeon peas
-G rice #d99a8a: Rice and peas, Rice and beans, Gallo pinto~rice and beans, Moro~rice and beans, Khichdi~rice and lentils, Congrí~rice and black beans
-G flat #e3b06a: Whole wheat roti, Chapati, Naan, Pita, Lavash~thin flatbread, Paratha, Tandoor bread, Msemen~layered flatbread, Kesra~semolina flatbread, Khobz~round bread, Lefse~potato flatbread, Flatbread, Phulka~puffed roti, Manakish~za’atar flatbread, Sangak~stone-baked bread, Yufka~thin flatbread, Trinidad roti, Dhalpuri roti~filled with split peas, Bing~wheat flatbread, Focaccia, Bolani~stuffed flatbread, Taftoon~soft flatbread, Kulcha~soft flatbread, Shotis puri~long bread
-G flat #f2c94c: Corn tortillas, Arepas~corn cakes, Pupusas~filled corn cakes, Makki roti~corn roti, Cornbread, Johnnycakes~corn cakes, Bakes~small breads, Festival~cornmeal bread, Sorullitos~corn sticks, Gorditas~thick corn cakes
-G flat #a9835c: Bajra rotla~millet flatbread, Jolada roti~sorghum roti, Ragi roti~finger millet roti, Buckwheat pancakes, Rye crispbread, Barley flatbread, Galettes~buckwheat crêpes, Thalipeeth~multigrain flatbread
-G holes #b89272: Injera~teff flatbread, Kisra~sorghum flatbread, Hoppers~rice pancakes
-G holes #ecd3a0: Canjeero~soft pancake bread, Lahoh~spongy flatbread, Baghrir~pancake with holes, Bánh xèo~rice pancake
-G flat #f6ead0: Cassava bread, Bammy~cassava bread, Dosa~rice and lentil crêpe, Akki roti~rice flatbread, Neer dosa~soft rice crêpe, Rice paper, Pathiri~rice flatbread
-G loaf #c98a3c: Whole grain bread, Sourdough, Crusty bread, Bannock, Soda bread, Damper~bush bread, Rēwena~Māori potato bread, Challah, Barley bread, Barley rusks, Coco bread, Broa~corn bread, Simit~sesame bread ring, Fry jacks, Baguette, Roosterkoek~grilled bread, Oatcakes, Bara brith, Mkate wa mchele~rice bread
-G loaf #6d4429: Rye bread, Pumpernickel, Dark rye bread
-G ball #fff3da: Fufu, Pounded yam, Ugali~maize meal, Sadza~maize meal, Nshima~maize meal, Nsima~maize meal, Pap~maize meal, Banku~fermented corn dough, Kenkey~fermented corn, Tuwo~rice or corn dough, Eba~cassava dough, Xima~maize meal, Isitshwala~maize meal, Posho~maize meal, Bread dumplings, Tsampa~roasted barley, Akple~corn dough, Funje~cassava dough, Phaleche~maize meal, Papa~maize meal, Ubugari~cassava dough, Potato dumplings, Oshifima~millet meal
-G ball #7d5a48: Ragi mudde~finger millet, Amala~yam flour dough, Tô~millet dough, Tuwon dawa~sorghum dough, Asida~wheat or sorghum dough, Bogobe~sorghum meal
-G ball #ffd35c: Polenta, Mămăligă~cornmeal, Cou-cou~cornmeal and okra, Fungee~cornmeal, Funche~cornmeal, Mofongo~mashed plantain, Fungi~cornmeal
-G noodles #f7d98a: Wheat noodles, Egg noodles, Whole wheat pasta, Laghman noodles, Spaetzle~soft egg noodles, Hand-pulled noodles, Pancit~noodles, Reshteh~wheat noodles, Couscous beads, Beshbarmak noodles, Trahana~cracked wheat pasta
-G noodles #fff8ea: Rice noodles, Udon, Vermicelli, Glass noodles, Idiyappam~rice string hoppers, Mohinga noodles~rice noodles
-G noodles #b99b86: Soba~buckwheat noodles
-G porridge #f1dcae: Oats, Corn soup~hominy corn, Hominy, Grits, Millet porridge, Mazamorra~corn porridge, Genfo~barley porridge, Pinole~toasted corn, Porridge, Sago
-G porridge #b79ac6: Poi~pounded taro
-G root #a8683f: Cassava, Yam, Taro, Malanga, Dalo~taro, Ube~purple yam
-G potato #d9a865: Potatoes, New potatoes, Boiled potatoes, Papas arrugadas~small salty potatoes
-G potato #e0733c: Sweet potatoes, Kūmara~sweet potato
-G potato #5e5470: Chuño~freeze-dried potato
-G plantain #f2c23e: Plantain, Tostones~flattened plantain, Kelewele~spiced plantain
-G plantain #7cb84a: Green bananas, Matoke~steamed bananas
-G spiky #9cc45a: Breadfruit
-G wrap #3f9d55: Tamales, Zongzi~rice in bamboo leaves, Hallacas~corn dough in leaves, Ketupat~rice in palm leaves, Humitas~fresh corn in husks, Suman~sticky rice in leaves, Bánh chưng~sticky rice cake, Hudut~mashed plantain
+G rice #b9946f: Brown rice, Red rice, Buckwheat~also called kasha, Farro, Whole grain rice, Matta rice~Kerala red rice, Kiribath~milk rice
+G rice #4a3934: Wild rice, Black rice
+G rice #e08a5a: Jollof rice, Thieboudienne rice~cooked in tomato, Waakye~rice and beans, Biryani rice, Arroz con gandules~rice with pigeon peas
+G rice #dbbf82: Pilaf, Plov~rice pilaf, Saffron rice, Kabuli rice~rice with carrots and raisins, Kabsa rice~spiced rice, Paella rice, Bulgur, Couscous, Attiéké~cassava couscous, Fonio~a tiny grain, Millet, Quinoa, Freekeh~smoky green wheat, Barley, Amaranth grain, Sorghum, Yellow rice, Pelau~rice with pigeon peas
+G rice #cfa79b: Rice and peas, Rice and beans, Gallo pinto~rice and beans, Moro~rice and beans, Khichdi~rice and lentils, Congrí~rice and black beans
+G flat #d1b083: Whole wheat roti, Chapati, Naan, Pita, Lavash~thin flatbread, Paratha, Tandoor bread, Msemen~layered flatbread, Kesra~semolina flatbread, Khobz~round bread, Lefse~potato flatbread, Flatbread, Phulka~puffed roti, Manakish~za’atar flatbread, Sangak~stone-baked bread, Yufka~thin flatbread, Trinidad roti, Dhalpuri roti~filled with split peas, Bing~wheat flatbread, Focaccia, Bolani~stuffed flatbread, Taftoon~soft flatbread, Kulcha~soft flatbread, Shotis puri~long bread
+G flat #d8bd6e: Corn tortillas, Arepas~corn cakes, Pupusas~filled corn cakes, Makki roti~corn roti, Cornbread, Johnnycakes~corn cakes, Bakes~small breads, Festival~cornmeal bread, Sorullitos~corn sticks, Gorditas~thick corn cakes
+G flat #a0876d: Bajra rotla~millet flatbread, Jolada roti~sorghum roti, Ragi roti~finger millet roti, Buckwheat pancakes, Rye crispbread, Barley flatbread, Galettes~buckwheat crêpes, Thalipeeth~multigrain flatbread
+G holes #b09782: Injera~teff flatbread, Kisra~sorghum flatbread, Hoppers~rice pancakes
+G holes #e3d2b0: Canjeero~soft pancake bread, Lahoh~spongy flatbread, Baghrir~pancake with holes, Bánh xèo~rice pancake
+G flat #f4ebd8: Cassava bread, Bammy~cassava bread, Dosa~rice and lentil crêpe, Akki roti~rice flatbread, Neer dosa~soft rice crêpe, Rice paper, Pathiri~rice flatbread
+G loaf #b48c5a: Whole grain bread, Sourdough, Crusty bread, Bannock, Soda bread, Damper~bush bread, Rēwena~Māori potato bread, Challah, Barley bread, Barley rusks, Coco bread, Broa~corn bread, Simit~sesame bread ring, Fry jacks, Baguette, Roosterkoek~grilled bread, Oatcakes, Bara brith, Mkate wa mchele~rice bread
+G loaf #664c3a: Rye bread, Pumpernickel, Dark rye bread
+G ball #fdf4e2: Fufu, Pounded yam, Ugali~maize meal, Sadza~maize meal, Nshima~maize meal, Nsima~maize meal, Pap~maize meal, Banku~fermented corn dough, Kenkey~fermented corn, Tuwo~rice or corn dough, Eba~cassava dough, Xima~maize meal, Isitshwala~maize meal, Posho~maize meal, Bread dumplings, Tsampa~roasted barley, Akple~corn dough, Funje~cassava dough, Phaleche~maize meal, Papa~maize meal, Ubugari~cassava dough, Potato dumplings, Oshifima~millet meal
+G ball #796255: Ragi mudde~finger millet, Amala~yam flour dough, Tô~millet dough, Tuwon dawa~sorghum dough, Asida~wheat or sorghum dough, Bogobe~sorghum meal
+G ball #e5c97d: Polenta, Mămăligă~cornmeal, Cou-cou~cornmeal and okra, Fungee~cornmeal, Funche~cornmeal, Mofongo~mashed plantain, Fungi~cornmeal
+G noodles #e8d3a0: Wheat noodles, Egg noodles, Whole wheat pasta, Laghman noodles, Spaetzle~soft egg noodles, Hand-pulled noodles, Pancit~noodles, Reshteh~wheat noodles, Couscous beads, Beshbarmak noodles, Trahana~cracked wheat pasta
+G noodles #fffaee: Rice noodles, Udon, Vermicelli, Glass noodles, Idiyappam~rice string hoppers, Mohinga noodles~rice noodles
+G noodles #b5a192: Soba~buckwheat noodles
+G porridge #eadbbc: Oats, Corn soup~hominy corn, Hominy, Grits, Millet porridge, Mazamorra~corn porridge, Genfo~barley porridge, Pinole~toasted corn, Porridge, Sago
+G porridge #baa7bf: Poi~pounded taro
+G root #9a7156: Cassava, Yam, Taro, Malanga, Dalo~taro, Ube~purple yam
+G potato #c8a97d: Potatoes, New potatoes, Boiled potatoes, Papas arrugadas~small salty potatoes
+G potato #c6825e: Sweet potatoes, Kūmara~sweet potato
+G potato #665e6e: Chuño~freeze-dried potato
+G plantain #d5b663: Plantain, Tostones~flattened plantain, Kelewele~spiced plantain
+G plantain #84a762: Green bananas, Matoke~steamed bananas
+G spiky #9db471: Breadfruit
+G wrap #579062: Tamales, Zongzi~rice in bamboo leaves, Hallacas~corn dough in leaves, Ketupat~rice in palm leaves, Humitas~fresh corn in husks, Suman~sticky rice in leaves, Bánh chưng~sticky rice cake, Hudut~mashed plantain
 G bun #fffaf0: Idli~steamed rice cakes, Mantou~steamed buns, Tteok~rice cakes, Puto~steamed rice cakes, Mochi rice, Onigiri~rice balls, Puttu~steamed rice flour, Tingmo~steamed bread, Bao~steamed buns, Pierogi~dumplings, Varenyky~dumplings, Kopytka~potato dumplings
-P fish #6fb6e0: Fish, Whitefish, Trout, Walleye, Pickerel, Herring, Cod, Sardines, Mackerel, Tilapia, Carp, Hilsa~river fish, Barramundi, Snapper, Tuna, Halibut, Flying fish, Pike, Eulachon~small oily fish, Milkfish, Hake, Catfish, Kapenta~small dried fish, Omena~small fish, Sea bass, Haddock, Anchovies, Eel, Bonito, Poke~cubed raw fish, Ceviche~fish in lime, Oka iʻa~fish in coconut milk, Kokoda~fish in coconut milk
-P fish #ff8a73: Salmon, Arctic char, Smoked salmon, Redfish
-P fish #e6d9bd: Saltfish, Dried fish, Bacalhau~salt cod, Bacalao~salt cod, Stockfish, Smoked fish, Fish cakes, Fish balls
-P shrimp #ff8f73: Shrimp, Prawns, Crayfish, Lobster
-P clam #cdb7d8: Clams, Mussels, Oysters, Conch, Pipis~shellfish, Pāua~abalone, Scallops
-P crab #ef5a43: Crab
-P squid #f0a0b8: Squid, Octopus
+P fish #8bb5cc: Fish, Whitefish, Trout, Walleye, Pickerel, Herring, Cod, Sardines, Mackerel, Tilapia, Carp, Hilsa~river fish, Barramundi, Snapper, Tuna, Halibut, Flying fish, Pike, Eulachon~small oily fish, Milkfish, Hake, Catfish, Kapenta~small dried fish, Omena~small fish, Sea bass, Haddock, Anchovies, Eel, Bonito, Poke~cubed raw fish, Ceviche~fish in lime, Oka iʻa~fish in coconut milk, Kokoda~fish in coconut milk
+P fish #eaa090: Salmon, Arctic char, Smoked salmon, Redfish
+P fish #e4dac6: Saltfish, Dried fish, Bacalhau~salt cod, Bacalao~salt cod, Stockfish, Smoked fish, Fish cakes, Fish balls
+P shrimp #eaa390: Shrimp, Prawns, Crayfish, Lobster
+P clam #d0c1d3: Clams, Mussels, Oysters, Conch, Pipis~shellfish, Pāua~abalone, Scallops
+P crab #d47766: Crab
+P squid #e6b3bf: Squid, Octopus
 P egg #ffffff: Eggs, Shakshuka~eggs in tomato, Tortilla española~egg and potato, Kuku sabzi~herb omelette, Steamed egg
-P leg #d98a4a: Chicken, Turkey, Duck, Goose, Grouse, Guinea fowl, Jerk chicken, Tandoori chicken, Chicken adobo, Doro wat~spicy chicken stew, Chicken yassa~with lemon and onion, Tabaka chicken, Quail, Poulet DG~chicken and plantain, Nyama choma~grilled meat, Peri-peri chicken, Chicken curry
-P meat #b5533c: Lean beef, Lamb, Goat, Bison, Moose, Caribou, Venison, Elk, Reindeer, Seal, Kangaroo, Camel, Lean pork, Rabbit, Muskox, Yak, Alpaca, Biltong~dried meat, Pemmican~dried bison and berries, Arctic hare, Goat curry, Mutton, Rendang~slow-cooked beef, Bulgogi~grilled beef, Zebu beef, Emu, Boerewors
-P skewer #c4623c: Kebab, Suya~spiced beef skewers, Satay~grilled skewers, Souvlaki~grilled skewers, Yakitori~chicken skewers, Shashlik~grilled skewers, Anticuchos~grilled skewers, Brochettes~grilled skewers, Ćevapi~grilled minced meat, Kofta~minced meat, Khorovats~grilled meat
-P beanbowl #3a2530: Black beans
-P beanbowl #a83f3a: Red beans, Kidney beans, Rajma~kidney beans, Baked beans, Adzuki beans
-P beanbowl #c98f63: Pinto beans, Black-eyed peas, Cowpeas, Pigeon peas, Fava beans, Ful medames~fava beans, Borlotti beans, Bambara beans~a groundnut, Three Sisters beans
-P beanbowl #f0dcae: Chickpeas, Chana~chickpeas, White beans, Lima beans, Lupini beans, Gigantes~giant beans, Butter beans
-P beanbowl #7cb34a: Mung beans, Edamame~young soybeans, Split peas, Peas, Mushy peas
-P soup #e8a33d: Dal~lentil stew, Lentil soup, Sambar~lentil and vegetable stew, Shiro~chickpea stew, Groundnut stew~peanut stew, Harira~lentil and chickpea soup, Misir wot~lentil stew, Dhal~lentil stew, Dhokla~steamed chickpea cake, Kadhi~yogurt and chickpea sauce, Moambe~palm nut stew, Bean soup, Dalma~lentils and vegetables, Loubia~white bean stew
-P soup #a8683f: Lentils, Egusi~melon seed soup, Pea soup, Hakka stuffed tofu, Feijoada~bean stew, Mafé~peanut stew, Irish stew, Goulash~beef stew, Pho broth with beef, Caldo de res~beef soup
-P soup #f3dfb0: Miso soup, Hummus, Tahini~sesame paste, Khash
-P block #fff6e2: Tofu, Paneer~fresh cheese, Feta, Halloumi~grilling cheese, Queso fresco~fresh cheese, Cottage cheese, Chhurpi~yak cheese, White cheese, Oaxaca cheese, Akkawi cheese, Chhena~fresh cheese
-P block #d9a86a: Tempeh~fermented soybeans, Natto~fermented soybeans, Cheese, Seitan, Doenjang~soybean paste
+P leg #c39168: Chicken, Turkey, Duck, Goose, Grouse, Guinea fowl, Jerk chicken, Tandoori chicken, Chicken adobo, Doro wat~spicy chicken stew, Chicken yassa~with lemon and onion, Tabaka chicken, Quail, Poulet DG~chicken and plantain, Nyama choma~grilled meat, Peri-peri chicken, Chicken curry
+P meat #a46656: Lean beef, Lamb, Goat, Bison, Moose, Caribou, Venison, Elk, Reindeer, Seal, Kangaroo, Camel, Lean pork, Rabbit, Muskox, Yak, Alpaca, Biltong~dried meat, Pemmican~dried bison and berries, Arctic hare, Goat curry, Mutton, Rendang~slow-cooked beef, Bulgogi~grilled beef, Zebu beef, Emu, Boerewors
+P skewer #b07259: Kebab, Suya~spiced beef skewers, Satay~grilled skewers, Souvlaki~grilled skewers, Yakitori~chicken skewers, Shashlik~grilled skewers, Anticuchos~grilled skewers, Brochettes~grilled skewers, Ćevapi~grilled minced meat, Kofta~minced meat, Khorovats~grilled meat
+P beanbowl #3c2f34: Black beans
+P beanbowl #995752: Red beans, Kidney beans, Rajma~kidney beans, Baked beans, Adzuki beans
+P beanbowl #bb9679: Pinto beans, Black-eyed peas, Cowpeas, Pigeon peas, Fava beans, Ful medames~fava beans, Borlotti beans, Bambara beans~a groundnut, Three Sisters beans
+P beanbowl #e9dbbc: Chickpeas, Chana~chickpeas, White beans, Lima beans, Lupini beans, Gigantes~giant beans, Butter beans
+P beanbowl #83a361: Mung beans, Edamame~young soybeans, Split peas, Peas, Mushy peas
+P soup #cda160: Dal~lentil stew, Lentil soup, Sambar~lentil and vegetable stew, Shiro~chickpea stew, Groundnut stew~peanut stew, Harira~lentil and chickpea soup, Misir wot~lentil stew, Dhal~lentil stew, Dhokla~steamed chickpea cake, Kadhi~yogurt and chickpea sauce, Moambe~palm nut stew, Bean soup, Dalma~lentils and vegetables, Loubia~white bean stew
+P soup #9a7156: Lentils, Egusi~melon seed soup, Pea soup, Hakka stuffed tofu, Feijoada~bean stew, Mafé~peanut stew, Irish stew, Goulash~beef stew, Pho broth with beef, Caldo de res~beef soup
+P soup #ecddbe: Miso soup, Hummus, Tahini~sesame paste, Khash
+P block #fff7e8: Tofu, Paneer~fresh cheese, Feta, Halloumi~grilling cheese, Queso fresco~fresh cheese, Cottage cheese, Chhurpi~yak cheese, White cheese, Oaxaca cheese, Akkawi cheese, Chhena~fresh cheese
+P block #c9aa81: Tempeh~fermented soybeans, Natto~fermented soybeans, Cheese, Seitan, Doenjang~soybean paste
 P yogurt #ffffff: Yogurt, Labneh~strained yogurt, Kefir, Skyr~Icelandic yogurt, Curd~yogurt, Quark, Raita~yogurt with cucumber, Ayran~yogurt drink, Doogh~yogurt drink, Lassi~yogurt drink, Kumis~fermented milk, Airag~fermented milk, Maas~sour milk, Tvorog~fresh curd cheese, Ayib~fresh cheese, Mursik~fermented milk
-P nut #d39a5a: Peanuts, Almonds, Cashews, Walnuts, Pistachios, Hazelnuts, Pine nuts, Macadamia nuts, Brazil nuts, Chestnuts, Mongongo nuts, Pumpkin seeds, Sunflower seeds, Bunya nuts, Sesame seeds, Pili nuts
-P fritter #b9783c: Falafel, Ta’amiya~fava falafel, Akara~bean fritters, Koose~bean fritters, Moin moin~steamed bean cake, Bean cakes, Accras~cod fritters, Köttbullar~meatballs, Fårikål~lamb and cabbage, Pholourie~split pea fritters, Acarajé~bean fritters, Doubles~chickpeas in bread, Vada~lentil fritters, Tourtière~meat pie, Momo~filled dumplings, Mantı~filled dumplings, Khinkali~filled dumplings, Kibbeh~bulgur and meat, Buuz~filled dumplings, Chapli kebab~spiced patties`;
+P nut #c19d74: Peanuts, Almonds, Cashews, Walnuts, Pistachios, Hazelnuts, Pine nuts, Macadamia nuts, Brazil nuts, Chestnuts, Mongongo nuts, Pumpkin seeds, Sunflower seeds, Bunya nuts, Sesame seeds, Pili nuts
+P fritter #a77e57: Falafel, Ta’amiya~fava falafel, Akara~bean fritters, Koose~bean fritters, Moin moin~steamed bean cake, Bean cakes, Accras~cod fritters, Köttbullar~meatballs, Fårikål~lamb and cabbage, Pholourie~split pea fritters, Acarajé~bean fritters, Doubles~chickpeas in bread, Vada~lentil fritters, Tourtière~meat pie, Momo~filled dumplings, Mantı~filled dumplings, Khinkali~filled dumplings, Kibbeh~bulgur and meat, Buuz~filled dumplings, Chapli kebab~spiced patties`;
 
   var CULTURES = `
 # Indigenous peoples in Canada
@@ -451,84 +451,84 @@ Vegetarian: Spinach, Broccoli, Carrots, Apples, Mushrooms, Brown rice, Whole whe
   function bowl(top, c) { // a painted bowl with something in it
     return top + P('M10 50H90Q90 88 62 92H38Q10 88 10 50Z', c) + P('M64 50H90Q90 88 62 92H52Q70 84 64 50Z', mix(c, -.16)) + L('M10 50H90', mix(c, .4), 5) + L('M36 94H64', mix(c, -.3), 5);
   }
-  var GREEN = '#3f9d55';
+  var GREEN = '#579062';
   var SHAPES = {
     leaf: function (c, d, l) { return [P('M50 94Q8 78 14 44Q20 24 34 30Q34 8 50 6Q66 8 66 30Q80 24 86 44Q92 78 50 94Z', c) + P('M50 94Q92 78 86 44Q82 28 70 29Q80 64 50 94Z', d) + L('M50 92V26M50 44L36 34M50 44L64 34M50 80L26 58M50 80L74 58', l, 3), 50, 60, 1]; },
     fern: function (c, d, l) { return [L('M50 96V80', d, 11) + C(50, 48, 36, c) + L('M50 84A36 36 0 1 1 84 44Q82 22 58 18', d, 8) + L('M24 30l-8-5M36 18l-3-9M52 12V3M16 48H6', l, 5), 48, 48, .95]; },
     kelp: function (c, d, l) { return [P('M34 96Q10 76 26 54T22 8Q52 14 44 42Q42 30 58 4Q82 24 68 50T72 96Z', c) + P('M58 4Q82 24 68 50T72 96H58Q62 70 56 50T58 4Z', d) + L('M36 24Q42 44 36 60', l, 4), 48, 66, .9]; },
-    broccoli: function (c, d, l) { return [P('M38 60H62L58 92Q50 98 42 92Z', c === '#fff1d6' ? '#a9d977' : '#a5d67c') + C(26, 46, 20, d) + C(74, 46, 20, d) + C(38, 28, 21, c) + C(62, 27, 21, c) + C(50, 48, 26, c) + C(30, 24, 4, l) + C(58, 14, 4, l) + C(80, 40, 4, c) + C(20, 42, 4, c), 50, 47, .95]; },
-    carrot: function (c, d, l) { return [L('M50 24Q42 8 30 8M50 24Q50 8 52 2M50 24Q58 8 72 10', '#3fae5a', 8) + P('M24 34Q26 20 50 20Q74 20 76 34Q74 66 50 98Q26 66 24 34Z', c) + P('M76 34Q74 66 50 98Q58 60 60 21Q74 22 76 34Z', d) + L('M30 60h8M58 72h7M40 80h6', d, 3.5) + L('M34 30q4-4 10-4', l, 4), 49, 42, .95]; },
-    beet: function (c, d, l) { return [L('M50 32Q36 16 34 4M50 32V4M50 32Q64 16 68 6', '#3fae5a', 7) + P('M50 98Q52 90 46 84Q12 80 14 54Q18 28 50 28Q82 28 86 54Q88 80 56 84Q52 92 50 98Z', c) + P('M86 54Q88 80 56 84Q74 62 62 29Q84 32 86 54Z', d) + L('M24 50q3-10 13-13', l, 5), 50, 56, 1.05]; },
+    broccoli: function (c, d, l) { return [P('M38 60H62L58 92Q50 98 42 92Z', c === '#fcf2de' ? '#aeca8c' : '#acc98f') + C(26, 46, 20, d) + C(74, 46, 20, d) + C(38, 28, 21, c) + C(62, 27, 21, c) + C(50, 48, 26, c) + C(30, 24, 4, l) + C(58, 14, 4, l) + C(80, 40, 4, c) + C(20, 42, 4, c), 50, 47, .95]; },
+    carrot: function (c, d, l) { return [L('M50 24Q42 8 30 8M50 24Q50 8 52 2M50 24Q58 8 72 10', '#5a9d68', 8) + P('M24 34Q26 20 50 20Q74 20 76 34Q74 66 50 98Q26 66 24 34Z', c) + P('M76 34Q74 66 50 98Q58 60 60 21Q74 22 76 34Z', d) + L('M30 60h8M58 72h7M40 80h6', d, 3.5) + L('M34 30q4-4 10-4', l, 4), 49, 42, .95]; },
+    beet: function (c, d, l) { return [L('M50 32Q36 16 34 4M50 32V4M50 32Q64 16 68 6', '#5a9d68', 7) + P('M50 98Q52 90 46 84Q12 80 14 54Q18 28 50 28Q82 28 86 54Q88 80 56 84Q52 92 50 98Z', c) + P('M86 54Q88 80 56 84Q74 62 62 29Q84 32 86 54Z', d) + L('M24 50q3-10 13-13', l, 5), 50, 56, 1.05]; },
     tomato: function (c, d, l) { return [C(50, 54, 40, c) + P('M90 54A40 40 0 0 1 50 94Q80 72 66 17A40 40 0 0 1 90 54Z', d) + P('M50 24Q34 32 26 24Q36 18 42 16Q44 8 50 4Q54 10 58 16Q68 18 74 24Q64 32 50 24Z', GREEN) + L('M18 48q3-12 14-17', l, 6), 48, 56, 1.1]; },
-    apple: function (c, d, l) { return [L('M50 26Q48 12 56 4', '#7a4a2c', 5) + E(68, 14, 13, 6, GREEN, -22) + P('M50 26Q24 14 12 38Q6 74 34 94Q44 96 50 91Q56 96 66 94Q94 74 88 38Q76 14 50 26Z', c) + P('M88 38Q94 74 66 94Q60 96 54 93Q82 66 66 21Q82 22 88 38Z', d) + L('M20 48q2-13 12-17', l, 6), 48, 58, 1.1]; },
-    citrus: function (c, d, l) { return [C(50, 52, 42, c) + C(50, 52, 34, '#fff6d8') + C(50, 52, 30, mix(c, .22)) + L('M50 24V80M22 52H78M30 32L70 72M70 32L30 72', '#fff6d8', 3.5) + E(74, 12, 13, 6, GREEN, -24), 50, 52, 1.1]; },
+    apple: function (c, d, l) { return [L('M50 26Q48 12 56 4', '#71533f', 5) + E(68, 14, 13, 6, GREEN, -22) + P('M50 26Q24 14 12 38Q6 74 34 94Q44 96 50 91Q56 96 66 94Q94 74 88 38Q76 14 50 26Z', c) + P('M88 38Q94 74 66 94Q60 96 54 93Q82 66 66 21Q82 22 88 38Z', d) + L('M20 48q2-13 12-17', l, 6), 48, 58, 1.1]; },
+    citrus: function (c, d, l) { return [C(50, 52, 42, c) + C(50, 52, 34, '#fdf5e0') + C(50, 52, 30, mix(c, .22)) + L('M50 24V80M22 52H78M30 32L70 72M70 32L30 72', '#fdf5e0', 3.5) + E(74, 12, 13, 6, GREEN, -24), 50, 52, 1.1]; },
     berry: function (c, d, l) { return [E(38, 14, 13, 6, GREEN, 24) + E(62, 14, 13, 6, GREEN, -24) + C(28, 40, 19, d) + C(72, 40, 19, d) + C(30, 70, 19, d) + C(70, 70, 19, d) + C(50, 30, 18, c) + C(50, 82, 16, c) + C(50, 55, 25, c) + L('M22 34q2-6 7-8M44 20q3-4 8-4M66 32q3-4 7-4', l, 3.5), 50, 55, .95]; },
     eggplant: function (c, d, l) { return [P('M52 26Q26 30 18 58Q14 94 50 96Q86 94 82 58Q74 30 52 26Z', c) + P('M82 58Q86 94 50 96Q76 78 64 30Q78 40 82 58Z', d) + P('M30 34Q34 16 48 18L50 4L58 5L56 18Q70 18 74 36Q64 30 58 38Q50 28 44 38Q38 30 30 34Z', GREEN) + L('M26 62q2-14 10-19', l, 5.5), 48, 62, 1.05]; },
     okra: function (c, d, l) { return [P('M36 20H64L70 50Q70 80 50 98Q30 80 30 50Z', c) + P('M54 20H64L70 50Q70 80 50 98Q58 60 54 20Z', d) + P('M32 20Q34 10 44 10L46 2H54L56 10Q66 10 68 20Q50 28 32 20Z', GREEN) + L('M40 30L37 52Q38 72 47 86', l, 3.5), 50, 48, .85]; },
     pepper: function (c, d, l) { return [P('M50 24Q36 14 22 22Q8 34 16 62Q22 92 36 94Q44 94 50 88Q56 94 64 94Q78 92 84 62Q92 34 78 22Q64 14 50 24Z', c) + P('M78 22Q92 34 84 62Q78 92 64 94Q58 94 53 91Q74 70 66 18Q72 18 78 22Z', d) + L('M50 26Q48 12 58 6', GREEN, 8) + P('M36 22Q50 14 64 22Q58 32 50 26Q42 32 36 22Z', GREEN) + L('M24 40q1-8 8-10', l, 5.5), 48, 56, 1.05]; },
-    corn: function (c, d, l) { return [P('M50 6Q74 14 74 50Q72 84 50 92Q28 84 26 50Q26 14 50 6Z', c) + '<g fill="' + d + '">' + [22, 34, 46, 58, 70].map(function (y) { return [34, 44, 56, 66].map(function (x) { return '<circle cx="' + x + '" cy="' + y + '" r="3"/>'; }).join(''); }).join('') + '</g>' + P('M50 98Q12 88 14 46Q34 58 42 90Z', '#7cc04a') + P('M50 98Q88 88 86 46Q66 58 58 90Z', '#58a53f'), 50, 44, .95]; },
-    squash: function (c, d, l) { return [L('M50 26Q48 14 58 6', '#5f8f3a', 8) + E(24, 60, 20, 31, d) + E(76, 60, 20, 31, d) + E(36, 60, 20, 34, c) + E(64, 60, 20, 34, c) + E(50, 60, 19, 36, mix(c, .12)) + L('M24 40q4-8 10-9', l, 5), 50, 60, 1.05]; },
+    corn: function (c, d, l) { return [P('M50 6Q74 14 74 50Q72 84 50 92Q28 84 26 50Q26 14 50 6Z', c) + '<g fill="' + d + '">' + [22, 34, 46, 58, 70].map(function (y) { return [34, 44, 56, 66].map(function (x) { return '<circle cx="' + x + '" cy="' + y + '" r="3"/>'; }).join(''); }).join('') + '</g>' + P('M50 98Q12 88 14 46Q34 58 42 90Z', '#85ae63') + P('M50 98Q88 88 86 46Q66 58 58 90Z', '#689656'), 50, 44, .95]; },
+    squash: function (c, d, l) { return [L('M50 26Q48 14 58 6', '#67834e', 8) + E(24, 60, 20, 31, d) + E(76, 60, 20, 31, d) + E(36, 60, 20, 34, c) + E(64, 60, 20, 34, c) + E(50, 60, 19, 36, mix(c, .12)) + L('M24 40q4-8 10-9', l, 5), 50, 60, 1.05]; },
     cabbage: function (c, d, l) { return [C(50, 52, 42, c) + P('M50 94Q6 90 10 44Q20 66 40 70Q34 84 50 94Z', d) + P('M50 94Q94 90 90 44Q80 66 60 70Q66 84 50 94Z', d) + L('M50 14V32M50 24L38 14M50 24L62 14M24 30Q34 34 38 44M76 30Q66 34 62 44', l, 4), 50, 52, 1.05]; },
     cuke: function (c, d, l) { return [P('M20 80Q8 60 34 34T80 14Q96 26 70 58T34 92Q24 90 20 80Z', c) + P('M80 14Q96 26 70 58T34 92Q30 91 27 89Q56 74 70 46T80 14Z', d) + L('M26 60l4 3M42 38l4 4M66 22l3 4M36 84l3-3M64 60l3 3', l, 4), 46, 56, .95]; },
-    avocado: function (c, d) { return [P('M50 4Q64 6 70 32Q92 52 82 76Q72 96 50 96Q28 96 18 76Q8 52 30 32Q36 6 50 4Z', '#3b6b32') + P('M50 12Q60 14 64 36Q82 54 74 74Q66 88 50 88Q34 88 26 74Q18 54 36 36Q40 14 50 12Z', '#dcea9a') + C(50, 64, 19, '#8a5a34') + L('M40 58q3-6 9-7', '#c08a5c', 4), 50, 34, .7]; },
-    mango: function (c, d, l) { return [E(66, 12, 14, 6, GREEN, -18) + L('M52 20Q50 12 56 6', '#7a4a2c', 5) + P('M52 18Q90 20 90 56Q86 94 48 94Q12 92 10 62Q14 24 52 18Z', c) + P('M52 18Q90 20 90 56Q86 94 48 94Q88 74 52 18Z', '#ff7a45') + L('M20 58q4-18 20-24', l, 6), 46, 60, 1.05]; },
-    banana: function (c, d, l) { return [P('M74 6L86 10Q92 52 66 80Q42 100 14 88Q8 82 14 76Q44 74 58 50Q70 30 74 6Z', c) + P('M86 10Q92 52 66 80Q42 100 14 88Q54 84 70 54Q82 30 80 8Z', d) + P('M74 6L86 10L85 18L73 16Z', '#7a5a2c') + L('M20 80Q42 78 54 62', l, 4), 54, 66, .85]; },
-    papaya: function (c, d) { return [P('M50 4Q68 8 74 40Q86 96 50 97Q14 96 26 40Q32 8 50 4Z', '#8fbf4a') + P('M50 12Q62 16 67 42Q76 89 50 90Q24 89 33 42Q38 16 50 12Z', c) + E(50, 68, 12, 17, mix(c, -.22)) + [[46, 60], [54, 62], [47, 70], [54, 73], [49, 79]].map(function (p) { return C(p[0], p[1], 3, '#2a1d24'); }).join(''), 50, 34, .8]; },
-    pineapple: function (c, d) { return [P('M50 36L28 14L42 18L40 2L50 14L60 2L58 18L72 14Z', '#3fae5a') + E(50, 64, 30, 34, c) + L('M26 48L60 95M38 34L76 84M74 48L40 95M62 34L24 84', d, 3.5), 50, 62, 1]; },
-    spiky: function (c, d, l) { var s = ''; for (var i = 0; i < 18; i++) { var a = i / 18 * 6.283; s += (i ? 'L' : 'M') + (50 + Math.cos(a) * (i % 2 ? 38 : 46)).toFixed(1) + ' ' + (54 + Math.sin(a) * (i % 2 ? 36 : 43)).toFixed(1); } return [L('M50 18V4', '#7a4a2c', 7) + P(s + 'Z', c) + '<g fill="' + d + '">' + [[28, 34], [50, 26], [72, 34], [18, 54], [82, 54], [28, 78], [50, 86], [72, 78]].map(function (p) { return '<path d="M' + (p[0] - 4) + ' ' + (p[1] + 3) + 'l4-7l4 7z"/>'; }).join('') + '</g>', 50, 54, 1.05]; },
-    onion: function (c, d, l) { return [P('M50 26Q46 12 38 6Q50 10 52 4Q56 12 64 8Q54 16 54 26Q92 34 90 62Q84 92 50 92Q16 92 10 62Q10 34 50 26Z', c) + P('M54 26Q92 34 90 62Q84 92 50 92Q80 64 54 26Z', d) + L('M46 32Q22 50 34 84M56 32Q70 44 72 58', l, 3) + L('M42 93v4M50 93v5M58 93v4', '#e8d7b0', 3), 48, 60, 1.05]; },
-    leek: function (c, d, l) { return [P('M42 46L26 4L42 12L50 2L58 12L74 4L60 46Z', d) + P('M38 40H62V90Q50 98 38 90Z', '#fbfae8') + P('M38 40H62V54Q50 60 38 54Z', c) + L('M40 97l-3 3M50 97v3M60 95l3 4', '#d8cfa8', 3) + L('M44 60V84', '#dfe6bb', 3), 50, 72, .72]; },
-    mushroom: function (c, d, l) { return [P('M36 52H64Q62 78 68 90Q50 98 32 90Q38 78 36 52Z', '#fff1dc') + P('M56 52H64Q62 78 68 90Q62 94 54 94Q58 76 56 52Z', '#e8d0b4') + P('M6 54Q8 10 50 8Q92 10 94 54Q72 64 50 60Q28 64 6 54Z', c) + P('M94 54Q92 10 60 9Q80 30 72 61Q86 60 94 54Z', d) + C(28, 32, 6, l) + C(58, 22, 5, l) + C(46, 42, 4, l), 50, 74, .68]; },
+    avocado: function (c, d) { return [P('M50 4Q64 6 70 32Q92 52 82 76Q72 96 50 96Q28 96 18 76Q8 52 30 32Q36 6 50 4Z', '#496541') + P('M50 12Q60 14 64 36Q82 54 74 74Q66 88 50 88Q34 88 26 74Q18 54 36 36Q40 14 50 12Z', '#d8deab') + C(50, 64, 19, '#806148') + L('M40 58q3-6 9-7', '#b39072', 4), 50, 34, .7]; },
+    mango: function (c, d, l) { return [E(66, 12, 14, 6, GREEN, -18) + L('M52 20Q50 12 56 6', '#71533f', 5) + P('M52 18Q90 20 90 56Q86 94 48 94Q12 92 10 62Q14 24 52 18Z', c) + P('M52 18Q90 20 90 56Q86 94 48 94Q88 74 52 18Z', '#e18e6b') + L('M20 58q4-18 20-24', l, 6), 46, 60, 1.05]; },
+    banana: function (c, d, l) { return [P('M74 6L86 10Q92 52 66 80Q42 100 14 88Q8 82 14 76Q44 74 58 50Q70 30 74 6Z', c) + P('M86 10Q92 52 66 80Q42 100 14 88Q54 84 70 54Q82 30 80 8Z', d) + P('M74 6L86 10L85 18L73 16Z', '#715c3f') + L('M20 80Q42 78 54 62', l, 4), 54, 66, .85]; },
+    papaya: function (c, d) { return [P('M50 4Q68 8 74 40Q86 96 50 97Q14 96 26 40Q32 8 50 4Z', '#91ad63') + P('M50 12Q62 16 67 42Q76 89 50 90Q24 89 33 42Q38 16 50 12Z', c) + E(50, 68, 12, 17, mix(c, -.22)) + [[46, 60], [54, 62], [47, 70], [54, 73], [49, 79]].map(function (p) { return C(p[0], p[1], 3, '#2e2528'); }).join(''), 50, 34, .8]; },
+    pineapple: function (c, d) { return [P('M50 36L28 14L42 18L40 2L50 14L60 2L58 18L72 14Z', '#5a9d68') + E(50, 64, 30, 34, c) + L('M26 48L60 95M38 34L76 84M74 48L40 95M62 34L24 84', d, 3.5), 50, 62, 1]; },
+    spiky: function (c, d, l) { var s = ''; for (var i = 0; i < 18; i++) { var a = i / 18 * 6.283; s += (i ? 'L' : 'M') + (50 + Math.cos(a) * (i % 2 ? 38 : 46)).toFixed(1) + ' ' + (54 + Math.sin(a) * (i % 2 ? 36 : 43)).toFixed(1); } return [L('M50 18V4', '#71533f', 7) + P(s + 'Z', c) + '<g fill="' + d + '">' + [[28, 34], [50, 26], [72, 34], [18, 54], [82, 54], [28, 78], [50, 86], [72, 78]].map(function (p) { return '<path d="M' + (p[0] - 4) + ' ' + (p[1] + 3) + 'l4-7l4 7z"/>'; }).join('') + '</g>', 50, 54, 1.05]; },
+    onion: function (c, d, l) { return [P('M50 26Q46 12 38 6Q50 10 52 4Q56 12 64 8Q54 16 54 26Q92 34 90 62Q84 92 50 92Q16 92 10 62Q10 34 50 26Z', c) + P('M54 26Q92 34 90 62Q84 92 50 92Q80 64 54 26Z', d) + L('M46 32Q22 50 34 84M56 32Q70 44 72 58', l, 3) + L('M42 93v4M50 93v5M58 93v4', '#e3d6bc', 3), 48, 60, 1.05]; },
+    leek: function (c, d, l) { return [P('M42 46L26 4L42 12L50 2L58 12L74 4L60 46Z', d) + P('M38 40H62V90Q50 98 38 90Z', '#fdfaec') + P('M38 40H62V54Q50 60 38 54Z', c) + L('M40 97l-3 3M50 97v3M60 95l3 4', '#d4cdb3', 3) + L('M44 60V84', '#dfe1c4', 3), 50, 72, .72]; },
+    mushroom: function (c, d, l) { return [P('M36 52H64Q62 78 68 90Q50 98 32 90Q38 78 36 52Z', '#fef3e3') + P('M56 52H64Q62 78 68 90Q62 94 54 94Q58 76 56 52Z', '#e3d3bf') + P('M6 54Q8 10 50 8Q92 10 94 54Q72 64 50 60Q28 64 6 54Z', c) + P('M94 54Q92 10 60 9Q80 30 72 61Q86 60 94 54Z', d) + C(28, 32, 6, l) + C(58, 22, 5, l) + C(46, 42, 4, l), 50, 74, .68]; },
     beans: function (c, d, l) { return [L('M14 26Q50 18 86 34', d, 13) + L('M12 78Q50 86 88 70', d, 13) + P('M6 50Q10 34 50 34Q90 34 95 50Q90 68 50 68Q10 68 6 50Z', c) + L('M14 45Q24 40 34 39', l, 4) + L('M95 50l4-4', d, 4), 50, 51, .9]; },
-    olive: function (c, d, l) { return [L('M50 30Q50 12 76 6', '#6b7a3a', 4) + E(74, 18, 15, 6, '#7fae5a', 20) + E(30, 14, 15, 6, '#7fae5a', -14) + L('M30 14Q44 14 50 26', '#6b7a3a', 4) + E(50, 62, 30, 35, c) + P('M80 62A30 35 0 0 1 50 97Q76 76 62 30A30 35 0 0 1 80 62Z', d) + C(50, 34, 5, '#e8543f') + L('M27 58q1-10 8-15', l, 5), 48, 64, 1]; },
-    date: function (c, d, l) { return [E(28, 62, 18, 32, d, 18) + E(72, 62, 18, 32, d, -18) + E(50, 56, 25, 40, c) + L('M50 16V6', '#c8a25c', 7) + L('M34 48q1-14 8-20M62 34q6 10 5 22M38 82q8 6 18 4', l, 3.5), 50, 56, .95]; },
-    melon: function (c, d) { return [P('M4 36H96Q90 88 50 90Q10 88 4 36Z', '#3fae5a') + P('M11 36H89Q82 80 50 82Q18 80 11 36Z', '#eafbd8') + P('M17 36H83Q76 74 50 75Q24 74 17 36Z', c) + [[28, 44], [72, 44], [36, 66], [64, 66]].map(function (p) { return E(p[0], p[1], 2.6, 4, '#2a1d24'); }).join(''), 50, 50, .85]; },
-    cactus: function (c, d, l) { return [E(26, 30, 15, 22, d, -24) + E(74, 28, 15, 22, d, 24) + E(50, 60, 32, 37, c) + '<g fill="' + l + '">' + [[32, 40], [68, 40], [24, 62], [76, 62], [36, 84], [64, 84], [50, 32], [24, 26], [76, 24]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6"/>'; }).join('') + '</g>' + E(40, 20, 6, 5, '#ff5d73'), 50, 60, 1]; },
+    olive: function (c, d, l) { return [L('M50 30Q50 12 76 6', '#6b734a', 4) + E(74, 18, 15, 6, '#87a26d', 20) + E(30, 14, 15, 6, '#87a26d', -14) + L('M30 14Q44 14 50 26', '#6b734a', 4) + E(50, 62, 30, 35, c) + P('M80 62A30 35 0 0 1 50 97Q76 76 62 30A30 35 0 0 1 80 62Z', d) + C(50, 34, 5, '#cd7162') + L('M27 58q1-10 8-15', l, 5), 48, 64, 1]; },
+    date: function (c, d, l) { return [E(28, 62, 18, 32, d, 18) + E(72, 62, 18, 32, d, -18) + E(50, 56, 25, 40, c) + L('M50 16V6', '#b9a073', 7) + L('M34 48q1-14 8-20M62 34q6 10 5 22M38 82q8 6 18 4', l, 3.5), 50, 56, .95]; },
+    melon: function (c, d) { return [P('M4 36H96Q90 88 50 90Q10 88 4 36Z', '#5a9d68') + P('M11 36H89Q82 80 50 82Q18 80 11 36Z', '#eff8df') + P('M17 36H83Q76 74 50 75Q24 74 17 36Z', c) + [[28, 44], [72, 44], [36, 66], [64, 66]].map(function (p) { return E(p[0], p[1], 2.6, 4, '#2e2528'); }).join(''), 50, 50, .85]; },
+    cactus: function (c, d, l) { return [E(26, 30, 15, 22, d, -24) + E(74, 28, 15, 22, d, 24) + E(50, 60, 32, 37, c) + '<g fill="' + l + '">' + [[32, 40], [68, 40], [24, 62], [76, 62], [36, 84], [64, 84], [50, 32], [24, 26], [76, 24]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6"/>'; }).join('') + '</g>' + E(40, 20, 6, 5, '#dd6b4d'), 50, 60, 1]; },
     lotus: function (c, d) { return [C(50, 52, 43, d) + C(50, 50, 41, c) + [[50, 20], [76, 34], [76, 66], [50, 82], [24, 66], [24, 34]].map(function (p) { return E(p[0], p[1], 7.5, 6, mix(d, -.25)); }).join(''), 50, 50, .9]; },
     artichoke: function (c, d, l) { return [P('M42 82H58V98H42Z', d) + P('M50 4Q92 36 78 78Q50 96 22 78Q8 36 50 4Z', c) + P('M20 46Q30 48 34 62Q24 66 20 74Q12 60 20 46ZM80 46Q70 48 66 62Q76 66 80 74Q88 60 80 46ZM50 4Q62 14 60 28Q50 34 40 28Q38 14 50 4ZM28 28Q38 30 38 42Q28 44 22 50Q20 38 28 28ZM72 28Q62 30 62 42Q72 44 78 50Q80 38 72 28Z', d) + L('M50 12v10', l, 3), 50, 58, .9]; },
-    salad: function (c, d, l) { return [bowl(E(28, 40, 18, 13, d, -20) + E(72, 40, 18, 13, d, 20) + E(50, 34, 20, 16, c) + C(34, 30, 8, '#e8394f') + C(66, 30, 8, '#ffc93f') + C(50, 22, 7, '#ff8f3f') + E(48, 40, 9, 4, l, 12), '#62cdff'), 50, 68, 1]; },
-    bowl: function (c, d, l) { return [bowl(E(50, 46, 38, 15, c) + E(34, 42, 9, 5, l) + E(62, 40, 10, 5, d) + E(50, 48, 7, 4, l) + E(74, 46, 6, 4, GREEN) + E(26, 48, 5, 3, GREEN), '#ff8f3f'), 50, 68, 1]; },
-    rice: function (c, d, l) { return [bowl(P('M14 50Q18 14 50 12Q82 14 86 50Z', c) + P('M86 50Q82 14 60 13Q76 30 70 50Z', d) + '<g fill="' + (c === '#4a2f2a' ? '#8a6a5c' : mix(c, -.22)) + '">' + [[30, 34, 20], [42, 22, -30], [56, 30, 40], [38, 42, -10], [66, 40, 10], [50, 40, 60], [72, 28, -40]].map(function (p) { return E(p[0], p[1], 4.6, 1.9, 'inherit', p[2]).replace(' fill="inherit"', ''); }).join('') + '</g>', '#7d5fd3'), 50, 68, 1]; },
+    salad: function (c, d, l) { return [bowl(E(28, 40, 18, 13, d, -20) + E(72, 40, 18, 13, d, 20) + E(50, 34, 20, 16, c) + C(34, 30, 8, '#cc5f6b') + C(66, 30, 8, '#e6b25a') + C(50, 22, 7, '#e08a5a') + E(48, 40, 9, 4, l, 12), '#8fb3b8'), 50, 68, 1]; },
+    bowl: function (c, d, l) { return [bowl(E(50, 46, 38, 15, c) + E(34, 42, 9, 5, l) + E(62, 40, 10, 5, d) + E(50, 48, 7, 4, l) + E(74, 46, 6, 4, GREEN) + E(26, 48, 5, 3, GREEN), '#e08a5a'), 50, 68, 1]; },
+    rice: function (c, d, l) { return [bowl(P('M14 50Q18 14 50 12Q82 14 86 50Z', c) + P('M86 50Q82 14 60 13Q76 30 70 50Z', d) + '<g fill="' + (c === '#4a3934' ? '#877268' : mix(c, -.22)) + '">' + [[30, 34, 20], [42, 22, -30], [56, 30, 40], [38, 42, -10], [66, 40, 10], [50, 40, 60], [72, 28, -40]].map(function (p) { return E(p[0], p[1], 4.6, 1.9, 'inherit', p[2]).replace(' fill="inherit"', ''); }).join('') + '</g>', '#8e7abf'), 50, 68, 1]; },
     flat: function (c, d, l) { return [E(50, 58, 45, 38, d) + E(50, 52, 45, 38, c) + '<g fill="' + mix(c, -.32) + '" opacity=".6">' + [[24, 40, 6], [72, 30, 5], [80, 58, 6], [32, 74, 5], [62, 80, 6], [46, 22, 5], [16, 60, 4]].map(function (p) { return '<ellipse cx="' + p[0] + '" cy="' + p[1] + '" rx="' + p[2] + '" ry="' + p[2] * .7 + '"/>'; }).join('') + '</g>' + L('M12 44Q18 26 36 20', l, 4), 50, 52, 1.1]; },
     holes: function (c, d) { return [E(50, 58, 45, 38, d) + E(50, 52, 45, 38, c) + '<g fill="' + d + '">' + [[20, 44], [30, 30], [44, 22], [58, 22], [72, 30], [82, 44], [18, 58], [82, 60], [28, 72], [42, 80], [58, 80], [72, 72], [36, 38], [64, 36], [50, 74]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3"/>'; }).join('') + '</g>', 50, 53, 1.05]; },
     loaf: function (c, d, l) { return [P('M8 58Q4 26 30 24Q50 10 70 24Q96 26 92 58V82Q92 90 82 90H18Q8 90 8 82Z', c) + P('M92 58V82Q92 90 82 90H66Q80 60 68 22Q96 26 92 58Z', d) + L('M30 26L38 38M48 20L56 32M66 24L74 36', l, 5), 48, 62, 1.1]; },
-    ball: function (c, d, l) { return [E(50, 90, 44, 8, '#62cdff') + P('M10 70Q8 22 50 20Q92 22 90 70Q88 90 50 90Q12 90 10 70Z', c) + P('M90 70Q88 90 50 90Q86 70 62 21Q92 28 90 70Z', d) + L('M20 58q3-20 20-26', l, 6), 48, 60, 1.15]; },
-    noodles: function (c, d) { return [bowl(P('M14 50Q16 18 50 16Q84 18 86 50Z', c) + L('M22 48Q24 30 42 28Q58 26 58 40Q56 50 44 46M34 50Q36 38 50 36M64 48Q80 40 70 28Q60 18 44 20', d, 3.5) + L('M70 30L94 4M78 34L99 12', '#a8683f', 4), '#ff5d73'), 50, 68, 1]; },
-    porridge: function (c, d, l) { return [bowl(E(50, 48, 39, 13, c) + L('M30 46q8-6 16 0t16 0', d, 3.5) + L('M34 28q-5-7 0-13M50 26q-5-7 0-13M66 28q-5-7 0-13', '#fff', 4, .6), '#3fd6b4'), 50, 68, 1]; },
-    root: function (c, d, l) { return [P('M30 14Q48 0 64 14Q84 40 74 74Q66 98 50 98Q32 98 26 74Q16 40 30 14Z', c) + P('M64 14Q84 40 74 74Q66 98 50 98Q68 60 56 7Q61 9 64 14Z', d) + E(46, 11, 16, 8, '#fff3da', 8) + L('M28 34q8 4 14 0M60 84q-8 3-14 0M30 74q6 3 10 1', d, 3.5), 48, 52, 1]; },
+    ball: function (c, d, l) { return [E(50, 90, 44, 8, '#8fb3b8') + P('M10 70Q8 22 50 20Q92 22 90 70Q88 90 50 90Q12 90 10 70Z', c) + P('M90 70Q88 90 50 90Q86 70 62 21Q92 28 90 70Z', d) + L('M20 58q3-20 20-26', l, 6), 48, 60, 1.15]; },
+    noodles: function (c, d) { return [bowl(P('M14 50Q16 18 50 16Q84 18 86 50Z', c) + L('M22 48Q24 30 42 28Q58 26 58 40Q56 50 44 46M34 50Q36 38 50 36M64 48Q80 40 70 28Q60 18 44 20', d, 3.5) + L('M70 30L94 4M78 34L99 12', '#9a7156', 4), '#dd6b4d'), 50, 68, 1]; },
+    porridge: function (c, d, l) { return [bowl(E(50, 48, 39, 13, c) + L('M30 46q8-6 16 0t16 0', d, 3.5) + L('M34 28q-5-7 0-13M50 26q-5-7 0-13M66 28q-5-7 0-13', '#fff', 4, .6), '#8ba888'), 50, 68, 1]; },
+    root: function (c, d, l) { return [P('M30 14Q48 0 64 14Q84 40 74 74Q66 98 50 98Q32 98 26 74Q16 40 30 14Z', c) + P('M64 14Q84 40 74 74Q66 98 50 98Q68 60 56 7Q61 9 64 14Z', d) + E(46, 11, 16, 8, '#fdf4e2', 8) + L('M28 34q8 4 14 0M60 84q-8 3-14 0M30 74q6 3 10 1', d, 3.5), 48, 52, 1]; },
     potato: function (c, d, l) { return [P('M12 60Q6 30 36 22Q70 8 88 38Q98 72 66 86Q22 98 12 60Z', c) + P('M88 38Q98 72 66 86Q50 90 38 88Q82 72 72 20Q82 26 88 38Z', d) + C(28, 74, 2.6, d) + C(54, 28, 2.6, d) + C(66, 74, 2.6, d) + L('M20 52q2-13 15-18', l, 5), 48, 56, 1.1]; },
-    plantain: function (c, d, l) { return [P('M10 30Q8 18 20 20Q50 62 88 60Q98 64 92 74Q74 92 46 82Q16 68 10 30Z', c) + P('M92 74Q74 92 46 82Q30 76 21 62Q50 82 88 66Q93 67 92 74Z', d) + P('M10 30Q8 18 20 20L23 25L11 35Z', '#6b4a28') + L('M30 42Q46 58 62 62', l, 4), 50, 68, .8]; },
-    wrap: function (c, d, l) { return [P('M16 30L50 8L84 30V76L50 96L16 76Z', c) + P('M50 8L84 30V76L50 96Z', d) + L('M24 36V72M36 28V84M64 28V84M76 36V72', l, 2.5, .5) + L('M16 34H84M16 74H84', '#ffe9ad', 5) + L('M50 34l-9-10M50 34l9-10', '#ffe9ad', 5), 50, 56, 1]; },
+    plantain: function (c, d, l) { return [P('M10 30Q8 18 20 20Q50 62 88 60Q98 64 92 74Q74 92 46 82Q16 68 10 30Z', c) + P('M92 74Q74 92 46 82Q30 76 21 62Q50 82 88 66Q93 67 92 74Z', d) + P('M10 30Q8 18 20 20L23 25L11 35Z', '#644f39') + L('M30 42Q46 58 62 62', l, 4), 50, 68, .8]; },
+    wrap: function (c, d, l) { return [P('M16 30L50 8L84 30V76L50 96L16 76Z', c) + P('M50 8L84 30V76L50 96Z', d) + L('M24 36V72M36 28V84M64 28V84M76 36V72', l, 2.5, .5) + L('M16 34H84M16 74H84', '#f5e5be', 5) + L('M50 34l-9-10M50 34l9-10', '#f5e5be', 5), 50, 56, 1]; },
     bun: function (c, d, l) { return [P('M8 72Q6 28 50 24Q94 28 92 72Q92 86 78 86H22Q8 86 8 72Z', c) + P('M92 72Q92 86 78 86H60Q82 60 64 26Q94 34 92 72Z', mix(c, -.12)) + L('M50 26Q48 36 40 42M50 26Q54 36 62 40M50 26V38', mix(c, -.2), 3) + E(50, 90, 44, 5, GREEN), 48, 64, 1.05]; },
     fish: function (c, d, l) { return [P('M70 50L96 26Q90 50 96 76Z', d) + P('M46 22Q58 8 70 18L64 34Z', d) + P('M4 52Q18 20 48 20Q72 24 80 50Q70 78 46 80Q16 80 4 52Z', c) + P('M4 52Q14 74 46 80Q70 78 80 50Q66 66 40 64Q18 62 4 52Z', mix(c, .4)) + L('M58 38q6 5 0 10M66 46q5 4 0 9M56 56q6 4 0 8', d, 3.5) + L('M20 36Q28 27 40 26', l, 4), 32, 48, 1]; },
     shrimp: function (c, d, l) { return [L('M26 24Q10 14 6 4M30 22Q22 8 26 2', d, 3.5) + P('M22 42Q24 14 56 14Q92 18 92 56Q88 90 54 92L42 98L46 82Q70 76 68 56Q64 44 46 54Q24 58 22 42Z', c) + L('M72 20Q64 28 66 40M88 38Q78 40 70 48M90 66Q80 62 70 62M76 86Q70 78 64 74', d, 4) + P('M54 92L36 98L44 82Z', d) + L('M40 58l-4 10M50 58l-1 11M58 60l2 10', d, 3.5), 44, 34, .85]; },
     clam: function (c, d, l) { return [P('M8 62Q12 14 50 12Q88 14 92 62Q72 74 50 74Q28 74 8 62Z', c) + L('M50 72V16M50 72L26 24M50 72L74 24M50 72L12 44M50 72L88 44', d, 3.5) + P('M10 66Q28 80 50 80Q72 80 90 66Q84 94 50 94Q16 94 10 66Z', mix(c, .35)) + C(50, 80, 4, '#fff'), 50, 46, .95]; },
     crab: function (c, d, l) { return [L('M20 62L4 70M22 74L8 86M80 62L96 70M78 74L92 86M22 46Q8 40 12 26M78 46Q92 40 88 26', d, 6) + P('M12 30Q0 14 14 6L16 18L26 12Q28 28 12 30ZM88 30Q100 14 86 6L84 18L74 12Q72 28 88 30Z', c) + E(50, 60, 33, 26, c) + P('M83 60A33 26 0 0 1 50 86Q76 76 64 36A33 26 0 0 1 83 60Z', d) + L('M26 52q4-9 13-11', l, 4.5), 49, 58, 1]; },
     squid: function (c, d, l) { return [L('M28 62Q12 70 16 90M38 66Q32 82 24 96M50 68V98M62 66Q68 82 76 96M72 62Q88 70 84 90', d, 8) + P('M50 4Q82 18 80 56Q66 74 50 74Q34 74 20 56Q18 18 50 4Z', c) + P('M50 4Q82 18 80 56Q66 74 50 74Q72 46 50 4Z', d) + C(32, 34, 3, d) + C(42, 20, 3, d), 49, 48, 1]; },
-    egg: function (c, d) { return [P('M12 58Q2 34 26 26Q36 8 56 16Q84 10 88 36Q100 58 80 74Q70 94 48 86Q18 92 12 58Z', '#fff') + P('M80 74Q70 94 48 86Q34 89 25 83Q66 78 88 36Q100 58 80 74Z', '#ece3f2') + C(50, 50, 25, '#ffb92e') + L('M34 44q3-9 11-11', '#ffe08a', 5), 50, 51, .9]; },
-    leg: function (c, d, l) { return [L('M70 72L88 90', '#fff4e2', 11) + C(92, 86, 7, '#fff4e2') + C(86, 94, 7, '#fff4e2') + P('M14 54Q4 22 36 12Q74 6 80 40Q82 68 72 78Q34 92 14 54Z', c) + P('M80 40Q82 68 72 78Q54 84 38 78Q74 64 62 12Q76 18 80 40Z', d) + L('M20 42q3-14 16-19', l, 5.5), 44, 46, 1.05]; },
-    meat: function (c, d, l) { return [P('M10 56Q2 26 32 16Q58 2 80 20Q100 40 88 66Q76 92 46 88Q16 88 10 56Z', mix(c, -.28)) + P('M12 50Q6 24 34 14Q58 2 78 18Q96 36 84 60Q72 82 46 80Q18 80 12 50Z', c) + L('M22 34Q32 20 50 18M76 42Q80 56 66 68', '#ffd3c4', 5) + C(70, 28, 7, '#fff4e2') + C(70, 28, 3, mix(c, -.28)), 45, 50, 1.05]; },
-    skewer: function (c, d, l) { return [L('M6 94L94 6', '#e6c48e', 5) + '<g transform="rotate(-45 50 50)"><rect x="6" y="34" width="20" height="32" rx="8" fill="' + c + '"/><rect x="25" y="36" width="8" height="28" rx="4" fill="#6fb53f"/><rect x="32" y="28" width="36" height="44" rx="13" fill="' + c + '"/><path d="M56 28Q68 28 68 41V59Q68 72 55 72Q62 50 56 28Z" fill="' + d + '"/><rect x="67" y="36" width="8" height="28" rx="4" fill="#e8394f"/><rect x="74" y="34" width="20" height="32" rx="8" fill="' + d + '"/></g>', 49, 49, .85]; },
-    beanbowl: function (c, d, l) { return [bowl([[24, 44, 20], [40, 38, -20], [58, 38, 24], [76, 44, -18], [32, 30, 10], [50, 26, -8], [68, 31, 30], [48, 46, 6]].map(function (p, i) { return E(p[0], p[1], 11, 7.5, i % 2 ? c : d, p[2]) + E(p[0] - 3, p[1] - 2, 3, 1.6, l, p[2]); }).join(''), '#3fd6b4'), 50, 68, 1]; },
-    soup: function (c, d, l) { return [bowl(E(50, 48, 39, 13, c) + E(36, 46, 8, 4, l) + E(62, 48, 10, 4, d) + E(52, 42, 6, 3, GREEN) + E(74, 44, 4, 2.5, GREEN) + L('M36 28q-5-7 0-13M52 26q-5-7 0-13M68 28q-5-7 0-13', '#fff', 4, .6), '#c42a55'), 50, 68, 1]; },
+    egg: function (c, d) { return [P('M12 58Q2 34 26 26Q36 8 56 16Q84 10 88 36Q100 58 80 74Q70 94 48 86Q18 92 12 58Z', '#fff') + P('M80 74Q70 94 48 86Q34 89 25 83Q66 78 88 36Q100 58 80 74Z', '#f1e9f0') + C(50, 50, 25, '#dcb059') + L('M34 44q3-9 11-11', '#eed9a2', 5), 50, 51, .9]; },
+    leg: function (c, d, l) { return [L('M70 72L88 90', '#fbf3e6', 11) + C(92, 86, 7, '#fbf3e6') + C(86, 94, 7, '#fbf3e6') + P('M14 54Q4 22 36 12Q74 6 80 40Q82 68 72 78Q34 92 14 54Z', c) + P('M80 40Q82 68 72 78Q54 84 38 78Q74 64 62 12Q76 18 80 40Z', d) + L('M20 42q3-14 16-19', l, 5.5), 44, 46, 1.05]; },
+    meat: function (c, d, l) { return [P('M10 56Q2 26 32 16Q58 2 80 20Q100 40 88 66Q76 92 46 88Q16 88 10 56Z', mix(c, -.28)) + P('M12 50Q6 24 34 14Q58 2 78 18Q96 36 84 60Q72 82 46 80Q18 80 12 50Z', c) + L('M22 34Q32 20 50 18M76 42Q80 56 66 68', '#f9dcd0', 5) + C(70, 28, 7, '#fbf3e6') + C(70, 28, 3, mix(c, -.28)), 45, 50, 1.05]; },
+    skewer: function (c, d, l) { return [L('M6 94L94 6', '#dbc4a1', 5) + '<g transform="rotate(-45 50 50)"><rect x="6" y="34" width="20" height="32" rx="8" fill="' + c + '"/><rect x="25" y="36" width="8" height="28" rx="4" fill="#79a359"/><rect x="32" y="28" width="36" height="44" rx="13" fill="' + c + '"/><path d="M56 28Q68 28 68 41V59Q68 72 55 72Q62 50 56 28Z" fill="' + d + '"/><rect x="67" y="36" width="8" height="28" rx="4" fill="#cc5f6b"/><rect x="74" y="34" width="20" height="32" rx="8" fill="' + d + '"/></g>', 49, 49, .85]; },
+    beanbowl: function (c, d, l) { return [bowl([[24, 44, 20], [40, 38, -20], [58, 38, 24], [76, 44, -18], [32, 30, 10], [50, 26, -8], [68, 31, 30], [48, 46, 6]].map(function (p, i) { return E(p[0], p[1], 11, 7.5, i % 2 ? c : d, p[2]) + E(p[0] - 3, p[1] - 2, 3, 1.6, l, p[2]); }).join(''), '#8ba888'), 50, 68, 1]; },
+    soup: function (c, d, l) { return [bowl(E(50, 48, 39, 13, c) + E(36, 46, 8, 4, l) + E(62, 48, 10, 4, d) + E(52, 42, 6, 3, GREEN) + E(74, 44, 4, 2.5, GREEN) + L('M36 28q-5-7 0-13M52 26q-5-7 0-13M68 28q-5-7 0-13', '#fff', 4, .6), '#a34632'), 50, 68, 1]; },
     block: function (c, d, l) { return [P('M8 36L30 16H92L70 36Z', mix(c, .35)) + P('M70 36L92 16V66L70 88Z', mix(c, -.2)) + P('M8 36H70V88H8Z', c) + L('M16 80h8M54 44h8', mix(c, -.16), 4), 39, 60, 1.05]; },
-    yogurt: function (c, d) { return [bowl(P('M14 50Q20 34 38 36Q44 16 58 22Q54 30 66 34Q84 34 86 50Z', '#fff') + P('M66 34Q84 34 86 50H60Q72 44 66 34Z', '#e4dcf0') + C(34, 42, 4, '#c42a55') + C(70, 42, 4, '#4a5bd0'), '#62cdff'), 50, 68, 1]; },
+    yogurt: function (c, d) { return [bowl(P('M14 50Q20 34 38 36Q44 16 58 22Q54 30 66 34Q84 34 86 50Z', '#fff') + P('M66 34Q84 34 86 50H60Q72 44 66 34Z', '#eae3ed') + C(34, 42, 4, '#a34632') + C(70, 42, 4, '#6a73b9'), '#8fb3b8'), 50, 68, 1]; },
     nut: function (c, d, l) { return [P('M30 12Q56 2 66 26Q70 40 78 52Q92 80 64 94Q36 102 28 74Q28 60 20 46Q8 22 30 12Z', c) + P('M66 26Q70 40 78 52Q92 80 64 94Q56 97 48 95Q74 78 60 52Q52 34 54 11Q62 15 66 26Z', d) + L('M28 24l5 5M26 38l7 3M36 78l7-4M44 88l5-6', d, 3.5) + L('M24 30q0-9 9-11', l, 4), 46, 50, .95]; },
     fritter: function (c, d, l) { return [C(24, 66, 19, d) + C(78, 66, 18, d) + P('M16 52Q16 16 50 14Q84 16 86 52Q84 88 50 88Q18 88 16 52Z', c) + P('M86 52Q84 88 50 88Q78 70 64 17Q84 24 86 52Z', d) + '<g fill="' + l + '">' + [[32, 28], [48, 21], [30, 76], [66, 30], [70, 74], [50, 80]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.4"/>'; }).join('') + '</g>', 49, 52, 1.05]; }
   };
 
   // Five silly faces, chosen by name so each food always has the same one
   function face(n, x, y, s) {
-    var I = '#1d1145', o = '', k = 0, i; for (i = 0; i < n.length; i++) k = (k * 31 + n.charCodeAt(i)) >>> 0; k %= 5;
+    var I = '#232438', o = '', k = 0, i; for (i = 0; i < n.length; i++) k = (k * 31 + n.charCodeAt(i)) >>> 0; k %= 5;
     var a = [[8, 9.5], [9, 9], [8.5, 8.5], [10, 8], [9, 9]][k];                                            // eye sizes
     var p = [[-2, 2, 2.5, -1], [3, 1, -3, 1], [0, 2, 0, 2], [1.5, -2, -1, 2.5], [-1, -3.5, 1, -3.5]][k];    // where they look
-    o += E(-19, 9, 5.5, 3.4, '#ff3f66" opacity=".45') + E(19, 9, 5.5, 3.4, '#ff3f66" opacity=".45');
+    o += E(-19, 9, 5.5, 3.4, '#d9583f" opacity=".45') + E(19, 9, 5.5, 3.4, '#d9583f" opacity=".45');
     o += '<g class="a-blink">' + E(-10.5, -4, a[0], a[0] * 1.12, '#fff') + E(10.5, -4, a[1], a[1] * 1.12, '#fff') + '<g class="pupil">' + C(-10.5 + p[0], -4 + p[1], 4.6, I) + C(10.5 + p[2], -4 + p[3], 4.6, I) + C(-12 + p[0], -5.8 + p[1], 1.6, '#fff') + C(9 + p[2], -5.8 + p[3], 1.6, '#fff') + '</g></g>';
     o += [ // mouths
-      L('M-8 9Q0 17 8 9', I, 2.6) + P('M0 13Q8 12 8 10Q10 21 4.500 21Q0 21 0 13Z', '#ff5d73'),
-      P('M-6 9Q0 11 6 9Q6 19 0 19Q-6 19-6 9Z', I) + E(0, 16.500, 3.600, 2, '#ff5d73'),
+      L('M-8 9Q0 17 8 9', I, 2.6) + P('M0 13Q8 12 8 10Q10 21 4.500 21Q0 21 0 13Z', '#dd6b4d'),
+      P('M-6 9Q0 11 6 9Q6 19 0 19Q-6 19-6 9Z', I) + E(0, 16.500, 3.600, 2, '#dd6b4d'),
       P('M-19 -13H-2V-5H-19Z', 'none') + L('M-8 11q4 4 8 0t8 0', I, 2.6),
-      L('M-7 9Q0 16 9 7', I, 2.6) + P('M-1 12.500h5v5q-2.500 1.500-5 0z', '#fff" stroke="#1d1145" stroke-width="1.200'),
+      L('M-7 9Q0 16 9 7', I, 2.6) + P('M-1 12.500h5v5q-2.500 1.500-5 0z', '#fff" stroke="#232438" stroke-width="1.200'),
       L('M-7 9q3.500 6 7 0q3.500 6 7 0', I, 2.6)][k];
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s * .98).toFixed(2) + ')">' + o + '</g>';
   }

@@ -13,9 +13,9 @@ html.diving { overflow: hidden; }
 
 .w-view, .w-pins { position: absolute; inset: 0; overflow: hidden; }
 .w-pins { pointer-events: none; z-index: 3; }
-.w-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.w-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .w-layer > svg { width: 100%; height: 100%; max-width: none; overflow: visible; }
-.w-around { position: absolute; inset: 0; will-change: transform, opacity; }
+.w-around { position: absolute; inset: 0; }
 .w-around svg { width: 100%; height: 100%; }
 .w-micro .ok, .w-micro .ill { transition: opacity .9s; }
 .w-micro:not(.sick) .ill, .w-micro.sick .ok { opacity: 0; visibility: hidden; transition: opacity .9s, visibility 0s .9s; }
@@ -23,6 +23,8 @@ html.diving { overflow: hidden; }
 .w-mute.on { opacity: .3; }
 .w-fx { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
 /* drawings hold still while the camera moves, so the flight stays smooth */
+/* one fixed picture per drawing in flight; without this at rest the browser redraws it sharp */
+.flying .w-layer, .flying .w-around { will-change: transform, opacity; }
 .flying .w-view * { animation-play-state: paused !important; }
 
 /* ---------- start view ---------- */
@@ -148,7 +150,7 @@ html.diving { overflow: hidden; }
 .ex-scan { pointer-events: none; animation: exscan 7s ease-in-out infinite alternate; }
 .ex-blink { transform-box: fill-box; transform-origin: center; animation: exblink 5s infinite; }
 @keyframes exflow { from { transform: translateX(-1350px); } to { transform: translateX(2350px); } }
-@keyframes exdash { to { stroke-dashoffset: -100; } }
+@keyframes exdash { to { stroke-dashoffset: var(--o, -100); } }
 @keyframes exspark { to { stroke-dashoffset: -100; } }
 @keyframes exair { from { transform: translate(var(--ax), var(--ay)) scale(1.5); opacity: 0; } 15% { opacity: 1; } to { transform: scale(.15); } }
 @keyframes exbub { from { transform: translate(0, 14px); } to { transform: translate(6px, -14px); } }

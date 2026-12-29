@@ -17,12 +17,14 @@
     $$('[data-badge]', document).forEach(function (b) {
       var has = won.indexOf(b.dataset.badge) > -1;
       b.classList.toggle('won', has);
-      $('.st', b).textContent = has ? 'Done' : 'Not done yet';
+      $('.st', b).textContent = has ? b.dataset.yes || 'Done' : b.dataset.no || 'Not done yet';
     });
-    var p = document.querySelector('.prog'), all = $$('[data-badge]', document);
-    if (!p) return;
-    var n = all.filter(function (b) { return b.classList.contains('won'); }).length;
-    $('.done', p).textContent = n; p.style.setProperty('--done', n / all.length);
+    // Progress counters: data-of is "lab" or "case", data-in limits it to one category
+    $$('.prog', document).forEach(function (p) {
+      var all = $$((p.dataset.in ? '#' + p.dataset.in + ' ' : '') + '[data-kind=' + p.dataset.of + ']', document);
+      var n = all.filter(function (b) { return b.classList.contains('won'); }).length;
+      $('.done', p).textContent = n; $('.all', p).textContent = all.length; p.style.setProperty('--done', all.length ? n / all.length : 0);
+    });
   }
   function win(id) {
     if (won.indexOf(id) > -1) return;
@@ -45,24 +47,6 @@
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 2200);
   }
-
-  /* ---------- Experiment Zone: one lab on screen at a time, chosen by the address ---------- */
-  act('zone', function () {
-    var labs = $$('.lab', document), menu = document.getElementById('labs'), first = true;
-    function route() {
-      var id = location.hash.slice(1), now = labs.filter(function (l) { return l.id === id; })[0];
-      function swap() {
-        labs.forEach(function (l) { l.classList.toggle('open', l === now); });
-        menu.hidden = !!now;
-        scrollTo({ top: 0, behavior: 'instant' });
-      }
-      if (document.startViewTransition && !calm && !first) document.startViewTransition(swap); else swap();
-      if (!first) { var h = $('h1, h2', now || menu); h.tabIndex = -1; setTimeout(function () { h.focus({ preventScroll: true }); }, 60); }
-      first = false;
-    }
-    addEventListener('hashchange', route);
-    route();
-  });
 
   // Canvas helper: sharp on any screen, runs only while its slide is visible
   function stage(root, draw) {
@@ -95,6 +79,9 @@
     x.strokeStyle = INK; x.lineWidth = Math.max(1.5, r * .09); x.lineCap = 'round';
     x.beginPath(); if (sad) x.arc(cx, cy + r * .72, r * .26, 3.6, 5.8); else x.arc(cx, cy + r * .3, r * .28, .4, 2.75); x.stroke();
   }
+
+  // labs.js builds on these
+  window.Thrive = { calm: calm, win: win, badges: showBadges, face: face, has: function (id) { return won.indexOf(id) > -1; } };
 
   /* ---------- Picture 20 people ---------- */
   act('crowd', function (root) {

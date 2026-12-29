@@ -12,15 +12,41 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); btn.focus(); } });
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Count a number up from zero
+  // Games used to be spread over several pages. Send old links to where they live now
+  var hash = location.hash.slice(1);
+  if (/^(myths|compare|pulse|day|plate|breath|quit)$/.test(hash) && !document.getElementById(hash)) location.replace('experiment-zone.html#' + hash);
+
+  // Headings arrive word by word
+  if (!calm) $$('.slide h1, .slide h2').forEach(function (h) {
+    if (!h.closest('.rise') || h.closest('.paper')) return;
+    var i = 0;
+    $$('*', h).concat(h).forEach(function (n) {
+      Array.prototype.slice.call(n.childNodes).forEach(function (t) {
+        if (t.nodeType !== 3 || n.dataset.count) return;
+        var f = document.createDocumentFragment();
+        t.data.split(/(\s+)/).forEach(function (w) {
+          if (!w.trim()) { f.append(w); return; }
+          var s = document.createElement('span');
+          s.className = 'w'; s.textContent = w; s.style.setProperty('--w', i++);
+          f.append(s);
+        });
+        t.replaceWith(f);
+      });
+    });
+  });
+
+  // Count a number up from zero, then land with a little bounce
   function count(el) {
-    var to = +el.dataset.count, t0;
-    if (calm) return;
+    if (calm || el.counted) return;
+    el.counted = true;
+    var to = +el.dataset.count, d = (el.dataset.count.split('.')[1] || '').length, t0;
+    var form = new Intl.NumberFormat('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d });
+    el.style.minWidth = el.offsetWidth + 'px'; // keep the words around it still
     requestAnimationFrame(function step(t) {
       t0 = t0 || t;
-      var p = Math.min((t - t0) / 1300, 1);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
+      var p = Math.min((t - t0) / 2000, 1);
+      el.textContent = form.format(to * (p < 1 ? 1 - Math.pow(2, -10 * p) : 1));
+      if (p < 1) requestAnimationFrame(step); else { el.classList.add('landed'); el.style.minWidth = ''; }
     });
   }
 

@@ -19,14 +19,50 @@
       b.classList.toggle('won', has);
       $('.st', b).textContent = has ? 'Done' : 'Not done yet';
     });
+    var p = document.querySelector('.prog'), all = $$('[data-badge]', document);
+    if (!p) return;
+    var n = all.filter(function (b) { return b.classList.contains('won'); }).length;
+    $('.done', p).textContent = n; p.style.setProperty('--done', n / all.length);
   }
   function win(id) {
     if (won.indexOf(id) > -1) return;
     won.push(id);
     try { localStorage.setItem(KEY, JSON.stringify(won)); } catch (e) { /* storage unavailable */ }
-    showBadges();
+    showBadges(); party();
   }
   showBadges();
+
+  // A burst of confetti for finishing a lab
+  function party() {
+    if (calm) return;
+    var box = el('div', 'confetti'), colors = ['#ffc93f', '#ff5d73', '#62cdff', '#3fd6b4', '#ff8f3f', '#b77be6'];
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 70; i++) {
+      var b = el('i'), a = Math.random() * 6.28, d = 20 + Math.random() * 45;
+      b.style.cssText = 'background:' + colors[i % 6] + ';--x:' + (Math.cos(a) * d).toFixed(1) + 'vmax;--y:' + (Math.sin(a) * d * .7 - 12).toFixed(1) + 'vmax;--r:' + Math.round(Math.random() * 900 - 450) + 'deg;animation-delay:' + (Math.random() * .12).toFixed(2) + 's';
+      box.appendChild(b);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 2200);
+  }
+
+  /* ---------- Experiment Zone: one lab on screen at a time, chosen by the address ---------- */
+  act('zone', function () {
+    var labs = $$('.lab', document), menu = document.getElementById('labs'), first = true;
+    function route() {
+      var id = location.hash.slice(1), now = labs.filter(function (l) { return l.id === id; })[0];
+      function swap() {
+        labs.forEach(function (l) { l.classList.toggle('open', l === now); });
+        menu.hidden = !!now;
+        scrollTo({ top: 0, behavior: 'instant' });
+      }
+      if (document.startViewTransition && !calm && !first) document.startViewTransition(swap); else swap();
+      if (!first) { var h = $('h1, h2', now || menu); h.tabIndex = -1; setTimeout(function () { h.focus({ preventScroll: true }); }, 60); }
+      first = false;
+    }
+    addEventListener('hashchange', route);
+    route();
+  });
 
   // Canvas helper: sharp on any screen, runs only while its slide is visible
   function stage(root, draw) {
@@ -35,7 +71,7 @@
       var d = Math.min(devicePixelRatio || 1, 2);
       W = c.clientWidth; H = c.clientHeight;
       c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-      if (calm) draw(x, W, H, 0);
+      if (calm && W) draw(x, W, H, 0);
     }
     function loop(t) {
       if (!on) return;
@@ -73,6 +109,15 @@
     }
     picks.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
     show(0);
+    // Play through the facts once by itself, until someone takes over
+    var at = 0, timer;
+    function stop() { clearInterval(timer); timer = null; }
+    root.closest('.slide').addEventListener('live', function (e) {
+      if (!e.detail) { stop(); return; }
+      if (calm || timer || at) return;
+      timer = setInterval(function () { at++; show(at % picks.length); if (at >= picks.length) stop(); }, 4200);
+    });
+    root.addEventListener('pointerdown', stop); root.addEventListener('focusin', stop);
   });
 
   /* ---------- Body explorer ---------- */
@@ -138,7 +183,7 @@
         x.fillStyle = '#d63a5e'; x.beginPath(); x.ellipse(c.x * W, y, r * .55, r * .38, Math.sin(c.r + t) * .4, 0, 7); x.fill();
       });
     });
-    function set() { n = picks.filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; }).length; out.textContent = say[n]; st.nudge(); }
+    function set() { n = picks.filter(function (p) { return p.getAttribute('aria-pressed') === 'true'; }).length; out.textContent = say[n]; if (n === picks.length) win('artery'); st.nudge(); }
     picks.forEach(function (p) { p.addEventListener('click', function () { p.setAttribute('aria-pressed', p.getAttribute('aria-pressed') !== 'true'); set(); }); });
     set();
   });
@@ -156,7 +201,7 @@
       o.textContent = (v > 10 ? '10+' : v) + ', ' + info[k][0].toLowerCase();
       r.setAttribute('aria-valuetext', o.textContent);
       $('.risk', root).textContent = info[k][1]; $('.gen', root).textContent = info[k][2];
-      smog.setAttribute('opacity', p * .72); hole.setAttribute('r', 88 - p * 52);
+      if (v > 10) win('air'); smog.setAttribute('opacity', p * .72); hole.setAttribute('r', 88 - p * 52);
       bits.forEach(function (b, i) { b.setAttribute('opacity', i / bits.length < p ? .85 : 0); });
     }
     r.addEventListener('input', set); set();
@@ -211,7 +256,7 @@
     });
     function set(i) { mode = i; press(picks, picks[i]); cubes = []; fed = 0; need = 0; open = 0; eat(7); cubes.forEach(function (c) { c.x = Math.random(); }); out.textContent = say[i]; send.disabled = i === 0; st.nudge(); }
     picks.forEach(function (p, i) { p.addEventListener('click', function () { set(i); }); });
-    send.addEventListener('click', insulin);
+    var sent = 0; send.addEventListener('click', function () { insulin(); if (++sent === 5) win('insulin'); });
     $('.eat', root).addEventListener('click', function () { eat(8); st.nudge(); });
     set(0);
   });
@@ -227,7 +272,7 @@
     next.addEventListener('click', function () {
       if (at < items.length - 1) { at++; show(); return; }
       if (next.dataset.over) { delete next.dataset.over; at = 0; score = 0; [].forEach.call(dots.children, function (d) { d.className = ''; }); show(); return; }
-      q.textContent = onDone(score, items.length); slot.textContent = ''; next.textContent = 'Play again'; next.dataset.over = 1;
+      win(root.dataset.act); q.textContent = onDone(score, items.length); slot.textContent = ''; next.textContent = 'Play again'; next.dataset.over = 1;
     });
     show();
     return function (good, title) {
@@ -272,7 +317,7 @@
       if (taps.length < 5) { out.textContent = 'Keep going, still listening.'; return; }
       var bpm = Math.round(60000 * (taps.length - 1) / (now - taps[0])); num.textContent = bpm;
       if (taps.length < 10) { out.textContent = 'Getting a reading.'; return; }
-      win('pulse');
+      if (bpm >= 30 && bpm <= 220) win('pulse');
       out.textContent = bpm > 220 || bpm < 30 ? 'That looks like a miscount. Start over and tap once per beat.'
         : bpm > 100 ? 'Above the usual resting range. Moving, stress and caffeine all speed it up. Rest and try again. If it stays high or you feel unwell, talk to a nurse at 811.'
         : bpm >= 60 ? 'Inside the usual resting range for ages 10 and up.'
@@ -308,38 +353,88 @@
     set();
   });
 
+  /* ---------- Plate: foods and cultures come from foods.js ---------- */
   act('plate', function (root) {
-    var slide = root.closest('.slide'), list = $('.foods', slide), out = $('.plate-out', slide), on = [];
-    var foods = [['Broccoli', 0, '#1ea58c'], ['Carrots', 0, '#ff8f3f'], ['Blueberries', 0, '#4a5bd0'], ['Tomatoes', 0, '#e8394f'], ['Spinach', 0, '#0f8a5f'], ['Apple', 0, '#d63a5e'],
-      ['Brown rice', 1, '#b98546'], ['Whole grain bread', 1, '#c98a3c'], ['Whole grain pasta', 1, '#e0b04c'], ['Lentils', 2, '#a8683f'], ['Eggs', 2, '#fff4e2'], ['Fish', 2, '#62a9d6'], ['Tofu', 2, '#efe3c8']];
-    var cap = [4, 2, 2], names = ['vegetables and fruit', 'whole grains', 'protein'];
-    var spots = [[[150, 110], [88, 170], [150, 210], [104, 262]], [[258, 96], [308, 152]], [[258, 292], [310, 240]]];
-    function draw() {
-      var s = '<svg viewBox="0 0 400 400" role="img" aria-label="A plate split into vegetables and fruit, whole grains and protein"><circle cx="200" cy="200" r="194" fill="#fff4e2"/><circle cx="200" cy="200" r="164" fill="#fff"/><path d="M194 42A158 158 0 0 0 194 358Z" fill="#c9f2e6"/><path d="M206 42A158 158 0 0 1 358 194H206Z" fill="#ffe9ad"/><path d="M206 206H358A158 158 0 0 1 206 358Z" fill="#ffd3b8"/>';
-      var used = [0, 0, 0];
-      on.forEach(function (i) {
-        var f = foods[i], p = spots[f[1]][used[f[1]]++], c = f[2];
-        s += '<g class="panel-in"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="31" fill="' + c + '" stroke="' + INK + '" stroke-opacity=".18" stroke-width="5"/><path d="M' + (p[0] - 16) + ' ' + (p[1] - 13) + 'q6-9 16-8" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="' + (p[0] - 8) + '" cy="' + p[1] + '" r="4" fill="' + INK + '"/><circle cx="' + (p[0] + 8) + '" cy="' + p[1] + '" r="4" fill="' + INK + '"/><path d="M' + (p[0] - 6) + ' ' + (p[1] + 10) + 'q6 6 12 0" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
+    var F = window.ThriveFoods, pick = $('#cul', root), shelves = $('.shelves', root), out = $('.plate-out', root), about = $('.cul-out', root), form = $('.own', root), plate = $('.plate', root);
+    var names = ['vegetables and fruit', 'grains and starches', 'protein'], titles = ['Vegetables and fruit', 'Grains and starches', 'Protein'], room = [4, 2, 2];
+    var spots = [[[136, 98], [84, 172], [152, 196], [118, 276]], [[262, 98], [306, 160]], [[258, 302], [306, 240]]], sizes = [80, 78, 78];
+    var on = [], cards = [], extra = [];
+    F.regions.forEach(function (r) {
+      var g = el('optgroup'); g.label = r.name;
+      r.cultures.forEach(function (c) { var o = el('option', '', c.name); o.value = c.name; g.appendChild(o); c.region = r.name; });
+      pick.appendChild(g);
+    });
+    Object.keys(F.foods).sort().forEach(function (n) { var o = el('option'); o.value = n; $('#all-foods', root).appendChild(o); });
+    var all = F.regions.reduce(function (a, r) { return a.concat(r.cultures); }, []);
+
+    plate.innerHTML = '<svg viewBox="0 0 400 400" role="img" aria-label="A plate split into vegetables and fruit, grains and starches, and protein"><ellipse cx="200" cy="384" rx="170" ry="16" fill="#063f47"/><circle cx="200" cy="200" r="194" fill="#fff4e2"/><circle cx="200" cy="200" r="194" fill="none" stroke="#e8cfc0" stroke-width="6"/><circle cx="200" cy="200" r="166" fill="#fff"/>' +
+      '<path class="part" d="M194 40A160 160 0 0 0 194 360Z" fill="#bdf0e1"/><path class="part" d="M206 40A160 160 0 0 1 360 194H206Z" fill="#ffe39a"/><path class="part" d="M206 206H360A160 160 0 0 1 206 360Z" fill="#ffc8a8"/><g class="on"></g></svg>';
+    var layer = $('.on', plate), parts = $$('.part', plate);
+
+    function svg(f, cls) { return '<svg class="' + (cls || '') + '" viewBox="-2 -2 104 104" aria-hidden="true">' + F.draw(f) + '</svg>'; }
+    function place() { // keep drawings that are already there, so only new food drops in
+      var used = [0, 0, 0], keep = [];
+      on.forEach(function (f) {
+        var k = used[f.part]++, p = spots[f.part][k], z = sizes[f.part], g = f.el;
+        if (!g) {
+          g = f.el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.innerHTML = '<g class="drop">' + F.draw(f) + '</g>';
+          g.addEventListener('click', function () { toggle(f); });
+          layer.appendChild(g);
+        }
+        g.style.transform = 'translate(' + (p[0] - z / 2) + 'px,' + (p[1] - z / 2) + 'px) scale(' + z / 100 + ')';
+        keep.push(g);
       });
-      $('.plate', root).innerHTML = s + '</svg>';
+      $$('.on > g', plate).forEach(function (g) { if (keep.indexOf(g) < 0) g.remove(); });
+      parts.forEach(function (p, i) { p.classList.toggle('full', used[i] === room[i]); });
       return used;
     }
-    function toggle(i) {
-      var f = foods[i], k = on.indexOf(i), full = '';
-      if (k > -1) on.splice(k, 1);
-      else if (on.filter(function (j) { return foods[j][1] === f[1]; }).length >= cap[f[1]]) full = 'The ' + names[f[1]] + ' part is full. Take something off to swap it. ';
-      else on.push(i);
-      var used = draw();
-      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', on.indexOf(j) > -1); });
-      var gaps = names.filter(function (_, j) { return used[j] < cap[j]; });
+    function tell(first) {
+      var used = place(), gaps = names.filter(function (_, i) { return used[i] < room[i]; });
+      cards.forEach(function (c) { c.b.setAttribute('aria-pressed', on.indexOf(c.f) > -1); });
+      out.textContent = first && !gaps.length ? first : (first || '') + (!on.length ? 'Your plate is empty. Tap a food to start.' : gaps.length ? 'Still room for ' + gaps.join(' and ') + '.' : 'That’s a balanced plate! Now try one from a friend’s culture.');
       if (!gaps.length) win('plate');
-      out.textContent = full || (gaps.length ? 'Still room for ' + gaps.join(' and ') + '.' : 'That’s a balanced plate. Try building one from foods your family already cooks.');
     }
-    var btns = foods.map(function (f, i) {
-      var b = el('button', 'pick', f[0]); b.type = 'button'; b.setAttribute('aria-pressed', false);
-      b.addEventListener('click', function () { toggle(i); }); list.appendChild(b); return b;
+    function toggle(f) {
+      var k = on.indexOf(f), full = '';
+      if (k > -1) { on.splice(k, 1); f.el = null; }
+      else if (on.filter(function (o) { return o.part === f.part; }).length >= room[f.part]) full = 'The ' + names[f.part] + ' part is full. Take something off to swap it. ';
+      else on.push(f);
+      tell(full);
+    }
+    function show() {
+      var c = all.filter(function (x) { return x.name === pick.value; })[0], list = (c ? c.foods : F.mix).map(function (n) { return F.foods[n]; });
+      list = extra.filter(function (f) { return list.indexOf(f) < 0; }).concat(list);
+      about.textContent = c ? c.name + '. ' + list.length + ' foods to try. Foods already on your plate stay, so you can mix cultures.' : F.regions.length + ' groups and ' + all.length + ' cultures and food traditions to choose from.';
+      shelves.textContent = ''; cards = [];
+      titles.forEach(function (t, p) {
+        var s = el('section'), row = el('div', 'foods');
+        s.appendChild(el('h3', '', t));
+        list.filter(function (f) { return f.part === p; }).forEach(function (f, i) {
+          var b = el('button', 'food');
+          b.type = 'button'; b.style.setProperty('--i', i); b.innerHTML = svg(f);
+          b.appendChild(el('b', '', f.name)); if (f.note) b.appendChild(el('small', '', f.note));
+          b.addEventListener('click', function () { toggle(f); });
+          cards.push({ b: b, f: f }); row.appendChild(b);
+        });
+        s.appendChild(row); shelves.appendChild(s);
+      });
+      tell();
+    }
+    pick.addEventListener('change', show);
+    $('.dice', root).addEventListener('click', function () { pick.value = all[Math.floor(Math.random() * all.length)].name; show(); });
+    $('.wipe', root).addEventListener('click', function () { on.forEach(function (f) { f.el = null; }); on = []; tell(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var box = $('#own-n', root), n = box.value.trim(), p = +$('#own-p', root).value, f;
+      if (!n) return;
+      Object.keys(F.foods).forEach(function (k) { if (k.toLowerCase() === n.toLowerCase()) f = F.foods[k]; });
+      f = f || extra.filter(function (x) { return x.name === n; })[0] || { name: n, note: '', part: p, shape: ['salad', 'rice', 'soup'][p], color: ['#6fc04a', '#f0c565', '#e8a33d'][p] };
+      if (extra.indexOf(f) < 0) extra.unshift(f);
+      box.value = ''; show(); if (on.indexOf(f) < 0) toggle(f);
     });
-    toggle(0); toggle(6);
+    on = [F.foods.Mango, F.foods['Jollof rice'], F.foods.Falafel];
+    show();
   });
 
   act('breath', function (root) {
@@ -368,7 +463,7 @@
   /* ---------- Ripple ---------- */
   act('ripple', function (root) {
     var kids = $$('button', root), slide = root.closest('.slide'), out = $('.ripple-out', slide), run = 0;
-    function tell() { var n = kids.filter(function (k) { return k.classList.contains('on'); }).length; out.textContent = n ? n + ' of ' + kids.length + ' students have heard.' : 'Nobody has heard yet.'; }
+    function tell() { var n = kids.filter(function (k) { return k.classList.contains('on'); }).length; if (n === kids.length) win('ripple'); out.textContent = n ? n + ' of ' + kids.length + ' students have heard.' : 'Nobody has heard yet.'; }
     function reset() { run++; kids.forEach(function (k) { k.classList.remove('on'); }); tell(); }
     kids.forEach(function (k, i) {
       k.addEventListener('click', function () {
@@ -441,7 +536,7 @@
       p.append('You picked ' + me + '. Out of 36 people, ' + same + ' picked the same, ' + lower + ' picked lower and ' + higher + ' picked higher. ' + now.t + ' ', link);
       wrap.append(p, plot);
       slot.textContent = '';
-      slot.append(wrap);
+      slot.append(wrap); win('compare');
     });
     show(items[0], bs[0]);
   });
@@ -452,7 +547,7 @@
     bs.forEach(function (b) {
       b.addEventListener('click', function () {
         var d = b.dataset, a = el('a', '', d.l);
-        press(bs, b);
+        press(bs, b); win('barriers');
         a.href = d.h;
         out.textContent = '';
         out.append(el('b', '', d.t), d.p + ' ', a);

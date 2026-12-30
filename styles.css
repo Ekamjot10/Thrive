@@ -198,6 +198,31 @@ textarea.field { min-height: 130px; resize: vertical; }
 .checks label:has(:checked) { background: var(--gold); color: var(--ink); }
 .checks input { width: 22px; height: 22px; accent-color: var(--ink); flex: none; }
 
+/* Peel Quit Files form */
+.qf, .qf-done { background: var(--cream); color: var(--ink); }
+.qf { display: grid; gap: 22px; }
+.qf.one { min-height: 430px; grid-template-rows: auto auto 1fr auto auto; }
+.qf-n { font-weight: 600; }
+.qf-q { border: 0; margin: 0; padding: 0; }
+.qf-q legend { padding: 0; margin-bottom: 18px; font: 700 clamp(1.4rem, 2.4vw, 1.9rem)/1.2 var(--head); }
+.one .qf-q { animation: pop .5s var(--ease); }
+.qf-q legend:focus { outline: 0; }
+.qf .field { min-height: 170px; }
+.qf .field::placeholder { color: #5f5580; opacity: 1; }
+.qf .prog { margin: 0; max-width: none; }
+.qf .prog div { height: 12px; margin: 0; background: rgba(29, 17, 69, .14); }
+.qf .hint { margin-top: 14px; }
+.qf .btns, .qf-done .btns { margin-top: 0; }
+.qf .btn, .qf-done .btn { background: var(--ink); color: var(--cream); }
+.qf .btn.ghost, .qf-done .btn.ghost { background: rgba(29, 17, 69, .12); color: var(--ink); }
+.qf :focus-visible, .qf-done :focus-visible { outline-color: var(--ink); }
+.qf-m { color: #a3173f; font-weight: 600; }
+.qf-m:empty { display: none; }
+.qf-x { position: absolute; left: -9999px; }
+.qf-done { display: grid; gap: 18px; }
+.qf-done:focus { outline: 0; }
+.qf-done h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+
 .quiz-card { min-height: 330px; display: flex; flex-direction: column; }
 .quiz-card .q { font: 700 clamp(1.4rem, 2.6vw, 2rem)/1.2 var(--head); }
 .quiz-card .btns { margin-top: auto; padding-top: 24px; }

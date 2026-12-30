@@ -11,6 +11,7 @@ The website of Thrive Health Initiative. Plain HTML, CSS and JavaScript with no 
 - `cases.js`: the 40 quick case quizzes. The top of the file explains how to add or edit one.
 - `clinic.js` and `clinic-cases.js`: the walk-in clinic. `clinic-cases.js` holds the 12 patients, and the top of the file explains each part. `clinic.js` turns a patient into a ten-step visit. Addresses look like `experiment-zone.html#visit-george/3`. What students write is saved only in their browser. A new patient also needs a portrait, `<template data-art="visit-ID">`, in `experiment-zone.html`.
 - `foods.js`: the foods, drawings and cultures for the plate. The top of the file explains how to add a food or a culture.
+- `quit-files.html` and `quit-files.js`: the Peel Quit Files form. It sends answers to the Google Form of the same name, which fills a private Google Sheet. The `entry.…` names and the choices must match the Google Form exactly, so change both together.
 - Numbers with `data-count` count up when they scroll into view.
 - `assets/share.png`: the picture shown when someone shares a link to the site.
 - `assets/team/`: square team photos.

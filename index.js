@@ -3,6 +3,7 @@
   'use strict';
   var root = document.documentElement;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { root.classList.toggle('calm', localStorage.getItem('thrive-calm') === '1'); } catch (e) { /* private window */ }
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
   // Menu
@@ -75,26 +76,32 @@
     $$('.rise').forEach(function (el) { el.classList.add('in'); el.classList.remove('wait'); });
   }
 
-  // Reading progress, characters' eyes and depth follow the reader
-  var mx = 0, my = 0, queued = false;
+  // Reading progress, characters' eyes and depth follow the reader, easing toward the pointer instead of jumping.
+  // Values go straight on the pieces that use them, so the browser never restyles a whole drawing.
+  var bar = document.querySelector('.bar'), tx = 0, ty = 0, mx = 0, my = 0, queued = false;
+  var scenes = $$('.slide').map(function (s) { return { s: s, eyes: $$('.pupil', s), deep: $$('[data-depth]', s) }; }).filter(function (o) { return o.eyes.length || o.deep.length; });
   function paint() {
     queued = false;
     var max = root.scrollHeight - innerHeight;
-    root.style.setProperty('--read', max > 0 ? scrollY / max : 0);
-    if (calm) return;
-    $$('.slide.live').forEach(function (s) {
-      s.style.setProperty('--lx', (mx * 5).toFixed(1) + 'px');
-      s.style.setProperty('--ly', (my * 5).toFixed(1) + 'px');
-      var r = s.getBoundingClientRect(), mid = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      $$('[data-depth]', s).forEach(function (d) {
+    bar.style.setProperty('--read', max > 0 ? scrollY / max : 0);
+    if (calm || root.classList.contains('calm')) return;
+    mx += (tx - mx) * .12; my += (ty - my) * .12;
+    var x = (mx * 5).toFixed(1) + 'px', y = (my * 5).toFixed(1) + 'px';
+    scenes.forEach(function (o) {
+      if (!o.s.classList.contains('live')) return;
+      o.eyes.forEach(function (e) { e.style.setProperty('--lx', x); e.style.setProperty('--ly', y); });
+      if (!o.deep.length) return;
+      var r = o.s.getBoundingClientRect(), mid = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      o.deep.forEach(function (d) {
         var k = +d.dataset.depth;
         d.style.setProperty('--px', (-mx * k).toFixed(1));
         d.style.setProperty('--py', (-my * k + mid * k * 3).toFixed(1));
       });
     });
+    if (Math.abs(tx - mx) + Math.abs(ty - my) > .01) ask();
   }
   function ask() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
   addEventListener('scroll', ask, { passive: true });
-  addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; ask(); }, { passive: true });
+  addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; ask(); }, { passive: true });
   ask();
 })();

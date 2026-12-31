@@ -151,6 +151,7 @@ button { cursor: pointer; }
 .person { position: relative; border-radius: 32px; background: var(--cream); color: var(--ink); overflow: clip; transition: transform .45s var(--spring); }
 .person:hover { transform: translateY(-8px); }
 .person .pic { aspect-ratio: 1; background: var(--fc); overflow: clip; }
+.person .pic.tall { aspect-ratio: 3 / 4; }
 .person .pic img, .person .pic svg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; transition: transform .6s var(--ease); }
 .person:hover .pic img, .person:hover .pic svg { transform: scale(1.06); }
 .person .txt { padding: 20px 22px 24px; }

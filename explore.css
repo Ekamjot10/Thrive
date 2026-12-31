@@ -1,7 +1,7 @@
 /* Thrive: the body explorer on disease-info.html */
 .bodymap { position: relative; background: #1f1250; color: var(--cream); }
 .bodymap .place { max-width: 760px; margin: 0 auto; padding: 32px 20px; --c: var(--coral); }
-html:not(.js) .bodymap .btn, html:not(.js) .w-next, html:not(.js) .w-switch, html:not(.js) .w-list { display: none; }
+html:not(.js) .bodymap button.btn, html:not(.js) .w-next, html:not(.js) .w-switch, html:not(.js) .w-list, html:not(.js) .w-habits, html:not(.js) .w-by, html:not(.js) .w-from, html:not(.js) .w-back { display: none; }
 .w-title { padding: 40px 20px; }
 
 .js .bodymap { height: calc(100svh - var(--hh, 68px)); min-height: min(520px, 135vw); overflow: hidden; isolation: isolate; touch-action: manipulation; }
@@ -28,10 +28,11 @@ html.diving { overflow: hidden; }
 .flying .w-view * { animation-play-state: paused !important; }
 
 /* ---------- start view ---------- */
-.w-home { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .35s; }
-.js .w-title { position: absolute; left: max(20px, 4vw); top: 50%; transform: translateY(-50%); width: min(25vw, 380px); padding: 0; }
-.w-title h1 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
-.w-title p { margin-top: 18px; font-size: 1.15rem; }
+.js .w-home { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity .35s; }
+.js .w-title { padding: 0; }
+.js .w-wide .w-home { display: grid; grid-template-columns: minmax(0, min(27vw, 410px)); align-content: center; gap: 22px; padding: 0 max(20px, 4vw); }
+.w-title h1 { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+.w-title p { margin-top: 14px; font-size: 1.12rem; line-height: 1.45; }
 .gone { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .w-lines { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .w-lines path { fill: none; stroke: var(--cream); stroke-width: 2.5; opacity: .75; transition: opacity .2s, stroke .2s; }
@@ -41,19 +42,63 @@ html.diving { overflow: hidden; }
 .w-go { pointer-events: auto; min-height: 46px; padding: 6px 20px; border: 0; border-radius: 99px; background: var(--cream); color: var(--ink); font-weight: 600; white-space: nowrap; transition: transform .35s var(--spring), background .2s; }
 .w-go:hover, .w-go.on { background: var(--gold); transform: scale(1.07); }
 .w-names .w-list li { position: absolute; left: 0; top: 0; }
-.w-tall .w-title { left: 20px; right: 20px; top: 18px; width: auto; transform: none; text-align: center; }
-.w-tall .w-title h1 { font-size: clamp(1.9rem, 7.4vw, 3rem); }
+.w-habits { display: flex; flex-wrap: wrap; gap: 9px; list-style: none; padding: 0; margin: 0; }
+.w-habits button, .w-from button { pointer-events: auto; min-height: 48px; padding: 6px 20px; border: 0; border-radius: 99px; background: var(--gold); color: var(--ink); font-weight: 600; white-space: nowrap; transition: transform .35s var(--spring), background .2s; }
+.w-habits button:hover { transform: scale(1.06); background: #ffd970; }
+.w-by { pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; justify-self: start; width: max-content; padding: 4px; border-radius: 99px; background: rgba(29, 17, 69, .82); }
+.w-by button { min-height: 44px; padding: 4px 18px; border: 0; border-radius: 99px; background: none; font-size: .95rem; font-weight: 600; }
+.w-by [aria-pressed=true] { background: var(--cream); color: var(--ink); }
+.bodymap.w-names .w-by, .bodymap.w-picked .w-by, .bodymap.w-picked .w-habits, .bodymap.w-picked .w-title { display: none; }
+
+/* the habit that was picked */
+.w-habit { pointer-events: auto; background: var(--cream); color: var(--ink); border-radius: 28px; padding: 24px; }
+html:not(.js) .w-habit { max-width: 720px; margin: 0 auto 20px; }
+.js .w-habit:not(.here), .js .bodymap:not(.w-done) .h-out, .js .w-done .h-in { display: none; }
+.w-habit h2 { font-size: 2rem; outline: none; }
+.w-habit :focus-visible { outline-color: var(--ink); }
+.h-num { margin-top: 12px; line-height: 1.4; }
+.h-num b { display: block; font: 800 3rem/1 var(--head); letter-spacing: -.02em; }
+.h-num a { display: block; margin-top: 4px; font-size: .85rem; }
+.h-to { margin-top: 14px; font-weight: 600; }
+.w-habit ul { list-style: disc; margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.4; }
+.h-btns { display: grid; gap: 8px; margin-top: 18px; }
+.w-back, .h-link { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 4px 18px; border: 2px solid rgba(29, 17, 69, .3); border-radius: 99px; background: none; color: inherit; font-weight: 600; text-decoration: none; }
+.w-back:hover, .h-link:hover { background: rgba(29, 17, 69, .07); }
+.w-picked .ex-organ:not(.hit) { opacity: .28; }
+.w-picked .ex-organ.hit { filter: brightness(1.1) drop-shadow(0 0 9px #ffe08c); }
+.w-names.w-picked .w-list li:has(.w-go:not(.hit)), .w-picked .w-lines g:not(.hit) { opacity: .3; }
+.w-picked .w-lines .hit path { stroke: var(--gold); opacity: 1; stroke-width: 4; }
+.w-picked .w-lines .hit circle, .w-picked .w-go.hit { fill: var(--gold); background: var(--gold); }
+.bodymap:not(.w-names).w-picked .w-list { display: none; }
+
+.js .w-tall .w-home { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 18px 12px 12px; }
+.w-tall .w-title { text-align: center; }
+.w-tall .w-title h1 { font-size: clamp(1.7rem, 7.2vw, 3rem); }
 .w-tall .w-title p { margin: 8px auto 0; font-size: 1rem; line-height: 1.4; max-width: 44ch; }
-.w-tall .w-list { position: absolute; inset: auto 0 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; padding: 0 10px; }
-.w-tall .w-go { min-height: 44px; padding: 4px 14px; font-size: .95rem; }
+.w-tall .w-foot { display: grid; gap: 10px; justify-items: center; margin-top: auto; }
+.w-tall .w-by { justify-self: center; }
+.w-tall .w-habits, .w-tall .w-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.w-tall .w-habits button, .w-row .w-habits button { min-height: 46px; padding: 4px 16px; }
+.w-tall .w-go, .w-row .w-go { min-height: 44px; padding: 4px 14px; font-size: .95rem; }
+.w-tall .w-habit { width: 100%; max-width: 620px; padding: 16px 18px; border-radius: 24px; }
+.w-tall .w-habit h2 { font-size: 1.5rem; }
+.w-tall .h-num, .w-tall .h-to { margin-top: 6px; font-size: .97rem; }
+.w-tall .h-num b { font-size: 2.1rem; }
+.w-tall .h-btns { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+.w-tall .h-btns .btn { padding: 6px 12px; min-height: 48px; font-size: .97rem; line-height: 1.2; }
+.w-tall .w-back, .w-tall .h-link { padding: 4px 10px; line-height: 1.2; font-size: .97rem; }
+.w-tall .h-out .btn { grid-column: 1 / -1; }
 .w-tall .w-lines path, .w-row .w-lines path { display: none; }
-.w-row .w-home { display: grid; grid-template-columns: minmax(0, 54%); align-content: center; gap: 18px; padding: 0 max(20px, 3vw); }
+.js .w-row .w-home { grid-template-columns: minmax(0, 54%); gap: 14px; padding: 0 max(20px, 3vw); }
 .js .w-row.bodymap { min-height: 320px; }
-.w-row .w-title { position: static; transform: none; width: auto; }
-.w-row .w-title h1 { font-size: clamp(1.7rem, 4.4vw, 3.4rem); }
+.w-row .w-foot { display: grid; gap: 10px; }
+.w-row .w-title h1 { font-size: clamp(1.6rem, 4vw, 3.2rem); }
 .w-row .w-title p { margin-top: 8px; font-size: 1rem; line-height: 1.45; }
 .w-row .w-list { display: flex; flex-wrap: wrap; gap: 7px; }
-.w-row .w-go { min-height: 44px; padding: 4px 14px; font-size: .95rem; }
+.w-row .h-btns { display: flex; flex-wrap: wrap; }
+.w-row .h-num b { display: inline; font-size: 2.1rem; }
+.w-row .w-habit { padding: 18px 22px; }
+.bodymap:not(.w-names):not(.w-parts) .w-list, .bodymap:not(.w-names).w-parts .w-habits { display: none; }
 
 .ex-organ { cursor: pointer; transition: filter .25s; }
 .w-view:not(.busy) .ex-organ:hover, .ex-organ.on { filter: brightness(1.13) drop-shadow(0 0 7px #ffe08c); }
@@ -88,6 +133,20 @@ html.diving { overflow: hidden; }
 .js .place:not(.deep) .d2, .js .place.deep .d1, .js .place:not(.sick) .s-ill, .js .place.sick .s-ok { display: none; }
 .w-panel h2 { font-size: 2.1rem; outline: none; }
 .w-panel h3 { font-size: 1.55rem; margin-bottom: 8px; }
+/* a habit's effect on the organ */
+.js .w-why:not(.here), .touring .w-from { display: none; }
+.js .touring .d1 { display: flex; flex-direction: column; align-items: stretch; }
+.touring .d1 > :not(h2):not(.w-why) { order: 1; }
+.w-why { margin-top: 14px; padding: 16px 20px 18px; border-radius: 22px; background: color-mix(in srgb, var(--gold) 55%, var(--cream)); line-height: 1.45; }
+.w-why .w-stop { font-weight: 700; margin-bottom: 4px; }
+.w-why .src { margin-top: 8px; }
+.w-from { margin-top: 20px; }
+.w-from h3 { font-size: 1.2rem; }
+.w-from div { display: flex; flex-wrap: wrap; gap: 7px; }
+.w-from button { min-height: 44px; padding: 4px 16px; font-size: .95rem; }
+.w-not { margin-top: 16px; padding: 14px 18px; border-radius: 20px; background: rgba(29, 17, 69, .07); line-height: 1.4; }
+.touring .w-next { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.touring .w-next:hover { background: #33226b; }
 .w-lead { margin-top: 12px; font-size: 1.12rem; }
 .w-panel .btn { width: 100%; margin-top: 20px; line-height: 1.25; }
 .w-panel .w-lab { background: var(--ink); color: var(--cream); }
@@ -121,6 +180,7 @@ html.diving { overflow: hidden; }
 }
 
 @media (max-width: 380px) { .w-out { padding: 6px 11px; } .w-gauge button { padding: 4px 6px; font-size: .78rem; } }
+@media (max-height: 520px) { .js .w-row .w-home { gap: 8px; } .w-row .w-title h1 { font-size: 1.5rem; } .w-row .w-title p { display: none; } .w-row .w-foot { gap: 8px; } .w-row .w-habit { padding: 12px 18px; } .w-row .w-habit h2 { font-size: 1.4rem; } .w-row .h-num, .w-row .h-to, .w-row .h-btns, .w-row .w-habit ul { margin-top: 8px; } }
 @media (max-height: 520px) { .w-wide .w-panel { top: 10px; bottom: 10px; right: 10px; } .w-wide .pin span { max-width: 130px; padding: 4px 10px; font-size: .82rem; } .w-wide .w-alt { bottom: 10px; padding: 5px 14px; font-size: .88rem; } .w-wide .w-gauge button { padding: 4px 9px; font-size: .84rem; } .w-wide .w-bar { left: 10px; top: 10px; } }
 
 /* ---------- life inside the drawings ---------- */

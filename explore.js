@@ -18,7 +18,7 @@
   var LB = el('div', 'w-layer', view), LA = el('div', 'w-around', view), LO = el('div', 'w-layer', view), LM = el('div', 'w-layer w-micro', view), mute = el('div', 'w-mute', view), fx = el('canvas', 'w-fx', view), g = fx.getContext('2d');
   LB.innerHTML = A.body();
   var lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); lines.setAttribute('class', 'w-lines'); lines.setAttribute('aria-hidden', 'true'); home.prepend(lines);
-  var goes = $$('.w-go');
+  var goes = $$('.w-go'), habits = $$('.w-habit');
 
   var W, H, wide, named, dpr, // wide: information sits beside the drawing. named: room for names around the body
      place = null, depth = 0, sick = false, cam, flying = false, next = null, builtO, builtM;
@@ -79,7 +79,7 @@
     W = world.clientWidth; H = world.clientHeight; wide = W > H * 1.2 && W >= 560; named = wide && W >= 1100 && W > H * 1.3;
     world.classList.toggle('w-wide', wide); world.classList.toggle('w-tall', !wide); world.classList.toggle('w-names', named); world.classList.toggle('w-row', wide && !named);
     dpr = Math.min(devicePixelRatio || 1, 1.5); fx.width = W * dpr; fx.height = H * dpr;
-    tall.top = wide ? 0 : $('.w-title').offsetHeight + 24; tall.bottom = wide ? 0 : $('.w-list').offsetHeight + 24;
+    tall.top = wide ? 0 : $('.w-title').offsetHeight + 24; tall.bottom = wide ? 0 : $('.w-foot').offsetHeight + 22;
     // Each drawing is laid out at the size it has when the camera rests on it, so it lands sharp
     base.b = rest(null, 0).s; LB.style.width = 1600 * base.b + 'px'; LB.style.height = 1000 * base.b + 'px';
     if (place) {
@@ -106,6 +106,37 @@
     });
   }
   function light(k) { $$('[data-k]', lines).forEach(function (n) { n.classList.toggle('on', n.dataset.k === k); }); $$('.ex-organ', LB).forEach(function (n) { n.classList.toggle('on', n.dataset.go === k); }); goes.forEach(function (n) { n.classList.toggle('on', n.dataset.go === k); }); }
+
+  /* ---------- following a habit through the body ---------- */
+  var habit = null, seen = [], done = false; // the habit being followed, the stops visited, and whether the tour is over
+  function stops(h) { return document.getElementById('habit-' + h).dataset.stops.split(' '); }
+  function glow(list, cls) { goes.concat($$('[data-k]', lines), $$('.ex-organ', LB)).forEach(function (n) { n.classList.toggle(cls, list.indexOf(n.dataset.go || n.dataset.k) > -1); }); }
+  function card() { // the start view: all the habits, or the one that was picked
+    world.classList.toggle('w-picked', !!habit); world.classList.toggle('w-done', done);
+    habits.forEach(function (a) { a.classList.toggle('here', a.id === 'habit-' + habit); });
+    glow([], 'on'); glow(habit ? stops(habit) : [], 'hit');
+  }
+  function pick(h, quiet) {
+    var last = habit; habit = h; seen = []; done = false; card();
+    if (depth) { tour(); return; }
+    resized();
+    if (!quiet) { remember(); var f = h ? $('.w-habit.here .h-in h2') : last && $('.w-habits [data-habit=' + last + ']'); if (f) f.focus({ preventScroll: true }); }
+  }
+  function tour() { // the information beside an organ, told through the habit
+    var p = $('.place.here'); if (!p) return;
+    if (habit && stops(habit).indexOf(place) < 0) { habit = null; seen = []; done = false; card(); }
+    p.classList.toggle('touring', !!habit);
+    $$('.w-why', p).forEach(function (w) { w.classList.toggle('here', w.dataset.for === habit); });
+    var all = habit ? stops(habit) : [], left;
+    if (habit && seen.indexOf(place) < 0) seen.push(place);
+    left = all.filter(function (k) { return seen.indexOf(k) < 0; })[0];
+    if (habit) { var name = $('#habit-' + habit + ' h2').textContent; $('.w-why.here .w-stop', p).textContent = all.length > 1 ? name + ', stop ' + seen.length + ' of ' + all.length : name; }
+    $$('.w-next', p).forEach(function (b) {
+      if (!b.dataset.was) { b.dataset.was = b.textContent; b.dataset.plain = b.dataset.to; }
+      b.dataset.to = !habit ? b.dataset.plain : left || 'finish';
+      b.textContent = !habit ? b.dataset.was : left ? 'Next stop: ' + $('.w-go[data-go=' + left + ']').textContent.toLowerCase() : 'See what helps';
+    });
+  }
 
   /* ---------- labels on the drawings ---------- */
   function label() {
@@ -220,16 +251,16 @@
   function marks() { $$('[data-d]', bar).forEach(function (b) { if (+b.dataset.d === depth) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); bar.hidden = alt.hidden = !depth; }
   function land(quiet) {
     flying = false; world.classList.remove('flying'); view.classList.remove('busy'); g.clearRect(0, 0, fx.width, fx.height);
-    if (!depth) { place = null; pins.innerHTML = ''; dive(false); size(); draw(rest(null, 0)); names(); home.classList.remove('gone'); }
+    if (!depth) { place = null; pins.innerHTML = ''; card(); dive(false); size(); draw(rest(null, 0)); names(); home.classList.remove('gone'); }
     $$('.place').forEach(function (p) { p.classList.toggle('here', p.id === place); p.classList.toggle('deep', depth === 2); });
-    marks();
+    marks(); tour();
     if (depth) { gauge(depth); label(); panel.scrollTop = 0; panel.classList.remove('away'); requestAnimationFrame(function () { if (!flying) pins.classList.add('show'); }); var here = $('.here ' + (depth === 2 ? '.d2' : '.d1') + ' h2'); here.focus({ preventScroll: true }); status.textContent = here.textContent; if (depth === 1) setTimeout(function () { if (place && !flying) buildMicro(place); }, 350); }
     if (next) { var n = next; next = null; go(n[0], n[1], true); } else if (!quiet) remember();
   }
   var fromHistory = false, was = null;
   function remember() {
-    var h = depth ? '#' + place + (depth === 2 ? '-inside' : '') : location.pathname + location.search;
-    if (!fromHistory && (depth ? location.hash !== h : location.hash)) try { history.pushState(null, '', h); } catch (e) { /* some previews don't allow it */ }
+    var h = depth ? '#' + place + (depth === 2 ? '-inside' : '') : habit ? '#habit-' + habit : '';
+    if (!fromHistory && location.hash !== h) try { history.pushState(null, '', h || location.pathname + location.search); } catch (e) { /* some previews don't allow it */ }
     fromHistory = false;
   }
   function go(k, d, follow) {
@@ -251,7 +282,8 @@
       if (!depth && next) { // passing over the body: straight on to the next organ
         var n = next; next = null; flying = false; place = null; draw(rest(null, 0)); depth = 0; go(n[0], n[1], true); return;
       }
-      land(); if (!depth && was) { var b = goes.filter(function (x) { return x.dataset.go === was; })[0]; if (b) b.focus({ preventScroll: true }); }
+      land(); if (!depth && habit) $('.w-habit.here ' + (done ? '.h-out' : '.h-in') + ' h2').focus({ preventScroll: true });
+      else if (!depth && was) { var b = goes.filter(function (x) { return x.dataset.go === was; })[0]; if (b) b.focus({ preventScroll: true }); }
     }
   }
 
@@ -266,23 +298,39 @@
     o.addEventListener('pointerenter', function () { if (!flying && !depth) light(o.dataset.go); });
     o.addEventListener('pointerleave', function () { light(null); });
   });
+  $$('.w-habits button').forEach(function (b) {
+    b.addEventListener('click', function () { if (!flying) pick(b.dataset.habit); });
+    ['pointerenter', 'focus'].forEach(function (e) { b.addEventListener(e, function () { if (!flying && !habit) glow(stops(b.dataset.habit), 'on'); }); });
+    ['pointerleave', 'blur'].forEach(function (e) { b.addEventListener(e, function () { glow([], 'on'); }); });
+  });
+  habits.forEach(function (a) { a.addEventListener('click', function (e) {
+    if (e.target.closest('.w-start')) go(stops(habit)[0], 1); else if (e.target.closest('.w-back')) pick(null);
+  }); });
+  $$('.w-by button').forEach(function (b) { b.addEventListener('click', function () {
+    var parts = b.dataset.by === 'part'; world.classList.toggle('w-parts', parts);
+    $$('.w-by button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); resized();
+  }); });
   $('.w-out').addEventListener('click', function () { if (depth) go(place, depth - 1); });
   $$('[data-d]', bar).forEach(function (b) { b.addEventListener('click', function () { go(place, +b.dataset.d); }); });
   panel.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('w-dive')) go(place, 2);
+    else if (b.dataset.habit) { pick(b.dataset.habit); panel.scrollTop = 0; $('.here .d1 h2').focus({ preventScroll: true }); }
+    else if (b.dataset.to === 'finish') { done = true; go(place, 0); }
     else if (b.dataset.to) go(b.dataset.to, 1);
     else if (b.dataset.state || b.classList.contains('w-ill')) { sick = b.dataset.state !== 'ok'; state(); panel.scrollTop = 0; if (b.classList.contains('w-ill')) $('.here [data-state=ill]').focus({ preventScroll: true }); }
   });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && depth && !document.getElementById('nav').classList.contains('open')) go(place, depth - 1); });
+  addEventListener('keydown', function (e) { if (e.key !== 'Escape' || document.getElementById('nav').classList.contains('open')) return; if (depth) go(place, depth - 1); else if (habit && !flying) pick(null); });
 
   // Links such as disease-info.html#heart fly straight there. Older names still work
   var old = { diabetes: 'pancreas', gut: 'small-intestine', cells: 'skin' };
   function fromHash() {
     var h = location.hash.slice(1), deep = /-inside$/.test(h), k = h.replace(/-inside$/, ''); k = old[k] || k;
+    var hb = h.indexOf('habit-') === 0 && document.getElementById(h) ? h.slice(6) : null;
     fromHistory = true;
     if (A.organs[k]) { if (k === place && depth === (deep ? 2 : 1) && !flying) fromHistory = false; else go(k, deep ? 2 : 1); }
-    else if (depth || flying) go(place, 0); else fromHistory = false;
+    else if (depth || flying) { if (hb !== habit) { habit = hb; seen = []; } done = false; go(place, 0); }
+    else { if (hb !== habit) pick(hb, true); fromHistory = false; }
   }
   addEventListener('popstate', fromHash);
   var timer;
@@ -291,5 +339,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!flying) resized(); });
 
   panel.classList.add('away'); size(); draw(rest(null, 0)); names(); 
+  if (/^#habit-/.test(location.hash)) fromHash();
   if (A.organs[old[location.hash.slice(1)] || location.hash.slice(1).replace(/-inside$/, '')]) setTimeout(fromHash, 700);
 })();

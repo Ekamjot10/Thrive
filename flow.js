@@ -176,6 +176,7 @@
 
   /* ---------- key points get highlighted as they arrive ---------- */
   var keys = $$('mark.point');
+  keys.forEach(function (k) { k.style.setProperty('--t', Math.min(1.5, k.textContent.length * .02).toFixed(2) + 's'); });
   if ('IntersectionObserver' in window) {
     var hi = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hi.unobserve(e.target); e.target.classList.add('on'); } }); }, { rootMargin: '0px 0px -18% 0px' });
     keys.forEach(function (k) { hi.observe(k); });

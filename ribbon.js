@@ -1,12 +1,13 @@
 /* Thrive: one ribbon that runs down the whole page, behind the content, and ties itself into a heart in the footer.
-   Each section has its own canvas, so the ribbon scrolls with the page, and it crosses every border at the same spot on both sides.
+   The whole ribbon is worked out as a single curve for the page. Each section has its own canvas and draws the stretch of that
+   curve that passes through it, in its own colours, so the stripes always meet exactly where two sections touch.
    Its colours come from the section's --bg, and never get so close to the text colour that words on top are hard to read. */
 (function () {
   'use strict';
   var root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var slides = Array.prototype.slice.call(document.querySelectorAll('main > .slide')), foot = document.querySelector('.foot');
   if (!slides.length || !foot || !window.ResizeObserver || !window.IntersectionObserver) return;
-  var INK = [29, 17, 69], CREAM = [255, 244, 226], WHITE = [255, 255, 255], CORAL = [255, 93, 115], BANDS = 5, TALL = 3600;
+  var INK = [29, 17, 69], CREAM = [255, 244, 226], WHITE = [255, 255, 255], CORAL = [255, 93, 115], BANDS = 5, TALL = 3600, END = 900, SOFT = 190;
 
   /* ---------- colour ---------- */
   function rgb(s) {
@@ -26,20 +27,24 @@
       for (i = 0; i < BANDS; i++) { t = .34 - i * .045; out.push(mix(bg, s.hue, s.light ? t * 1.5 : t * .85)); }
       return out;
     }
+    if (bg[2] > 200 && bg[0] > 250 && bg[1] > 235) { for (i = 0; i < BANDS; i++) out.push(mix(bg, [255, 201, 63], .8 - i * .12)); return out; } // cream, where white would not show
     if (s.light) { for (i = 0; i < BANDS; i++) out.push(mix(bg, WHITE, .5 - i * .1)); return out; }
     var top = s.el.classList.contains('grim') ? .3 : .62;
     while (top > 0 && contrast(mix(bg, s.lean, top), CREAM) < 4.6) top -= .02;
-    var low = Math.min(top - .2, .04);
+    var low = top > .3 ? .12 : top > .2 ? .07 : top - .24;
     for (i = 0; i < BANDS; i++) { t = top + (low - top) * i / (BANDS - 1); out.push(t >= 0 ? mix(bg, s.lean, t) : mix(bg, INK, -t * 1.6)); }
     return out;
   }
 
   /* ---------- the sections ---------- */
-  var all = slides.concat(foot).map(function (el, i) {
-    var c = document.createElement('canvas'), isFoot = el === foot;
+  function sheet(el) {
+    var c = document.createElement('canvas');
     c.className = 'ribbon'; c.setAttribute('aria-hidden', 'true');
     el.prepend(c);
-    return { el: el, c: c, g: c.getContext('2d'), foot: isFoot, n: i, light: el.classList.contains('light'), seen: false, on: false };
+    return { c: c, g: c.getContext('2d'), y: 0, h: 0 };
+  }
+  var all = slides.concat(foot).map(function (el, i) {
+    return { el: el, parts: [sheet(el)], foot: el === foot, n: i, light: el.classList.contains('light'), seen: false, on: false };
   });
   var calmNow = function () { return reduced || root.classList.contains('calm'); };
 
@@ -63,12 +68,18 @@
     if (s.foot) return heart(W, H, hw, a);
     var first = k === 0, art = s.el.querySelector('.split > .art'), mid = null;
     if (art && !slim) { var r = art.getBoundingClientRect(), q = s.el.getBoundingClientRect(); mid = [(r.left + r.width / 2 - q.left), (r.top + r.height / 2 - q.top), r.width / 2, r.height / 2]; }
+    if (s.tall) { // a paper: thin out to nothing beside the first lines, and grow back before the end, so nothing sits behind the reading
+      var side1 = W * (a > W / 2 ? .955 : .045), side2 = W * (b > W / 2 ? .955 : .045);
+      return [[a, 0, hw, 0], [a, 80, hw, 0], [a + (side1 - a) * .5, 210, hw * .85, .3], [side1, 400, hw * .5, .5], [side1, 620, hw * .16, .5], [side1, 780, 0, 0], [side1, 900, 0, 0],
+        [side2, H - 900, 0, 0], [side2, H - 780, 0, 0], [side2, H - 620, hw * .16, .5], [side2, H - 400, hw * .5, .5], [b + (side2 - b) * .5, H - 210, hw * .85, .3], [b, H - 80, hw, 0]];
+    }
     if (first) { // the opening: in from the left, one big loop, then away
       var cx = mid ? mid[0] : slim ? W * .72 : W * .78, cy = mid ? mid[1] : slim ? H * .3 : Math.min(H * .42, 360);
       var rx = Math.min(mid ? mid[2] * .98 : W * .17, W * .3), ry = Math.min(mid ? mid[3] * 1.06 : W * .16, H * .36), big = hw * (slim ? 1.1 : 1.25);
       if (slim) { rx = W * .3; ry = Math.min(150, H * .16); cy = Math.min(cy, 230); }
       p = [[-260, cy + ry * 1.0, big, 0], [-120, cy + ry * 1.08, big, .5], [cx - rx * 1.55, cy + ry * 1.12, big, 1], [cx - rx * .2, cy + ry * 1.02, big, 1], [cx + rx * .86, cy + ry * .45, big, .8], [cx + rx * .95, cy - ry * .5, big, .8],
         [cx, cy - ry, big, .8], [cx - rx * .98, cy - ry * .35, big, .8], [cx - rx * .7, cy + ry * .7, big, .8], [cx + rx * .1, cy + ry * 1.28, big, .8]];
+      p.forEach(function (q) { q[4] = 46; });
     } else {
       p = [[a, -160, hw, 0], [a, -80, hw, 0], [a, 0, hw, 0], [a, 80, hw, 0], [a, Math.max(pad, 110) + 10, hw, .2]];
       var side = mid ? mid[0] : (a > W / 2 ? W * .9 : W * .1), room = H - pad * 2;
@@ -76,14 +87,14 @@
         if (mid) p.push([(a + side) / 2, Math.max(pad * 2, mid[1] - mid[3] * .75), hw, .7], [side + (a > side ? -.55 : .55) * mid[2], mid[1] + mid[3] * .45, hw, 1]);
         else if (k % 4 === 1 && !slim && room > 560) { // a loop in the open space beside a heading
           var R = Math.min(215, W * .15), q;
-          for (q = 0; q <= 8; q++) p.push([a - R + R * Math.cos(q * Math.PI / 4), pad * 1.25 + R * (q * .21 + Math.sin(q * Math.PI / 4)), hw * (q === 0 || q === 8 ? .85 : .62), .6]);
+          for (q = 0; q <= 8; q++) p.push([a - R + R * Math.cos(q * Math.PI / 4), pad * 1.25 + R * (q * .21 + Math.sin(q * Math.PI / 4)), hw * (q === 0 || q === 8 ? .85 : .62), .6, 46]);
         } else p.push([a + (a > W / 2 ? 1 : -1) * W * .04, pad + room * .28, hw, 1], [a - (a > W / 2 ? 1 : -1) * W * .07, pad + room * .6, hw, 1]);
       }
     }
     // the last stretch sweeps across under the content
-    var from = p[p.length - 1], end = Math.min(pad, 90), wide = Math.abs(from[0] - b), low = H - end - Math.min(wide * .26, 230);
+    var from = p[p.length - 1], end = Math.min(pad, 90), wide = Math.abs(from[0] - b), low = H - end - 60 - Math.min(wide * .26, 230);
     if (low > from[1] + 60) p.push([(from[0] + b) / 2, low, hw, .6]);
-    p.push([b, H - 50, hw, 0], [b, H, hw, 0], [b, H + 80, hw, 0], [b, H + 160, hw, 0]);
+    p.push([b, H - 70, hw, 0], [b, H, hw, 0], [b, H + 80, hw, 0], [b, H + 160, hw, 0]);
     return p;
   }
   function heart(W, H, hw, a) {
@@ -96,47 +107,62 @@
   }
   function s0(n) { var r = n.getBoundingClientRect(), q = foot.getBoundingClientRect(); return [r.left + r.width / 2 - q.left, r.top + r.height / 2 - q.top, Math.min(r.width, r.height)]; }
 
-  function curve(s, t) {
-    var P = s.pts, K = P.map(function (p, i) { var q = p[3]; return [p[0] + q * 15 * Math.sin(t + i * 1.1), p[1] + q * 17 * Math.sin(t * .8 + i * .9 + 1.5), p[2] * (1 + q * .13 * Math.sin(t * .9 + i * .8))]; }), o = [], i, j, d, r;
+  // The page's one curve: points [x, y, half width, sway] about 12px apart, in page pixels
+  var line = [], intro = 0;
+  function curve() {
+    var K = [], o = [], i, j, d, r;
+    all.forEach(function (s) {
+      if (!s.h) return;
+      s.pts.forEach(function (p, i) { if (s.foot ? p[1] >= 0 : (s.order === 0 || p[1] >= 0) && p[1] < s.h) K.push([p[0], p[1] + s.y, p[2], p[3], s.foot && i > 4 ? 10 : p[4] || SOFT]); });
+    });
     for (i = 1; i < K.length - 2; i++) {
-      var A = K[i - 1], B = K[i], C = K[i + 1], D = K[i + 2], n = Math.max(4, Math.min(60, Math.round(Math.hypot(C[0] - B[0], C[1] - B[1]) / 12)));
+      var A = K[i - 1], B = K[i], C = K[i + 1], D = K[i + 2], n = Math.max(3, Math.round(Math.hypot(C[0] - B[0], C[1] - B[1]) / 12));
       for (j = 0; j < n; j++) {
         var u = j / n, pt = [];
-        for (d = 0; d < 3; d++) pt.push(.5 * (2 * B[d] + (C[d] - A[d]) * u + (2 * A[d] - 5 * B[d] + 4 * C[d] - D[d]) * u * u + (3 * B[d] - A[d] - 3 * C[d] + D[d]) * u * u * u));
+        for (d = 0; d < 5; d++) pt.push(d === 4 ? B[4] + (C[4] - B[4]) * u : .5 * (2 * B[d] + (C[d] - A[d]) * u + (2 * A[d] - 5 * B[d] + 4 * C[d] - D[d]) * u * u + (3 * B[d] - A[d] - 3 * C[d] + D[d]) * u * u * u));
         o.push(pt);
       }
     }
-    o.push(K[K.length - 2].slice());
-    for (r = 0; r < (s.foot ? 10 : 46); r++) for (i = 1; i < o.length - 1; i++) for (d = 0; d < 3; d++) o[i][d] = (o[i - 1][d] + 2 * o[i][d] + o[i + 1][d]) / 4;
+    // soften every bend, a little less in the loops and the heart so they keep their shape
+    for (r = 0; r < SOFT; r++) {
+      var was = o[0];
+      for (i = 1; i < o.length - 1; i++) { var now = o[i]; if (now[4] > r) { var c = now.slice(); for (d = 0; d < 4; d++) now[d] = (was[d] + 2 * c[d] + o[i + 1][d]) / 4; was = c; } else was = now; }
+    }
     // never wider than the bend it is going around, or it would fold over itself
     var lim = o.map(function (p, i) {
       var A = o[Math.max(0, i - 2)], C = o[Math.min(o.length - 1, i + 2)], x = Math.hypot(p[0] - A[0], p[1] - A[1]), y = Math.hypot(C[0] - p[0], C[1] - p[1]), z = Math.hypot(C[0] - A[0], C[1] - A[1]);
       var area = Math.abs((p[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (p[1] - A[1]));
-      return area < 1 ? 1e4 : x * y * z / (2 * area) * .92;
+      return area < 1 ? 1e4 : x * y * z / (2 * area) * .74;
     });
-    for (i = 0; i < o.length; i++) for (j = -12; j <= 12; j++) { var q2 = lim[i + j]; if (q2 && q2 < 200) o[i][2] = Math.min(o[i][2], q2 + Math.abs(j) * 1.6); }
-    return o;
+    for (i = 0; i < o.length; i++) for (j = -12; j <= 12; j++) { var q = lim[i + j]; if (q && q < 200) o[i][2] = Math.min(o[i][2], q + Math.abs(j) * 1.6); }
+    line = o;
+    for (intro = 0; intro < o.length - 1 && o[intro][1] < all[0].y + innerHeight + 300; intro++);
   }
 
-  function draw(s, t, grow) {
-    if (!s.on) return;
-    var g = s.g, k = s.k, o = curve(s, t), n = o.length, i, m, e, f0, f1;
-    var nx = [], ny = [];
-    for (i = 0; i < n; i++) { var a = o[Math.max(0, i - 1)], b = o[Math.min(n - 1, i + 1)], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; nx.push(-y / l); ny.push(x / l); }
-    var end = n - 1;
-    if (grow < 1) { end = Math.max(2, Math.round(grow * (n - 1))); for (i = Math.max(0, end - 26); i <= end; i++) o[i][2] *= Math.sqrt(1 - Math.pow((i - end + 26) / 26, 2)); }
+  function draw(s, t, grow) { if (s.on) s.parts.forEach(function (part) { strip(s, part, t, grow); }); }
+  function strip(s, part, t, grow) {
+    var g = part.g, N = line.length, i, m, e, f0, f1, end = grow < 1 ? Math.max(2, Math.round(grow * intro)) : N - 1;
     // only the part of the section that is on screen
-    var r = s.el.getBoundingClientRect(), y0 = calmNow() ? 0 : Math.max(0, -r.top - 160), y1 = calmNow() ? s.h : Math.min(s.h, innerHeight - r.top + 160);
-    g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, s.w, s.h);
+    var r = s.el.getBoundingClientRect(), off = s.y + part.y, above = r.top + part.y, y0 = calmNow() ? 0 : Math.max(0, -above - 160), y1 = calmNow() ? part.h : Math.min(part.h, innerHeight - above + 160), edge = [];
+    // where stripe border m (0 to BANDS) runs at point i. The sway depends only on time and place along the ribbon, never on the section
+    function at(i) {
+      if (edge[i]) return edge[i];
+      function here(i) { var p = line[i], q = p[3]; return [p[0] + q * 15 * Math.sin(t + i * .045), p[1] + q * 15 * Math.sin(t * .8 + i * .037 + 1.5)]; }
+      var c = here(i), a = here(Math.max(0, i - 1)), b = here(Math.min(N - 1, i + 1)), x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1, w = line[i][2] * (1 + line[i][3] * .1 * Math.sin(t * .9 + i * .03));
+      if (grow < 1 && i > end - 26) w *= Math.sqrt(Math.max(0, 1 - Math.pow((i - end + 26) / 26, 2)));
+      return edge[i] = [c[0], c[1] - off, -y / l * w, x / l * w];
+    }
+    if (y0 > part.h || y1 < 0) return;
+    g.setTransform(part.c.width / s.w, 0, 0, part.c.height / part.h, 0, 0); g.clearRect(0, 0, s.w, part.h);
     for (i = 0; i < end; i += 6) {
       e = Math.min(end, i + 7);
-      var hi = Math.max(o[i][2], o[e][2]) + 90;
-      if (Math.max(o[i][1], o[e][1]) + hi < y0 || Math.min(o[i][1], o[e][1]) - hi > y1) continue;
+      var far = Math.max(line[i][2], line[e][2]) + 110, p = line[i][1] - off, v = line[e][1] - off;
+      if (Math.max(p, v) + far < y0 || Math.min(p, v) - far > y1) continue;
       for (m = 0; m < BANDS; m++) {
         f0 = -1 + m * 2 / BANDS; f1 = f0 + 2 / BANDS + (m < BANDS - 1 ? .03 : 0);
         g.beginPath();
-        for (var q = i; q <= e; q++) g.lineTo(o[q][0] + nx[q] * f0 * o[q][2], o[q][1] + ny[q] * f0 * o[q][2]);
-        for (q = e; q >= i; q--) g.lineTo(o[q][0] + nx[q] * f1 * o[q][2], o[q][1] + ny[q] * f1 * o[q][2]);
+        for (var q = i; q <= e; q++) { p = at(q); g.lineTo(p[0] + p[2] * f0, p[1] + p[3] * f0); }
+        for (q = e; q >= i; q--) { p = at(q); g.lineTo(p[0] + p[2] * f1, p[1] + p[3] * f1); }
         g.fillStyle = s.cols[m]; g.fill();
       }
     }
@@ -146,23 +172,30 @@
   function measure() {
     var k = 0;
     all.forEach(function (s) {
-      s.w = s.el.clientWidth; s.h = s.el.offsetHeight;
+      var box = s.el.getBoundingClientRect(); s.w = box.width; s.h = box.height; s.y = box.top + scrollY;
       if (s.w && s.h) s.order = k++;
     });
     COUNT = k;
     all.forEach(function (s) {
-      // the long papers stay plain, so nothing moves behind the reading
-      s.on = !!(s.w && s.h && s.h < (s.foot ? 9e9 : s.w < 700 ? TALL * 1.6 : TALL));
-      s.c.style.display = s.on ? '' : 'none';
+      s.on = !!(s.w && s.h);
       if (!s.on) return;
-      s.k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / (s.w * s.h)));
-      var w = Math.round(s.w * s.k), h = Math.round(s.h * s.k);
-      if (s.c.width !== w || s.c.height !== h) { s.c.width = w; s.c.height = h; }
-      s.pts = route(s); paint(s);
+      // a very tall section only needs its two ends drawn
+      s.tall = !s.foot && s.order > 0 && s.h > (s.w < 700 ? TALL * 1.6 : TALL);
+      if (s.tall && !s.parts[1]) s.parts.push(sheet(s.el));
+      if (!s.tall && s.parts[1]) s.parts.pop().c.remove();
+      s.parts.forEach(function (p, i) {
+        p.h = s.tall ? END : s.h; p.y = i ? s.h - END : 0;
+        var k = Math.min(devicePixelRatio || 1, 2, Math.sqrt(5e6 / (s.w * p.h))), w = Math.round(s.w * k), h = Math.round(p.h * k);
+        p.c.style.height = s.tall ? END + 'px' : ''; p.c.style.top = i ? 'auto' : '';
+        if (p.c.width !== w || p.c.height !== h) { p.c.width = w; p.c.height = h; }
+      });
+      s.pts = route(s);
+      paint(s);
     });
+    curve();
     still(); header();
   }
-  var T0 = performance.now(), OPEN = 1900, last = 0, raf = 0;
+  var deep = scrollY > 60 || location.hash, T0 = performance.now(), OPEN = 1900, last = 0, raf = 0;
   function still() { var t = calmNow() ? 0 : (performance.now() - T0) / 1400; all.forEach(function (s) { if (s.seen || calmNow()) draw(s, t, 1); }); }
   function loop(now) {
     raf = 0;
@@ -170,7 +203,7 @@
     if (now - last > 30) { // about 30 frames a second is plenty for something this slow
       last = now;
       var e = Math.min(1, (now - T0) / OPEN), grow = 1 - Math.pow(1 - e, 3);
-      all.forEach(function (s) { if (s.seen) draw(s, (now - T0) / 1400, s.order === 0 ? grow : 1); });
+      all.forEach(function (s) { if (s.seen) draw(s, (now - T0) / 1400, deep ? 1 : grow); });
     }
     raf = requestAnimationFrame(loop);
   }

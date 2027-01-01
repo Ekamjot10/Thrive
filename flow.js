@@ -33,7 +33,24 @@
   toggle('Focus mode', 'Dims everything except the part you’re reading.', kept('thrive-focus'), focusMode);
   if (!reduced) toggle('Still backgrounds', 'Stops the moving scenery. Things you tap still move.', kept('thrive-calm'), function (on) { root.classList.toggle('calm', on); keep('thrive-calm', on); });
   box.append(open, pop);
-  document.getElementById('menuBtn').before(box);
+
+  /* ---------- white mode: colours are in white.css, and a line in each page's <head> turns it on before the first paint ---------- */
+  var sun = el('button', 'sun'), theme = document.querySelector('meta[name=theme-color]'), dark = theme && theme.content;
+  sun.type = 'button'; sun.title = 'White mode'; sun.setAttribute('aria-label', 'White mode');
+  sun.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="rays"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5V4M12 20V21.500M2.500 12H4M20 12H21.500M5.300 5.300L6.300 6.300M17.700 17.700L18.700 18.700M18.700 5.300L17.700 6.300M6.300 17.700L5.300 18.700"/></g><path class="moon" d="M20 14.200A8.500 8.500 0 0 1 9.800 4A8.500 8.500 0 1 0 20 14.200Z"/></svg>';
+  function white(on) {
+    root.classList.toggle('white', on); sun.setAttribute('aria-pressed', on);
+    if (theme) theme.content = on ? '#ffffff' : dark;
+  }
+  sun.addEventListener('click', function () {
+    var on = !root.classList.contains('white'); keep('thrive-white', on);
+    if (document.startViewTransition && !still()) document.startViewTransition(function () { white(on); }); else white(on);
+  });
+  // other open tabs, and pages the Back button brings back, follow along
+  addEventListener('storage', function (e) { if (e.key === 'thrive-white') white(e.newValue === '1'); });
+  addEventListener('pageshow', function (e) { if (e.persisted) white(kept('thrive-white')); });
+  white(root.classList.contains('white'));
+  document.getElementById('menuBtn').before(sun, box);
 
   /* ---------- section guide ---------- */
   var paper = document.querySelector('.paper'), stops = [], guide, next, ring, count, dots = [], at = -1, left;

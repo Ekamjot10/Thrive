@@ -106,13 +106,13 @@
   function body() {
     // back to front
     var order = ['kidneys', 'pancreas', 'lungs', 'heart', 'large-intestine', 'small-intestine', 'stomach', 'liver', 'brain', 'skin'];
-    var s = lab() + person();
+    var s = G(lab(), '', 'ex-room') + person();
     var windows = { brain: 'M729 132C725 77 760 53 800 53C840 53 875 77 871 132C848 143 752 143 729 132Z', skin: 0 };
     order.forEach(function (k) { var o = ORGANS[k]; var g = '<g class="ex-organ" data-go="' + k + '">' + G(G(o.outer, 'scale(' + o.k + ') translate(-200 -200)'), 'translate(' + o.x + ' ' + o.y + ')') + '</g>', w = windows[k]; s += w === 0 ? g : clip(w || OPEN, g); });
     s += L(OPEN, CREAM, 7, 'pointer-events="none"');
     s += G(R(556, 0, 488, 5, '#7ff0ff', 2) + R(556, -46, 488, 46, 'url(#exscan)'), '', 'ex-scan');
     // the front of the ring hides their legs
-    s += P('M470 940A330 44 0 0 0 1130 940V1200H470Z', '#4d359f') + P('M960 978Q1080 966 1130 940V1200H960Z', '#3d2889') + P('M470 940A330 44 0 0 0 1130 940H1100A300 36 0 0 1 500 940Z', '#8f78e6') + L('M520 976A330 44 0 0 0 1080 976', '#7ff0ff', 5, 'transform="translate(0 16)"');
+    s += G(P('M470 940A330 44 0 0 0 1130 940V1200H470Z', '#4d359f') + P('M960 978Q1080 966 1130 940V1200H960Z', '#3d2889') + P('M470 940A330 44 0 0 0 1130 940H1100A300 36 0 0 1 500 940Z', '#8f78e6') + L('M520 976A330 44 0 0 0 1080 976', '#7ff0ff', 5, 'transform="translate(0 16)"'), '', 'ex-front');
     return '<svg viewBox="0 0 1600 1000" role="img" aria-label="A person standing in a scanner, with the brain, lungs, heart, liver, stomach, pancreas, kidneys and intestines showing in their places"><defs><linearGradient id="exscan" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7ff0ff" stop-opacity="0"/><stop offset="1" stop-color="#7ff0ff" stop-opacity=".3"/></linearGradient></defs>' + s + '</svg>';
   }
 

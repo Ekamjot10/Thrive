@@ -113,10 +113,10 @@
     var K = [], o = [], i, j, d, r;
     all.forEach(function (s) {
       if (!s.h) return;
-      s.pts.forEach(function (p, i) { if (s.foot ? p[1] >= 0 : (s.order === 0 || p[1] >= 0) && p[1] < s.h) K.push([p[0], p[1] + s.y, p[2], p[3], s.foot && i > 4 ? 10 : p[4] || SOFT]); });
+      s.pts.forEach(function (p, i) { if (s.foot ? p[1] >= 0 : (s.order === 0 || p[1] >= 0) && p[1] < s.h) K.push([p[0], p[1] + s.y, p[2], p[3], s.foot && i > 4 ? 60 : p[4] || SOFT]); });
     });
     for (i = 1; i < K.length - 2; i++) {
-      var A = K[i - 1], B = K[i], C = K[i + 1], D = K[i + 2], n = Math.max(3, Math.round(Math.hypot(C[0] - B[0], C[1] - B[1]) / 12));
+      var A = K[i - 1], B = K[i], C = K[i + 1], D = K[i + 2], n = Math.max(3, Math.round(Math.hypot(C[0] - B[0], C[1] - B[1]) / (B[4] === 60 ? 5 : 12))); // the heart is small and bright, so it gets finer steps
       for (j = 0; j < n; j++) {
         var u = j / n, pt = [];
         for (d = 0; d < 5; d++) pt.push(d === 4 ? B[4] + (C[4] - B[4]) * u : .5 * (2 * B[d] + (C[d] - A[d]) * u + (2 * A[d] - 5 * B[d] + 4 * C[d] - D[d]) * u * u + (3 * B[d] - A[d] - 3 * C[d] + D[d]) * u * u * u));
@@ -134,7 +134,7 @@
       var area = Math.abs((p[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (p[1] - A[1]));
       return area < 1 ? 1e4 : x * y * z / (2 * area) * .74;
     });
-    for (i = 0; i < o.length; i++) for (j = -12; j <= 12; j++) { var q = lim[i + j]; if (q && q < 200) o[i][2] = Math.min(o[i][2], q + Math.abs(j) * 1.6); }
+    for (i = 0; i < o.length; i++) for (j = -12; j <= 12; j++) { var q = lim[i + j]; if (q && q < 200 && o[i][4] !== 60) o[i][2] = Math.min(o[i][2], q + Math.abs(j) * 1.6); }
     line = o;
     for (intro = 0; intro < o.length - 1 && o[intro][1] < all[0].y + innerHeight + 300; intro++);
   }

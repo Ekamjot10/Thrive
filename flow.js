@@ -132,24 +132,9 @@
     }
   }
 
-  /* ---------- the waves between sections stretch with the scroll, then settle ---------- */
-  var waves = [], was = scrollY, speed = 0, running = false, dirty = true;
-  if ('IntersectionObserver' in window) {
-    var seen = new IntersectionObserver(function (es) { es.forEach(function (e) {
-      waves = waves.filter(function (w) { return w !== e.target; });
-      if (e.isIntersecting) waves.push(e.target); else e.target.style.transform = '';
-    }); });
-    $$('.edge').forEach(function (w) { seen.observe(w); });
-  }
-  function frame() {
-    var d = scrollY - was; was = scrollY;
-    speed += (Math.max(-60, Math.min(60, d)) - speed) * .14;
-    if (dirty) { dirty = false; place(); }
-    if (!still()) waves.forEach(function (w) { w.style.transform = 'scaleY(' + (1 + Math.min(.7, Math.abs(speed) * .022)).toFixed(3) + ')'; });
-    if (d || Math.abs(speed) > .15) requestAnimationFrame(frame);
-    else { running = false; speed = 0; waves.forEach(function (w) { w.style.transform = ''; }); }
-  }
-  function tick() { dirty = true; if (!running) { running = true; requestAnimationFrame(frame); } }
+  var running = false;
+  function frame() { running = false; place(); }
+  function tick() { if (!running) { running = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', tick);
   addEventListener('load', tick);

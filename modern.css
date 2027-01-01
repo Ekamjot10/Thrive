@@ -1,0 +1,107 @@
+/* Thrive: the modern look, on top of styles.css. Flat colour, very large type, room to breathe, and one ribbon (ribbon.js).
+   The drawings, the palette and the muted sections are untouched. */
+
+:root { --tight: -.045em; }
+
+/* ---------- type ---------- */
+h1, h2 { letter-spacing: var(--tight); line-height: .97; }
+h1 { font-size: clamp(3rem, min(5.9vw, 10.5vh), 5.9rem); }
+h2 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); }
+h3 { font-size: 1.5rem; letter-spacing: -.025em; }
+.split h2 { font-size: clamp(2.4rem, 4.3vw, 4rem); }
+.big { font-size: clamp(6.5rem, 16vw, 14rem); line-height: .82; letter-spacing: -.06em; margin-bottom: .14em; color: var(--gold); }
+.split .big { font-size: clamp(6rem, 11vw, 11rem); }
+.light .big { color: inherit; }
+.num { letter-spacing: -.05em; }
+.lede, .head p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.5; margin-top: 26px; }
+.src { font-size: .85rem; }
+.hi { color: var(--gold); font-style: normal; }
+.light .hi, .white .hi { color: var(--berry); }
+
+/* ---------- sections: flat colour, straight edges ---------- */
+.slide { padding-top: clamp(84px, 10vw, 150px); padding-bottom: clamp(96px, 11vw, 165px); }
+@media (min-width: 861px) { .slide.full .split.wide-art { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.slide.full { padding-top: clamp(28px, 5vh, 72px); }
+.lab { padding-top: 34px; }
+.head { max-width: 900px; margin-bottom: clamp(38px, 5vw, 72px); }
+.ribbon { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.panel, .quote, .res, .stat, .person, .door, .tile, .group, .case, .cdoor, .wdoor { border-radius: 36px; }
+.quote { border-bottom-left-radius: 36px; }
+.panel { padding: clamp(24px, 3.4vw, 48px); }
+.grid { gap: 20px; }
+
+/* ---------- header ---------- */
+.top { transition: background-color .45s, color .45s; }
+.top:not(.ready), .top:not(.ready) * { transition: none; }
+.logo { font-size: 1.95rem; }
+.logo i { background: var(--coral); }
+.nav a { padding: 0 11px; }
+.nav a[aria-current] { background: none; color: inherit; font-weight: 700; }
+.nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--coral); }
+.nav a.nav-cta { padding: 0 20px; font-weight: 600; }
+.nav a.nav-cta[aria-current] { background: var(--gold); color: var(--ink); }
+.nav a.nav-cta[aria-current]::after { display: none; }
+.ease-b { background: none; }
+.bar { height: 3px; background: var(--coral); }
+.top.on-light { color: var(--ink); }
+.top.on-light .logo i, .top.on-light .nav a[aria-current]::after, .top.on-light .bar { background: var(--ink); }
+.top.on-light .nav a.nav-cta, .top.on-light #menuBtn { background: var(--ink); color: var(--cream); }
+.top.on-light .ease-b:hover, .top.on-light .glide { background: rgba(29, 17, 69, .12); }
+.top.on-light :focus-visible { outline-color: var(--ink); }
+
+/* ---------- buttons and choices ---------- */
+.btn { min-height: 60px; padding: 12px 32px; font-size: 1.08rem; }
+.btn:hover { transform: translateY(-3px); }
+.btn.ghost, .light .btn.ghost { background: none; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.light .btn.ghost:hover { background: rgba(29, 17, 69, .1); }
+.pick { min-height: 52px; padding: 10px 24px; }
+
+/* ---------- the words that matter most: an underline that draws itself ---------- */
+mark.point { border-radius: 0; background-image: linear-gradient(var(--hl), var(--hl)); background-position: 0 100%; background-size: 100% .17em; padding-bottom: .1em; --hl: var(--gold); }
+.js mark.point { background-size: 0 .17em; }
+.js mark.point.on { background-size: 100% .17em; }
+.light mark.point { --hl: var(--ink); }
+
+/* ---------- cards ---------- */
+.door { min-height: 340px; padding: 204px 30px 30px; }
+.door:hover { transform: translateY(-8px); }
+.door h3 { font-size: 1.9rem; line-height: 1.02; letter-spacing: -.035em; }
+.door p { margin-top: 10px; }
+.chip { background: none; padding-left: 0; }
+.light .chip { background: none; }
+.face { border-radius: 50%; }
+.quote { padding: 34px; }
+.quote blockquote { font: 600 1.3rem/1.3 var(--head); letter-spacing: -.015em; }
+.orgs { gap: 6px 34px; }
+.orgs li { padding: 0; background: none; color: inherit; font: 800 clamp(1.4rem, 2.6vw, 2.2rem)/1.25 var(--head); letter-spacing: -.035em; }
+.fill { height: 40px; border-radius: 4px 20px 20px 4px; }
+.track b { font-size: 1.7rem; letter-spacing: -.03em; }
+.say b { font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1; letter-spacing: -.04em; margin-bottom: 14px; }
+.stat .num { font-size: clamp(2.9rem, 4.4vw, 4rem); }
+.person .txt { padding: 24px 26px 28px; }
+
+/* ---------- section guide ---------- */
+.guide ol { background: none; }
+.guide li i { background: rgba(255, 255, 255, .95); box-shadow: 0 0 0 1.5px var(--ink); }
+.guide .past i { background: var(--ink); box-shadow: 0 0 0 1.5px var(--cream); }
+.guide [aria-current] i { background: var(--gold); }
+
+/* ---------- footer ---------- */
+.foot { isolation: isolate; overflow: clip; padding-top: clamp(150px, 16vw, 240px); }
+.foot .wrap.end { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: clamp(90px, 10vw, 150px); }
+.sign { margin: 0; max-width: none; font: 800 clamp(5rem, 19vw, 17rem)/.8 var(--head); letter-spacing: -.06em; }
+.foot p.sign { margin: 0; font-size: clamp(5rem, 19vw, 17rem); }
+.sign i { display: inline-block; width: .17em; height: .17em; margin-left: .05em; border-radius: 50%; background: var(--coral); }
+.heart { flex: none; width: clamp(150px, 23vw, 290px); aspect-ratio: 1; }
+.foot .wrap > div > .logo { display: none; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.foot nav a { font: 700 1.15rem/1.2 var(--head); letter-spacing: -.02em; }
+
+@media (max-width: 860px) {
+  .slide.full { padding-top: 30px; }
+  .split h2 { font-size: 2.6rem; }
+}
+@media (max-width: 760px) { .foot .wrap.end { display: grid; gap: 70px; } .heart { justify-self: center; width: 210px; } }
+@media print { .ribbon, .foot { display: none !important; } }

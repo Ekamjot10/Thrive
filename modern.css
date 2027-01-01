@@ -90,9 +90,7 @@ mark.point { border-radius: 0; background-image: linear-gradient(var(--hl), var(
 /* ---------- footer ---------- */
 .foot { isolation: isolate; overflow: clip; padding-top: clamp(150px, 16vw, 240px); }
 .foot .wrap.end { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-bottom: clamp(90px, 10vw, 150px); }
-.sign { margin: 0; max-width: none; font: 800 clamp(5rem, 19vw, 17rem)/.8 var(--head); letter-spacing: -.06em; }
-.foot p.sign { margin: 0; font-size: clamp(5rem, 19vw, 17rem); }
-.sign i { display: inline-block; width: .17em; height: .17em; margin-left: .05em; border-radius: 50%; background: var(--coral); }
+.sign { flex: none; width: clamp(15rem, 51vw, 46rem); height: auto; }
 .heart { flex: none; width: clamp(150px, 23vw, 290px); aspect-ratio: 1; }
 .foot .wrap > div > .logo { display: none; }
 .foot a { text-decoration: none; }

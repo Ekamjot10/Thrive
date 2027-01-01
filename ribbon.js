@@ -73,25 +73,16 @@
       return [[a, 0, hw, 0], [a, 80, hw, 0], [a + (side1 - a) * .5, 210, hw * .85, .3], [side1, 400, hw * .5, .5], [side1, 620, hw * .16, .5], [side1, 780, 0, 0], [side1, 900, 0, 0],
         [side2, H - 900, 0, 0], [side2, H - 780, 0, 0], [side2, H - 620, hw * .16, .5], [side2, H - 400, hw * .5, .5], [b + (side2 - b) * .5, H - 210, hw * .85, .3], [b, H - 80, hw, 0]];
     }
-    if (first && mid) { // the opening: one calm sweep, in from the left and behind the picture
-      var base = Math.min(H - 190, mid[1] + mid[3] * .72);
-      p = [[-420, base - 40, hw * 1.25, 0], [-160, base - 20, hw * 1.25, .4], [W * .2, base + 30, hw * 1.25, .8], [mid[0] - mid[2] * .5, base - 30, hw * 1.25, .8], [mid[0] + mid[2] * .45, base - 40, hw * 1.2, .7]];
-    } else if (first) { // without one, a big loop
-      var cx = mid ? mid[0] : slim ? W * .72 : W * .78, cy = mid ? mid[1] : slim ? H * .3 : Math.min(H * .42, 360);
-      var rx = Math.min(mid ? mid[2] * .98 : W * .17, W * .3), ry = Math.min(mid ? mid[3] * 1.06 : W * .16, H * .36), big = hw * (slim ? 1.1 : 1.25);
-      if (slim) { rx = W * .3; ry = Math.min(150, H * .16); cy = Math.min(cy, 230); }
-      p = [[-260, cy + ry * 1.0, big, 0], [-120, cy + ry * 1.08, big, .5], [cx - rx * 1.55, cy + ry * 1.12, big, 1], [cx - rx * .2, cy + ry * 1.02, big, 1], [cx + rx * .86, cy + ry * .45, big, .8], [cx + rx * .95, cy - ry * .5, big, .8],
-        [cx, cy - ry, big, .8], [cx - rx * .98, cy - ry * .35, big, .8], [cx - rx * .7, cy + ry * .7, big, .8], [cx + rx * .1, cy + ry * 1.28, big, .8]];
-      p.forEach(function (q) { q[4] = 46; });
+    if (first) { // the opening: one calm sweep, in from the left and behind the picture
+      var cx = mid ? mid[0] : W * .74, rx = mid ? mid[2] : W * .2, base = mid ? Math.min(H - 190, mid[1] + mid[3] * .72) : (slim ? Math.min(H * .5, 560) : H * .62), big = hw * 1.25;
+      p = [[-420, base - 40, big, 0], [-160, base - 20, big, .4], [W * .2, base + 30, big, .8], [cx - rx * .5, base - 30, big, .8]];
+      if (!slim) p.push([cx + rx * .45, base - 40, hw * 1.2, .7]);
     } else {
       p = [[a, -160, hw, 0], [a, -80, hw, 0], [a, 0, hw, 0], [a, 80, hw, 0], [a, Math.max(pad, 110) + 10, hw, .2]];
       var side = mid ? mid[0] : (a > W / 2 ? W * .9 : W * .1), room = H - pad * 2;
       if (room > 260) {
         if (mid) p.push([(a + side) / 2, Math.max(pad * 2, mid[1] - mid[3] * .75), hw, .7], [side + (a > side ? -.55 : .55) * mid[2], mid[1] + mid[3] * .45, hw, 1]);
-        else if (k % 4 === 1 && !slim && room > 560) { // a loop in the open space beside a heading
-          var R = Math.min(215, W * .15), q;
-          for (q = 0; q <= 8; q++) p.push([a - R + R * Math.cos(q * Math.PI / 4), pad * 1.25 + R * (q * .21 + Math.sin(q * Math.PI / 4)), hw * (q === 0 || q === 8 ? .85 : .62), .6, 46]);
-        } else p.push([a + (a > W / 2 ? 1 : -1) * W * .04, pad + room * .28, hw, 1], [a - (a > W / 2 ? 1 : -1) * W * .07, pad + room * .6, hw, 1]);
+        else p.push([a + (a > W / 2 ? 1 : -1) * W * .04, pad + room * .28, hw, 1], [a - (a > W / 2 ? 1 : -1) * W * .07, pad + room * .6, hw, 1]);
       }
     }
     // the last stretch sweeps across under the content
@@ -103,8 +94,8 @@
   function heart(W, H, hw, a) {
     var box = s0(foot.querySelector('.heart')), cx = box[0], cy = box[1], R = box[2] / 2, h = Math.min(hw * .62, R * .2);
     // in from above, under the name, up and over both sides of the heart, and away
-    var P = [[a, -160, hw, 0], [a, -80, hw, 0], [a, 0, hw, 0], [a, 70, hw, 0], [a + (cx - a) * .1, cy * .55 + 20, hw * .95, .4], [a + (cx - a) * .42, cy + R * .95, h * 1.3, .5]];
-    [[-.45, 1.2], [.1, .84], [.6, .36], [.95, -.14], [.88, -.64], [.5, -.84], [.17, -.64], [0, -.4], [-.17, -.64], [-.5, -.84], [-.88, -.64], [-.95, -.14], [-.6, .36], [-.1, .84], [.45, 1.2]].forEach(function (q) { P.push([cx + q[0] * R, cy + q[1] * R, h, .25]); });
+    var P = [[a, -160, hw, 0], [a, -80, hw, 0], [a, 0, hw, 0], [a, 70, hw, 0], [a + (cx - a) * .1, cy * .55 + 20, hw * .95, .4], W < 700 ? [cx - R * 1.25, cy + R * .7, h * 1.3, .4] : [a + (cx - a) * .42, cy + R * .95, h * 1.3, .5]];
+    (W < 700 ? [[-.95, 1.2], [-.5, 1.28]] : [[-.45, 1.2]]).concat([[.1, .84], [.6, .36], [.95, -.14], [.88, -.64], [.5, -.84], [.17, -.64], [0, -.4], [-.17, -.64], [-.5, -.84], [-.88, -.64], [-.95, -.14], [-.6, .36], [-.1, .84], [.45, 1.2]]).forEach(function (q) { P.push([cx + q[0] * R, cy + q[1] * R, h, .25]); });
     P.push([Math.max(W + 40, cx + R * 1.6), cy + R * 1.1, h * 1.2, .4], [Math.max(W, cx + R * 1.6) + 260, cy + R * .8, h * 1.3, .2], [W + 700, cy, h, 0]);
     return P;
   }
@@ -116,7 +107,7 @@
     var K = [], o = [], i, j, d, r;
     all.forEach(function (s) {
       if (!s.h) return;
-      s.pts.forEach(function (p, i) { if (s.foot ? p[1] >= 0 : (s.order === 0 || p[1] >= 0) && p[1] < s.h) K.push([p[0], p[1] + s.y, p[2], p[3], s.foot && i > 4 ? 60 : p[4] || SOFT]); });
+      s.pts.forEach(function (p, i) { if (s.foot ? p[1] >= 0 : (s.order === 0 || p[1] >= 0) && p[1] < s.h) K.push([p[0], p[1] + s.y, p[2], p[3], s.foot && i > (s.w < 700 ? 7 : 5) ? 60 : SOFT]); });
     });
     for (i = 1; i < K.length - 2; i++) {
       var A = K[i - 1], B = K[i], C = K[i + 1], D = K[i + 2], n = Math.max(3, Math.round(Math.hypot(C[0] - B[0], C[1] - B[1]) / (B[4] === 60 ? 5 : 12))); // the heart is small and bright, so it gets finer steps
@@ -126,18 +117,40 @@
         o.push(pt);
       }
     }
-    // soften every bend, a little less in the loops and the heart so they keep their shape
+    // soften every bend, a little less in the heart so it keeps its shape
     for (r = 0; r < SOFT; r++) {
       var was = o[0];
       for (i = 1; i < o.length - 1; i++) { var now = o[i]; if (now[4] > r) { var c = now.slice(); for (d = 0; d < 4; d++) now[d] = (was[d] + 2 * c[d] + o[i + 1][d]) / 4; was = c; } else was = now; }
     }
-    // never wider than the bend it is going around, or it would fold over itself
-    var lim = o.map(function (p, i) {
-      var A = o[Math.max(0, i - 2)], C = o[Math.min(o.length - 1, i + 2)], x = Math.hypot(p[0] - A[0], p[1] - A[1]), y = Math.hypot(C[0] - p[0], C[1] - p[1]), z = Math.hypot(C[0] - A[0], C[1] - A[1]);
+    // open up every bend that is tighter than the ribbon is wide, so its inside edge never pinches into a corner
+    function bend(i, k) {
+      var p = o[i], A = o[Math.max(0, i - k)], C = o[Math.min(o.length - 1, i + k)], x = Math.hypot(p[0] - A[0], p[1] - A[1]), y = Math.hypot(C[0] - p[0], C[1] - p[1]), z = Math.hypot(C[0] - A[0], C[1] - A[1]);
       var area = Math.abs((p[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (p[1] - A[1]));
-      return area < 1 ? 1e4 : x * y * z / (2 * area) * .74;
-    });
-    for (i = 0; i < o.length; i++) for (j = -12; j <= 12; j++) { var q = lim[i + j]; if (q && q < 200 && o[i][4] !== 60) o[i][2] = Math.min(o[i][2], q + Math.abs(j) * 1.6); }
+      return area < 1 ? 1e4 : x * y * z / (2 * area);
+    }
+    // points an even 12px apart again, as smoothing bunches them up. The heart keeps its own finer ones
+    function even() {
+      var n = [o[0]], a = o[0], d = 0, i, l, u;
+      for (i = 1; i < o.length; i++) {
+        if (o[i][4] === 60) { n.push(a = o[i]); continue; }
+        while ((l = Math.hypot(o[i][0] - a[0], o[i][1] - a[1])) >= 12) { u = 12 / l; a = a.map(function (v, k) { return v + (o[i][k] - v) * u; }); a[4] = Math.min(a[4], 59); n.push(a); }
+      }
+      return n;
+    }
+    var far, soft;
+    for (r = 0; r < 40; r++) {
+      o = even(); far = o.length - 1;
+      var tight = 0; soft = new Uint8Array(o.length);
+      for (i = 2; i < far - 1; i++) if (o[i][4] !== 60 && o[i][2] > 1 && bend(i, 2) < o[i][2] * 1.7 + 14) { tight++; for (j = Math.max(1, i - 26); j <= Math.min(far - 1, i + 26); j++) if (o[j][4] !== 60) soft[j] = 1; }
+      if (!tight || r > 38) break;
+      for (var n2 = 0; n2 < 30; n2++) { was = o[0]; for (i = 1; i < far; i++) { now = o[i]; if (soft[i]) { c = now.slice(); now[0] = (was[0] + 2 * c[0] + o[i + 1][0]) / 4; now[1] = (was[1] + 2 * c[1] + o[i + 1][1]) / 4; was = c; } else was = now; } }
+    }
+    for (r = 0; r < 40; r++) for (i = 1, was = o[0]; i < far; i++) { now = o[i]; c = now.slice(); if (now[4] !== 60) for (d = 0; d < 2; d++) now[d] = (was[d] + 2 * c[d] + o[i + 1][d]) / 4; was = c; }
+    // where a bend is still tight, thin out gently towards it and back
+    for (i = 2; i < far - 1; i++) if (o[i][4] !== 60) o[i][2] = Math.min(o[i][2], bend(i, 2) * .62);
+    for (i = 1; i <= far; i++) if (o[i][4] !== 60) o[i][2] = Math.min(o[i][2], o[i - 1][2] + 1.2);
+    for (i = far - 1; i >= 0; i--) if (o[i][4] !== 60) o[i][2] = Math.min(o[i][2], o[i + 1][2] + 1.2);
+    for (r = 0; r < 24; r++) for (i = 1, was = o[0][2]; i < far; i++) { c = o[i][2]; if (o[i][4] !== 60) o[i][2] = (was + 2 * c + o[i + 1][2]) / 4; was = c; }
     line = o;
     for (intro = 0; intro < o.length - 1 && o[intro][1] < all[0].y + innerHeight + 300; intro++);
   }
@@ -157,6 +170,9 @@
     }
     if (y0 > part.h || y1 < 0) return;
     g.setTransform(part.c.width / s.w, 0, 0, part.c.height / part.h, 0, 0); g.clearRect(0, 0, s.w, part.h);
+    // the footer takes over the colours of the section above and warms up to coral
+    var from = s.foot && all.filter(function (o) { return o.on && !o.foot; }).pop();
+    var fills = s.cols.map(function (c, m) { if (!from) return c; var k = g.createLinearGradient(0, 0, 0, Math.min(340, s.h * .5)); k.addColorStop(0, from.cols[m]); k.addColorStop(1, c); return k; });
     for (i = 0; i < end; i += 6) {
       e = Math.min(end, i + 7);
       var far = Math.max(line[i][2], line[e][2]) + 110, p = line[i][1] - off, v = line[e][1] - off;
@@ -166,7 +182,7 @@
         g.beginPath();
         for (var q = i; q <= e; q++) { p = at(q); g.lineTo(p[0] + p[2] * f0, p[1] + p[3] * f0); }
         for (q = e; q >= i; q--) { p = at(q); g.lineTo(p[0] + p[2] * f1, p[1] + p[3] * f1); }
-        g.fillStyle = s.cols[m]; g.fill();
+        g.fillStyle = (line[i][4] === 60 ? s.cols : fills)[m]; g.fill();
       }
     }
   }

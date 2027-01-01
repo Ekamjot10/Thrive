@@ -59,8 +59,6 @@ for f in sorted(glob.glob('*.html')):
 out = []
 for bg in sorted(bgs):
     out.append('.white .slide[style*="--bg:%s"] { --bg: %s !important; --deep: %s; }' % (bg, tint(bg), deep(bg)))
-for bg in sorted(bgs | {FOOT}):
-    out.append('.white .edge [fill="%s"] { fill: %s; }' % (bg, tint(bg)))
 same = defaultdict(list)
 for (a, c, bg), new in sorted(sky.items()):
     # a colour used by two different sections needs to say which one it means

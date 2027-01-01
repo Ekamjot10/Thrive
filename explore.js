@@ -15,12 +15,12 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   var view = $('.w-view'), pins = $('.w-pins'), home = $('.w-home'), bar = $('.w-bar'), alt = $('.w-alt'), panel = $('.w-panel'), status = $('[role=status]');
-  var LB = el('div', 'w-layer', view), LA = el('div', 'w-around', view), LO = el('div', 'w-layer', view), LM = el('div', 'w-layer w-micro', view), mute = el('div', 'w-mute', view), fx = el('canvas', 'w-fx', view), g = fx.getContext('2d');
+  var LB = el('div', 'w-layer', view), LA = el('div', 'w-around', view), disc = el('i', '', LA), LO = el('div', 'w-layer', view), LM = el('div', 'w-layer w-micro', view), mute = el('div', 'w-mute', view), fx = el('canvas', 'w-fx', view), g = fx.getContext('2d');
   LB.innerHTML = A.body();
   var lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); lines.setAttribute('class', 'w-lines'); lines.setAttribute('aria-hidden', 'true'); home.prepend(lines);
   var goes = $$('.w-go'), habits = $$('.w-habit');
 
-  var W, H, wide, named, dpr, // wide: information sits beside the drawing. named: room for names around the body
+  var W, H, wide, big, dpr, // wide: information sits beside the drawing. big: a computer screen
      place = null, depth = 0, sick = false, cam, flying = false, next = null, builtO, builtM;
 
   /* ---------- where the camera rests ---------- */
@@ -34,8 +34,7 @@
   }
   var tall = { top: 0, bottom: 0 };
   function rest(k, d) {
-    if (!d && wide && !named) return { s: H / 968, f: [800, 512], p: [W * .77, H / 2] };
-    if (!d) return wide ? { s: H / 968, f: [800, 512], p: [Math.max(W * .62, 660), H / 2] } : { s: (H - tall.top - tall.bottom) / 950, f: [800, 505], p: [W / 2, tall.top + (H - tall.top - tall.bottom) / 2] };
+    if (!d) return wide ? { s: Math.min(H / 1030, W * (big ? .53 : .44) / 940), f: [800, 500], p: [W * (big ? .68 : .77), H / 2] } : { s: Math.min((H - tall.top - tall.bottom) / 980, W / 900), f: [800, 500], p: [W / 2, tall.top + (H - tall.top - tall.bottom) / 2] };
     var o = A.organs[k], r = free();
     if (d === 1) return { s: Math.min(r.w, r.h) / 410 / o.k, f: spot(k), p: [r.x, r.y] };
     return { s: (wide ? H / 1000 : H * .54 / 800) * 500 / o.dive[2] / o.k, f: spot(k, 1), p: [r.x, r.y] };
@@ -70,47 +69,46 @@
   }
   var cut, outer;
   function buildOrgan(k) {
-    if (builtO !== k) { LO.innerHTML = A.organ(k); LA.innerHTML = A.around(A.organs[k].hue); cut = $('.ex-cut', LO); outer = $('.ex-outer', LO); builtO = k; }
+    if (builtO !== k) { LO.innerHTML = A.organ(k); cut = $('.ex-cut', LO); outer = $('.ex-outer', LO); builtO = k; }
   }
   function buildMicro(k) { if (builtM !== k) { LM.innerHTML = A.micro(k); builtM = k; } }
   function size() {
     var top = document.querySelector('.top'), open = document.getElementById('nav').classList.contains('open');
     if (!open) root.style.setProperty('--hh', top.offsetHeight + 'px');
-    W = world.clientWidth; H = world.clientHeight; wide = W > H * 1.2 && W >= 560; named = wide && W >= 1100 && W > H * 1.3;
-    world.classList.toggle('w-wide', wide); world.classList.toggle('w-tall', !wide); world.classList.toggle('w-names', named); world.classList.toggle('w-row', wide && !named);
+    W = world.clientWidth; H = world.clientHeight; wide = W > H * 1.2 && W >= 560; big = wide && W >= 1000 && H >= 560;
+    world.classList.toggle('w-wide', wide); world.classList.toggle('w-tall', !wide); world.classList.toggle('w-row', wide && !big);
     dpr = Math.min(devicePixelRatio || 1, 1.5); fx.width = W * dpr; fx.height = H * dpr;
     tall.top = wide ? 0 : $('.w-title').offsetHeight + 24; tall.bottom = wide ? 0 : $('.w-foot').offsetHeight + 22;
     // Each drawing is laid out at the size it has when the camera rests on it, so it lands sharp
     base.b = rest(null, 0).s; LB.style.width = 1600 * base.b + 'px'; LB.style.height = 1000 * base.b + 'px';
     if (place) {
+      var r = free(), R = (wide ? Math.min(r.w * .54, H - r.y - 14) : Math.min(r.w, r.h) * .56) / 1.21; disc.style.cssText = 'left:' + (r.x - R) + 'px;top:' + (r.y - R) + 'px;width:' + 2 * R + 'px;height:' + 2 * R + 'px;background:' + A.disc[place]; LA.style.transformOrigin = r.x + 'px ' + r.y + 'px';
       base.o = rest(place, 1).s * A.organs[place].k; LO.style.width = LO.style.height = 400 * base.o + 'px';
       base.m = rest(place, 2).s * A.organs[place].k * A.organs[place].dive[2] / 500; LM.style.width = LM.style.height = 1000 * base.m + 'px';
     }
   }
 
-  /* ---------- names around the body ---------- */
-  var side = { l: ['brain', 'lungs', 'liver', 'kidneys', 'large-intestine'], r: ['heart', 'stomach', 'pancreas', 'skin', 'small-intestine'] };
-  var touch = { lungs: [726, 440], kidneys: [716, 632], 'large-intestine': [738, 716], pancreas: [852, 610], heart: [832, 452], 'small-intestine': [832, 722], liver: [730, 562], stomach: [880, 540], brain: [762, 112], skin: [1048, 612] };
+  /* ---------- a name beside an organ, only while it matters: pointed at, or reached by the habit ---------- */
+  var touch = { lungs: [726, 440], kidneys: [716, 632], 'large-intestine': [738, 716], pancreas: [900, 592], heart: [846, 452], 'small-intestine': [832, 722], liver: [716, 556], stomach: [890, 540], brain: [752, 108], skin: [1016, 612] };
+  var tags = {};
+  goes.forEach(function (b) { var t = el('span', 'w-tag', home); t.textContent = b.textContent; t.dataset.k = b.dataset.go; t.setAttribute('aria-hidden', 'true'); tags[b.dataset.go] = t; });
   function names() {
     var c = rest(null, 0); lines.innerHTML = '';
-    ['l', 'r'].forEach(function (sd) {
-      side[sd].forEach(function (k, i) {
-        var b = goes.filter(function (x) { return x.dataset.go === k; })[0], pt = screen(c, touch[k]), li = b.parentNode, d = '';
-        if (named) {
-          var y = H * (.13 + i * .185), x = c.p[0] + (sd === 'l' ? -1 : 1) * (315 * c.s + 16), w = li.offsetWidth;
-          li.style.transform = 'translate(' + (sd === 'l' ? x - w : x) + 'px,' + (y - 23) + 'px)';
-          d = 'M' + x + ' ' + y + 'H' + (x + (sd === 'l' ? 26 : -26)) + 'L' + pt[0] + ' ' + pt[1];
-        } else li.style.transform = '';
-        lines.insertAdjacentHTML('beforeend', '<g data-k="' + k + '"><path d="' + d + '"/><circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + (named ? 6 : 5) + '"/></g>');
-      });
+    Object.keys(touch).forEach(function (k) {
+      var pt = screen(c, touch[k]), right = touch[k][0] > 800, t = tags[k], w = t.offsetWidth, x = c.p[0] + (right ? 1 : -1) * (k === 'brain' ? 190 : 270) * c.s;
+      if (right) x = Math.min(x, W - w - 8); else x = Math.max(x - w, 8);
+      t.style.transform = 'translate(' + x + 'px,' + (pt[1] - t.offsetHeight / 2) + 'px)';
+      lines.insertAdjacentHTML('beforeend', '<g data-k="' + k + '"><path d="M' + (right ? x : x + w) + ' ' + pt[1] + 'H' + pt[0] + '"/><circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="6"/></g>');
     });
+    glow(habit ? stops(habit) : [], 'hit');
   }
-  function light(k) { $$('[data-k]', lines).forEach(function (n) { n.classList.toggle('on', n.dataset.k === k); }); $$('.ex-organ', LB).forEach(function (n) { n.classList.toggle('on', n.dataset.go === k); }); goes.forEach(function (n) { n.classList.toggle('on', n.dataset.go === k); }); }
+  function marked() { return goes.concat($$('[data-k]', home), $$('.ex-organ', LB)); }
+  function light(k) { marked().forEach(function (n) { n.classList.toggle('on', (n.dataset.go || n.dataset.k) === k); }); }
 
   /* ---------- following a habit through the body ---------- */
   var habit = null, seen = [], done = false; // the habit being followed, the stops visited, and whether the tour is over
   function stops(h) { return document.getElementById('habit-' + h).dataset.stops.split(' '); }
-  function glow(list, cls) { goes.concat($$('[data-k]', lines), $$('.ex-organ', LB)).forEach(function (n) { n.classList.toggle(cls, list.indexOf(n.dataset.go || n.dataset.k) > -1); }); }
+  function glow(list, cls) { marked().forEach(function (n) { n.classList.toggle(cls, list.indexOf(n.dataset.go || n.dataset.k) > -1); }); }
   function card() { // the start view: all the habits, or the one that was picked
     world.classList.toggle('w-picked', !!habit); world.classList.toggle('w-done', done);
     habits.forEach(function (a) { a.classList.toggle('here', a.id === 'habit-' + habit); });
@@ -176,7 +174,7 @@
   function real(m) { return m >= 1 ? m.toFixed(1) + ' m' : m >= .01 ? Math.round(m * 100) + ' cm' : m >= .001 ? (m * 1000).toFixed(m < .0095 && m > .00105 ? 1 : 0).replace('.0', '') + ' mm' : (m * 1000).toFixed(m < .0001 ? 2 : 1) + ' mm'; }
   function gauge(d) {
     var p = place && document.getElementById(place), a = [1.7, p ? +p.dataset.size : 1, p ? +p.dataset.deep : 1], i = d >= 1 ? 1 : 0, m = Math.exp(lerp(Math.log(a[i]), Math.log(a[i + 1]), d - i));
-    alt.firstChild.textContent = 'This view is about ' + real(m) + ' wide';
+    alt.firstChild.textContent = 'About ' + real(m) + ' wide';
   }
 
   /* ---------- rushing past: wind outside, tissue and blood cells inside ---------- */
@@ -248,7 +246,7 @@
     root.style.setProperty('--sb', on ? innerWidth - root.clientWidth + 'px' : '0px'); // keep the header still when the scrollbar goes
     root.classList.toggle('diving', on); size();
   }
-  function marks() { $$('[data-d]', bar).forEach(function (b) { if (+b.dataset.d === depth) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); bar.hidden = alt.hidden = !depth; }
+  function marks() { bar.hidden = alt.hidden = !depth; }
   function land(quiet) {
     flying = false; world.classList.remove('flying'); view.classList.remove('busy'); g.clearRect(0, 0, fx.width, fx.height);
     if (!depth) { place = null; pins.innerHTML = ''; card(); dive(false); size(); draw(rest(null, 0)); names(); home.classList.remove('gone'); }
@@ -311,14 +309,13 @@
     $$('.w-by button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); }); resized();
   }); });
   $('.w-out').addEventListener('click', function () { if (depth) go(place, depth - 1); });
-  $$('[data-d]', bar).forEach(function (b) { b.addEventListener('click', function () { go(place, +b.dataset.d); }); });
   panel.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('w-dive')) go(place, 2);
     else if (b.dataset.habit) { pick(b.dataset.habit); panel.scrollTop = 0; $('.here .d1 h2').focus({ preventScroll: true }); }
     else if (b.dataset.to === 'finish') { done = true; go(place, 0); }
     else if (b.dataset.to) go(b.dataset.to, 1);
-    else if (b.dataset.state || b.classList.contains('w-ill')) { sick = b.dataset.state !== 'ok'; state(); panel.scrollTop = 0; if (b.classList.contains('w-ill')) $('.here [data-state=ill]').focus({ preventScroll: true }); }
+    else if (b.dataset.state) { sick = b.dataset.state !== 'ok'; state(); panel.scrollTop = 0; }
   });
   addEventListener('keydown', function (e) { if (e.key !== 'Escape' || document.getElementById('nav').classList.contains('open')) return; if (depth) go(place, depth - 1); else if (habit && !flying) pick(null); });
 

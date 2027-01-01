@@ -73,7 +73,10 @@
       return [[a, 0, hw, 0], [a, 80, hw, 0], [a + (side1 - a) * .5, 210, hw * .85, .3], [side1, 400, hw * .5, .5], [side1, 620, hw * .16, .5], [side1, 780, 0, 0], [side1, 900, 0, 0],
         [side2, H - 900, 0, 0], [side2, H - 780, 0, 0], [side2, H - 620, hw * .16, .5], [side2, H - 400, hw * .5, .5], [b + (side2 - b) * .5, H - 210, hw * .85, .3], [b, H - 80, hw, 0]];
     }
-    if (first) { // the opening: in from the left, one big loop, then away
+    if (first && mid) { // the opening: one calm sweep, in from the left and behind the picture
+      var base = Math.min(H - 190, mid[1] + mid[3] * .72);
+      p = [[-420, base - 40, hw * 1.25, 0], [-160, base - 20, hw * 1.25, .4], [W * .2, base + 30, hw * 1.25, .8], [mid[0] - mid[2] * .5, base - 30, hw * 1.25, .8], [mid[0] + mid[2] * .45, base - 40, hw * 1.2, .7]];
+    } else if (first) { // without one, a big loop
       var cx = mid ? mid[0] : slim ? W * .72 : W * .78, cy = mid ? mid[1] : slim ? H * .3 : Math.min(H * .42, 360);
       var rx = Math.min(mid ? mid[2] * .98 : W * .17, W * .3), ry = Math.min(mid ? mid[3] * 1.06 : W * .16, H * .36), big = hw * (slim ? 1.1 : 1.25);
       if (slim) { rx = W * .3; ry = Math.min(150, H * .16); cy = Math.min(cy, 230); }

@@ -60,9 +60,9 @@
 /* body explorer: the scanning room by day. The views inside the body stay as they are */
 .white .bodymap { background: #e6e0f8; }
 .white .w-title { color: var(--ink); }
-.white .w-go { box-shadow: 0 0 0 1px rgba(29, 17, 69, .14), 0 4px 12px rgba(29, 17, 69, .1); }
+.white .w-go, .white .w-habits button { color: var(--ink); border-color: rgba(29, 17, 69, .35); }
 .white .w-habit, .white .w-panel { box-shadow: 0 0 0 1px rgba(29, 17, 69, .1), 0 12px 30px rgba(29, 17, 69, .14); }
-.white .w-lines g:not(.on):not(.hit) path { stroke: #8068cf; }
+.white .w-by button { color: var(--ink); }
 .white .ex-room [fill="#33207a"] { fill: #fbfaff; }
 .white .ex-room [fill="#2b1a69"] { fill: #f1edfc; }
 .white .ex-room [fill="#3d2889"] { fill: #efebfa; }
